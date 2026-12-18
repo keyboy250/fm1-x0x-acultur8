@@ -1,0 +1,1577 @@
+{
+  "format": "FM1-SETTINGS-SCHEMA-1",
+  "firmware": 9000245,
+  "types": {
+    "sx_table": {
+      "fields": [
+        {
+          "name": "base",
+          "base": "mx_table",
+          "dims": [],
+          "record": "mx_table",
+          "offset": 0,
+          "size": 860
+        },
+        {
+          "name": "special",
+          "base": "uint8_t",
+          "dims": [
+            76
+          ],
+          "offset": 860,
+          "size": 76
+        }
+      ],
+      "size": 936
+    },
+    "mx_table": {
+      "fields": [
+        {
+          "name": "legacy",
+          "base": "mh_table",
+          "dims": [],
+          "record": "mh_table",
+          "offset": 0,
+          "size": 740
+        },
+        {
+          "name": "extension",
+          "base": "uint8_t",
+          "dims": [
+            120
+          ],
+          "offset": 740,
+          "size": 120
+        }
+      ],
+      "size": 860
+    },
+    "mh_table": {
+      "fields": [
+        {
+          "name": "data",
+          "base": "uint8_t",
+          "dims": [
+            740
+          ],
+          "offset": 0,
+          "size": 740
+        }
+      ],
+      "size": 740
+    },
+    "project_t": {
+      "fields": [
+        {
+          "name": "set",
+          "base": "settings_t",
+          "dims": [],
+          "record": "settings_t",
+          "offset": 0,
+          "size": 28
+        },
+        {
+          "name": "sound",
+          "base": "sound_t",
+          "dims": [],
+          "record": "sound_t",
+          "offset": 28,
+          "size": 1344
+        },
+        {
+          "name": "pat",
+          "base": "pattern_t",
+          "dims": [
+            32
+          ],
+          "record": "pattern_t",
+          "offset": 1372,
+          "size": 16896
+        },
+        {
+          "name": "arr",
+          "base": "arrange_t",
+          "dims": [],
+          "record": "arrange_t",
+          "offset": 18268,
+          "size": 12676
+        },
+        {
+          "name": "variant",
+          "base": "variant_settings_t",
+          "dims": [],
+          "record": "variant_settings_t",
+          "offset": 30944,
+          "size": 412
+        },
+        {
+          "name": "kick",
+          "base": "kick_settings_t",
+          "dims": [],
+          "record": "kick_settings_t",
+          "offset": 31356,
+          "size": 44
+        },
+        {
+          "name": "synth",
+          "base": "synth_project",
+          "dims": [],
+          "record": "synth_project",
+          "offset": 31400,
+          "size": 896
+        },
+        {
+          "name": "performance",
+          "base": "performance_project",
+          "dims": [],
+          "record": "performance_project",
+          "offset": 32296,
+          "size": 68
+        },
+        {
+          "name": "wider_reference",
+          "base": "uint8_t",
+          "dims": [
+            32
+          ],
+          "offset": 32364,
+          "size": 32
+        },
+        {
+          "name": "automatic",
+          "base": "auto_break_project",
+          "dims": [],
+          "record": "auto_break_project",
+          "offset": 32396,
+          "size": 36
+        },
+        {
+          "name": "group_names",
+          "base": "group_names",
+          "dims": [],
+          "record": "group_names",
+          "offset": 32432,
+          "size": 40
+        }
+      ],
+      "size": 32472
+    },
+    "group_names": {
+      "fields": [
+        {
+          "name": "magic",
+          "base": "uint32_t",
+          "dims": [],
+          "offset": 0,
+          "size": 4
+        },
+        {
+          "name": "version",
+          "base": "uint16_t",
+          "dims": [],
+          "offset": 4,
+          "size": 2
+        },
+        {
+          "name": "bytes",
+          "base": "uint16_t",
+          "dims": [],
+          "offset": 6,
+          "size": 2
+        },
+        {
+          "name": "name",
+          "base": "uint8_t",
+          "dims": [
+            4,
+            8
+          ],
+          "offset": 8,
+          "size": 32
+        }
+      ],
+      "size": 40
+    },
+    "auto_break_project": {
+      "fields": [
+        {
+          "name": "magic",
+          "base": "uint32_t",
+          "dims": [],
+          "offset": 0,
+          "size": 4
+        },
+        {
+          "name": "version",
+          "base": "uint16_t",
+          "dims": [],
+          "offset": 4,
+          "size": 2
+        },
+        {
+          "name": "bytes",
+          "base": "uint16_t",
+          "dims": [],
+          "offset": 6,
+          "size": 2
+        },
+        {
+          "name": "base_format",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 8,
+          "size": 1
+        },
+        {
+          "name": "reserved",
+          "base": "uint8_t",
+          "dims": [
+            2
+          ],
+          "offset": 9,
+          "size": 2
+        },
+        {
+          "name": "config",
+          "base": "cab_config",
+          "dims": [],
+          "record": "cab_config",
+          "offset": 11,
+          "size": 25
+        }
+      ],
+      "size": 36
+    },
+    "cab_config": {
+      "fields": [
+        {
+          "name": "lane",
+          "base": "uint8_t",
+          "dims": [
+            25
+          ],
+          "offset": 0,
+          "size": 25
+        }
+      ],
+      "size": 25
+    },
+    "performance_project": {
+      "fields": [
+        {
+          "name": "magic",
+          "base": "uint32_t",
+          "dims": [],
+          "offset": 0,
+          "size": 4
+        },
+        {
+          "name": "version",
+          "base": "uint16_t",
+          "dims": [],
+          "offset": 4,
+          "size": 2
+        },
+        {
+          "name": "bytes",
+          "base": "uint16_t",
+          "dims": [],
+          "offset": 6,
+          "size": 2
+        },
+        {
+          "name": "config",
+          "base": "mc_config",
+          "dims": [],
+          "record": "mc_config",
+          "offset": 8,
+          "size": 58
+        },
+        {
+          "name": "enabled",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 66,
+          "size": 1
+        },
+        {
+          "name": "reserved",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 67,
+          "size": 1
+        }
+      ],
+      "size": 68
+    },
+    "mc_config": {
+      "fields": [
+        {
+          "name": "group",
+          "base": "uint8_t",
+          "dims": [
+            25
+          ],
+          "offset": 0,
+          "size": 25
+        },
+        {
+          "name": "lane_fade",
+          "base": "uint8_t",
+          "dims": [
+            25
+          ],
+          "offset": 25,
+          "size": 25
+        },
+        {
+          "name": "group_fade",
+          "base": "uint8_t",
+          "dims": [
+            4
+          ],
+          "offset": 50,
+          "size": 4
+        },
+        {
+          "name": "group_launch",
+          "base": "uint8_t",
+          "dims": [
+            4
+          ],
+          "offset": 54,
+          "size": 4
+        }
+      ],
+      "size": 58
+    },
+    "synth_project": {
+      "fields": [
+        {
+          "name": "magic",
+          "base": "uint32_t",
+          "dims": [],
+          "offset": 0,
+          "size": 4
+        },
+        {
+          "name": "version",
+          "base": "uint16_t",
+          "dims": [],
+          "offset": 4,
+          "size": 2
+        },
+        {
+          "name": "bytes",
+          "base": "uint16_t",
+          "dims": [],
+          "offset": 6,
+          "size": 2
+        },
+        {
+          "name": "phase_a",
+          "base": "uint16_t",
+          "dims": [],
+          "offset": 8,
+          "size": 2
+        },
+        {
+          "name": "reserved",
+          "base": "uint16_t",
+          "dims": [],
+          "offset": 10,
+          "size": 2
+        },
+        {
+          "name": "fold",
+          "base": "uint16_t",
+          "dims": [
+            2
+          ],
+          "offset": 12,
+          "size": 4
+        },
+        {
+          "name": "arp",
+          "base": "arp_project",
+          "dims": [
+            2
+          ],
+          "record": "arp_project",
+          "offset": 16,
+          "size": 12
+        },
+        {
+          "name": "modulation",
+          "base": "mod_config",
+          "dims": [
+            2
+          ],
+          "record": "mod_config",
+          "offset": 28,
+          "size": 144
+        },
+        {
+          "name": "constraints",
+          "base": "note_constraint_config",
+          "dims": [],
+          "record": "note_constraint_config",
+          "offset": 172,
+          "size": 12
+        },
+        {
+          "name": "locks",
+          "base": "sl_table",
+          "dims": [],
+          "record": "sl_table",
+          "offset": 184,
+          "size": 712
+        }
+      ],
+      "size": 896
+    },
+    "sl_table": {
+      "fields": [
+        {
+          "name": "magic",
+          "base": "uint32_t",
+          "dims": [],
+          "offset": 0,
+          "size": 4
+        },
+        {
+          "name": "version",
+          "base": "uint16_t",
+          "dims": [],
+          "offset": 4,
+          "size": 2
+        },
+        {
+          "name": "bytes",
+          "base": "uint16_t",
+          "dims": [],
+          "offset": 6,
+          "size": 2
+        },
+        {
+          "name": "key_scale_lock",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 8,
+          "size": 1
+        },
+        {
+          "name": "reserved",
+          "base": "uint8_t",
+          "dims": [
+            7
+          ],
+          "offset": 9,
+          "size": 7
+        },
+        {
+          "name": "node",
+          "base": "uint8_t",
+          "dims": [
+            181
+          ],
+          "offset": 16,
+          "size": 181
+        },
+        {
+          "name": "step",
+          "base": "uint8_t",
+          "dims": [
+            64,
+            8
+          ],
+          "offset": 197,
+          "size": 512
+        },
+        {
+          "name": "tail",
+          "base": "uint8_t",
+          "dims": [
+            3
+          ],
+          "offset": 709,
+          "size": 3
+        }
+      ],
+      "size": 712
+    },
+    "note_constraint_config": {
+      "fields": [
+        {
+          "name": "seed",
+          "base": "uint32_t",
+          "dims": [],
+          "offset": 0,
+          "size": 4
+        },
+        {
+          "name": "enabled",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 4,
+          "size": 1
+        },
+        {
+          "name": "low",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 5,
+          "size": 1
+        },
+        {
+          "name": "high",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 6,
+          "size": 1
+        },
+        {
+          "name": "cap",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 7,
+          "size": 1
+        },
+        {
+          "name": "policy",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 8,
+          "size": 1
+        },
+        {
+          "name": "locks",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 9,
+          "size": 1
+        },
+        {
+          "name": "reserved",
+          "base": "uint8_t",
+          "dims": [
+            2
+          ],
+          "offset": 10,
+          "size": 2
+        }
+      ],
+      "size": 12
+    },
+    "mod_config": {
+      "fields": [
+        {
+          "name": "abi",
+          "base": "uint16_t",
+          "dims": [],
+          "offset": 0,
+          "size": 2
+        },
+        {
+          "name": "enabled",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 2,
+          "size": 1
+        },
+        {
+          "name": "reserved",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 3,
+          "size": 1
+        },
+        {
+          "name": "lfo",
+          "base": "mod_lfo",
+          "dims": [
+            2
+          ],
+          "record": "mod_lfo",
+          "offset": 4,
+          "size": 12
+        },
+        {
+          "name": "route",
+          "base": "mod_route",
+          "dims": [
+            3
+          ],
+          "record": "mod_route",
+          "offset": 16,
+          "size": 12
+        },
+        {
+          "name": "pattern",
+          "base": "mod_pattern",
+          "dims": [],
+          "record": "mod_pattern",
+          "offset": 28,
+          "size": 44
+        }
+      ],
+      "size": 72
+    },
+    "mod_pattern": {
+      "fields": [
+        {
+          "name": "enabled",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 0,
+          "size": 1
+        },
+        {
+          "name": "mode",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 1,
+          "size": 1
+        },
+        {
+          "name": "length",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 2,
+          "size": 1
+        },
+        {
+          "name": "resonance",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 3,
+          "size": 1
+        },
+        {
+          "name": "step",
+          "base": "uint8_t",
+          "dims": [
+            32
+          ],
+          "offset": 4,
+          "size": 32
+        },
+        {
+          "name": "cutoff",
+          "base": "uint16_t",
+          "dims": [],
+          "offset": 36,
+          "size": 2
+        },
+        {
+          "name": "attack_ms",
+          "base": "uint16_t",
+          "dims": [],
+          "offset": 38,
+          "size": 2
+        },
+        {
+          "name": "decay_ms",
+          "base": "uint16_t",
+          "dims": [],
+          "offset": 40,
+          "size": 2
+        },
+        {
+          "name": "depth",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 42,
+          "size": 1
+        },
+        {
+          "name": "reserved",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 43,
+          "size": 1
+        }
+      ],
+      "size": 44
+    },
+    "mod_route": {
+      "fields": [
+        {
+          "name": "source",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 0,
+          "size": 1
+        },
+        {
+          "name": "destination",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 1,
+          "size": 1
+        },
+        {
+          "name": "depth",
+          "base": "int16_t",
+          "dims": [],
+          "offset": 2,
+          "size": 2
+        }
+      ],
+      "size": 4
+    },
+    "mod_lfo": {
+      "fields": [
+        {
+          "name": "mhz",
+          "base": "uint16_t",
+          "dims": [],
+          "offset": 0,
+          "size": 2
+        },
+        {
+          "name": "wave",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 2,
+          "size": 1
+        },
+        {
+          "name": "sync",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 3,
+          "size": 1
+        },
+        {
+          "name": "retrigger",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 4,
+          "size": 1
+        },
+        {
+          "name": "reserved",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 5,
+          "size": 1
+        }
+      ],
+      "size": 6
+    },
+    "arp_project": {
+      "fields": [
+        {
+          "name": "enabled",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 0,
+          "size": 1
+        },
+        {
+          "name": "note",
+          "base": "uint8_t",
+          "dims": [
+            4
+          ],
+          "offset": 1,
+          "size": 4
+        },
+        {
+          "name": "reserved",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 5,
+          "size": 1
+        }
+      ],
+      "size": 6
+    },
+    "kick_settings_t": {
+      "fields": [
+        {
+          "name": "active",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 0,
+          "size": 1
+        },
+        {
+          "name": "cfg",
+          "base": "uint8_t",
+          "dims": [
+            39
+          ],
+          "offset": 1,
+          "size": 39
+        },
+        {
+          "name": "sample_fingerprint",
+          "base": "uint32_t",
+          "dims": [],
+          "offset": 40,
+          "size": 4
+        }
+      ],
+      "size": 44
+    },
+    "variant_settings_t": {
+      "fields": [
+        {
+          "name": "magic",
+          "base": "uint32_t",
+          "dims": [],
+          "offset": 0,
+          "size": 4
+        },
+        {
+          "name": "schema",
+          "base": "uint16_t",
+          "dims": [],
+          "offset": 4,
+          "size": 2
+        },
+        {
+          "name": "bytes",
+          "base": "uint16_t",
+          "dims": [],
+          "offset": 6,
+          "size": 2
+        },
+        {
+          "name": "strip",
+          "base": "sound_strip_config_t",
+          "dims": [
+            25
+          ],
+          "record": "sound_strip_config_t",
+          "offset": 8,
+          "size": 200
+        },
+        {
+          "name": "arrangement",
+          "base": "arrangement_settings_t",
+          "dims": [],
+          "record": "arrangement_settings_t",
+          "offset": 208,
+          "size": 204
+        }
+      ],
+      "size": 412
+    },
+    "arrangement_settings_t": {
+      "fields": [
+        {
+          "name": "flags",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 0,
+          "size": 1
+        },
+        {
+          "name": "key",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 1,
+          "size": 1
+        },
+        {
+          "name": "mode",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 2,
+          "size": 1
+        },
+        {
+          "name": "parent",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 3,
+          "size": 1
+        },
+        {
+          "name": "bass_low",
+          "base": "uint8_t",
+          "dims": [
+            2
+          ],
+          "offset": 4,
+          "size": 2
+        },
+        {
+          "name": "bass_high",
+          "base": "uint8_t",
+          "dims": [
+            2
+          ],
+          "offset": 6,
+          "size": 2
+        },
+        {
+          "name": "pad_channel",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 8,
+          "size": 1
+        },
+        {
+          "name": "pad_root",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 9,
+          "size": 1
+        },
+        {
+          "name": "pad_low",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 10,
+          "size": 1
+        },
+        {
+          "name": "pad_high",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 11,
+          "size": 1
+        },
+        {
+          "name": "degree",
+          "base": "uint8_t",
+          "dims": [
+            192
+          ],
+          "offset": 12,
+          "size": 192
+        }
+      ],
+      "size": 204
+    },
+    "sound_strip_config_t": {
+      "fields": [
+        {
+          "name": "highpass_hz",
+          "base": "uint16_t",
+          "dims": [],
+          "offset": 0,
+          "size": 2
+        },
+        {
+          "name": "lowpass_hz",
+          "base": "uint16_t",
+          "dims": [],
+          "offset": 2,
+          "size": 2
+        },
+        {
+          "name": "boost_db",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 4,
+          "size": 1
+        },
+        {
+          "name": "ceiling_db",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 5,
+          "size": 1
+        },
+        {
+          "name": "release_ms",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 6,
+          "size": 1
+        },
+        {
+          "name": "flags",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 7,
+          "size": 1
+        }
+      ],
+      "size": 8
+    },
+    "arrange_t": {
+      "fields": [
+        {
+          "name": "song",
+          "base": "song_t",
+          "dims": [],
+          "record": "song_t",
+          "offset": 0,
+          "size": 1156
+        },
+        {
+          "name": "lane",
+          "base": "lane_t",
+          "dims": [
+            160
+          ],
+          "record": "lane_t",
+          "offset": 1156,
+          "size": 11520
+        }
+      ],
+      "size": 12676
+    },
+    "lane_t": {
+      "fields": [
+        {
+          "name": "used",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 0,
+          "size": 1
+        },
+        {
+          "name": "gen",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 1,
+          "size": 1
+        },
+        {
+          "name": "pat",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 2,
+          "size": 1
+        },
+        {
+          "name": "part",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 3,
+          "size": 1
+        },
+        {
+          "name": "t",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 4,
+          "size": 1
+        },
+        {
+          "name": "v",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 5,
+          "size": 1
+        },
+        {
+          "name": "i",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 6,
+          "size": 1
+        },
+        {
+          "name": "rsv",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 7,
+          "size": 1
+        },
+        {
+          "name": "val",
+          "base": "uint8_t",
+          "dims": [
+            64
+          ],
+          "offset": 8,
+          "size": 64
+        }
+      ],
+      "size": 72
+    },
+    "song_t": {
+      "fields": [
+        {
+          "name": "len",
+          "base": "uint16_t",
+          "dims": [],
+          "offset": 0,
+          "size": 2
+        },
+        {
+          "name": "rsv",
+          "base": "uint8_t",
+          "dims": [
+            2
+          ],
+          "offset": 2,
+          "size": 2
+        },
+        {
+          "name": "bar",
+          "base": "song_bar_t",
+          "dims": [
+            192
+          ],
+          "record": "song_bar_t",
+          "offset": 4,
+          "size": 1152
+        }
+      ],
+      "size": 1156
+    },
+    "song_bar_t": {
+      "fields": [
+        {
+          "name": "pat",
+          "base": "uint8_t",
+          "dims": [
+            5
+          ],
+          "offset": 0,
+          "size": 5
+        },
+        {
+          "name": "mute",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 5,
+          "size": 1
+        }
+      ],
+      "size": 6
+    },
+    "pattern_t": {
+      "fields": [
+        {
+          "name": "drum",
+          "base": "dpart_t",
+          "dims": [
+            2
+          ],
+          "record": "dpart_t",
+          "offset": 0,
+          "size": 200
+        },
+        {
+          "name": "bass",
+          "base": "bpart_t",
+          "dims": [
+            2
+          ],
+          "record": "bpart_t",
+          "offset": 200,
+          "size": 288
+        },
+        {
+          "name": "brk",
+          "base": "brkpart_t",
+          "dims": [],
+          "record": "brkpart_t",
+          "offset": 488,
+          "size": 36
+        },
+        {
+          "name": "swing",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 524,
+          "size": 1
+        },
+        {
+          "name": "rsv",
+          "base": "uint8_t",
+          "dims": [
+            3
+          ],
+          "offset": 525,
+          "size": 3
+        }
+      ],
+      "size": 528
+    },
+    "brkpart_t": {
+      "fields": [
+        {
+          "name": "steps",
+          "base": "uint32_t",
+          "dims": [],
+          "offset": 0,
+          "size": 4
+        },
+        {
+          "name": "set",
+          "base": "uint8_t",
+          "dims": [
+            12
+          ],
+          "offset": 4,
+          "size": 12
+        },
+        {
+          "name": "slot_a",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 16,
+          "size": 1
+        },
+        {
+          "name": "slot_b",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 17,
+          "size": 1
+        },
+        {
+          "name": "rsv",
+          "base": "uint8_t",
+          "dims": [
+            2
+          ],
+          "offset": 18,
+          "size": 2
+        },
+        {
+          "name": "slice",
+          "base": "uint8_t",
+          "dims": [
+            16
+          ],
+          "offset": 20,
+          "size": 16
+        }
+      ],
+      "size": 36
+    },
+    "bpart_t": {
+      "fields": [
+        {
+          "name": "step",
+          "base": "bstep_t",
+          "dims": [
+            64
+          ],
+          "record": "bstep_t",
+          "offset": 0,
+          "size": 128
+        },
+        {
+          "name": "len",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 128,
+          "size": 1
+        },
+        {
+          "name": "rate",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 129,
+          "size": 1
+        },
+        {
+          "name": "dir",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 130,
+          "size": 1
+        },
+        {
+          "name": "transpose",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 131,
+          "size": 1
+        },
+        {
+          "name": "gen",
+          "base": "tb3po_cfg_t",
+          "dims": [],
+          "record": "tb3po_cfg_t",
+          "offset": 132,
+          "size": 12
+        }
+      ],
+      "size": 144
+    },
+    "tb3po_cfg_t": {
+      "fields": [
+        {
+          "name": "density",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 0,
+          "size": 1
+        },
+        {
+          "name": "accent",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 1,
+          "size": 1
+        },
+        {
+          "name": "slide",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 2,
+          "size": 1
+        },
+        {
+          "name": "oct_range",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 3,
+          "size": 1
+        },
+        {
+          "name": "root",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 4,
+          "size": 1
+        },
+        {
+          "name": "scale",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 5,
+          "size": 1
+        },
+        {
+          "name": "base_oct",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 6,
+          "size": 1
+        },
+        {
+          "name": "mutate_bars",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 7,
+          "size": 1
+        },
+        {
+          "name": "seed",
+          "base": "uint32_t",
+          "dims": [],
+          "offset": 8,
+          "size": 4
+        }
+      ],
+      "size": 12
+    },
+    "bstep_t": {
+      "fields": [
+        {
+          "name": "note",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 0,
+          "size": 1
+        },
+        {
+          "name": "flags",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 1,
+          "size": 1
+        }
+      ],
+      "size": 2
+    },
+    "dpart_t": {
+      "fields": [
+        {
+          "name": "hit",
+          "base": "uint32_t",
+          "dims": [
+            11,
+            2
+          ],
+          "offset": 0,
+          "size": 88
+        },
+        {
+          "name": "accent",
+          "base": "uint32_t",
+          "dims": [
+            2
+          ],
+          "offset": 88,
+          "size": 8
+        },
+        {
+          "name": "len",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 96,
+          "size": 1
+        },
+        {
+          "name": "rate",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 97,
+          "size": 1
+        },
+        {
+          "name": "rsv",
+          "base": "uint8_t",
+          "dims": [
+            2
+          ],
+          "offset": 98,
+          "size": 2
+        }
+      ],
+      "size": 100
+    },
+    "sound_t": {
+      "fields": [
+        {
+          "name": "v",
+          "base": "uint8_t",
+          "dims": [
+            7,
+            12,
+            16
+          ],
+          "offset": 0,
+          "size": 1344
+        }
+      ],
+      "size": 1344
+    },
+    "settings_t": {
+      "fields": [
+        {
+          "name": "magic",
+          "base": "uint32_t",
+          "dims": [],
+          "offset": 0,
+          "size": 4
+        },
+        {
+          "name": "format",
+          "base": "uint32_t",
+          "dims": [],
+          "offset": 4,
+          "size": 4
+        },
+        {
+          "name": "palette",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 8,
+          "size": 1
+        },
+        {
+          "name": "keyled",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 9,
+          "size": 1
+        },
+        {
+          "name": "clk_out",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 10,
+          "size": 1
+        },
+        {
+          "name": "notes_out",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 11,
+          "size": 1
+        },
+        {
+          "name": "bpm_x10",
+          "base": "uint16_t",
+          "dims": [],
+          "offset": 12,
+          "size": 2
+        },
+        {
+          "name": "accent_q7",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 14,
+          "size": 1
+        },
+        {
+          "name": "keysound",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 15,
+          "size": 1
+        },
+        {
+          "name": "autosave_off",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 16,
+          "size": 1
+        },
+        {
+          "name": "rsv_bright",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 17,
+          "size": 1
+        },
+        {
+          "name": "stereo",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 18,
+          "size": 1
+        },
+        {
+          "name": "snd_rev",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 19,
+          "size": 1
+        },
+        {
+          "name": "midi_ch",
+          "base": "uint8_t",
+          "dims": [
+            5
+          ],
+          "offset": 20,
+          "size": 5
+        },
+        {
+          "name": "out_loud",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 25,
+          "size": 1
+        },
+        {
+          "name": "usb_full",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 26,
+          "size": 1
+        },
+        {
+          "name": "one_core",
+          "base": "uint8_t",
+          "dims": [],
+          "offset": 27,
+          "size": 1
+        }
+      ],
+      "size": 28
+    }
+  },
+  "packed_regions": [
+    "widerLocks: raw byte offsets are reported without interpreting reserved encoding",
+    "euclidean: all33 per-voice fields decoded by shared readback client"
+  ]
+}

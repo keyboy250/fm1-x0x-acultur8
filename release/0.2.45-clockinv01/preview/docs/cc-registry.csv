@@ -1,0 +1,783 @@
+id,name,channel,cc,range,context,status
+sound.909.BD.0,Tune,1,0,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.BD.1,Attack,1,1,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.BD.2,Decay,1,2,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.BD.3,Level,1,3,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.BD.4,P.Dpth,1,4,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.BD.5,Pitch,1,5,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.BD.6,Drive,1,6,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.BD.7,Dist,1,7,"[0, 6]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.BD.8,Rev,1,8,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.BD.9,Dly,1,9,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.BD.10,Pan,1,10,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.SD.0,Tune,1,16,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.SD.1,Tone,1,17,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.SD.2,Snappy,1,18,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.SD.3,Decay,1,19,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.SD.4,Level,1,20,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.SD.5,Drive,1,21,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.SD.6,Dist,1,22,"[0, 6]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.SD.7,Rev,1,23,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.SD.8,Dly,1,24,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.SD.9,Pan,1,25,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.LT.0,Tune,1,64,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.LT.1,Decay,1,65,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.LT.2,Level,1,66,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.LT.3,Attack,1,67,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.LT.4,Drive,1,68,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.LT.5,Dist,1,69,"[0, 6]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.LT.6,Rev,1,70,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.LT.7,Dly,1,71,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.LT.8,Pan,1,72,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.MT.0,Tune,1,80,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.MT.1,Decay,1,81,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.MT.2,Level,1,82,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.MT.3,Attack,1,83,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.MT.4,Drive,1,84,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.MT.5,Dist,1,85,"[0, 6]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.MT.6,Rev,1,86,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.MT.7,Dly,1,87,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.MT.8,Pan,1,88,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.HT.0,Tune,1,96,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.HT.1,Decay,1,97,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.HT.2,Level,1,98,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.HT.3,Attack,1,99,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.HT.4,Drive,1,100,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.HT.5,Dist,1,101,"[0, 6]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.HT.6,Rev,1,102,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.HT.7,Dly,1,103,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.HT.8,Pan,1,104,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.RS.0,Level,1,112,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.RS.1,Tune,1,113,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.RS.2,Drive,1,114,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.RS.3,Dist,1,115,"[0, 6]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.RS.4,Rev,1,116,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.RS.5,Dly,1,117,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.RS.6,Pan,1,118,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.CP.0,Level,2,8,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.CP.1,Tune,2,9,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.CP.2,Tail,2,10,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.CP.3,Drive,2,11,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.CP.4,Dist,2,12,"[0, 6]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.CP.5,Rev,2,13,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.CP.6,Dly,2,14,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.CP.7,Pan,2,15,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.CH.0,Decay,2,24,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.CH.1,Level,2,25,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.CH.2,Tune,2,26,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.CH.3,Drive,2,27,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.CH.4,Dist,2,28,"[0, 6]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.CH.5,Rev,2,29,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.CH.6,Dly,2,30,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.CH.7,Pan,2,31,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.OH.0,Decay,2,72,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.OH.1,Level,2,73,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.OH.2,Tune,2,74,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.OH.3,Drive,2,75,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.OH.4,Dist,2,76,"[0, 6]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.OH.5,Rev,2,77,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.OH.6,Dly,2,78,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.OH.7,Pan,2,79,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.CR.0,Tune,2,88,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.CR.1,Level,2,89,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.CR.2,Decay,2,90,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.CR.3,Drive,2,91,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.CR.4,Dist,2,92,"[0, 6]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.CR.5,Rev,2,93,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.CR.6,Dly,2,94,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.CR.7,Pan,2,95,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.RD.0,Tune,2,104,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.RD.1,Level,2,105,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.RD.2,Decay,2,106,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.RD.3,Drive,2,107,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.RD.4,Dist,2,108,"[0, 6]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.RD.5,Rev,2,109,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.RD.6,Dly,2,110,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.RD.7,Pan,2,111,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.KIT.0,Accent,3,0,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.909.KIT.1,Veloc,3,1,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.BD.0,Level,3,16,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.BD.1,Tone,3,17,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.BD.2,Decay,3,18,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.BD.3,Tune,3,19,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.BD.4,Attack,3,20,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.BD.5,Drive,3,21,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.BD.6,Dist,3,22,"[0, 6]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.BD.7,Rev,3,23,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.BD.8,Dly,3,24,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.BD.9,Pan,3,25,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.SD.0,Level,3,64,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.SD.1,Tone,3,65,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.SD.2,Snappy,3,66,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.SD.3,Tune,3,67,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.SD.4,Decay,3,68,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.SD.5,Drive,3,69,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.SD.6,Dist,3,70,"[0, 6]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.SD.7,Rev,3,71,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.SD.8,Dly,3,72,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.SD.9,Pan,3,73,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.LT.0,Level,3,80,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.LT.1,Tune,3,81,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.LT.2,Decay,3,82,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.LT.3,Sound,3,83,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.LT.4,Drive,3,84,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.LT.5,Dist,3,85,"[0, 6]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.LT.6,Rev,3,86,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.LT.7,Dly,3,87,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.LT.8,Pan,3,88,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.MT.0,Level,3,96,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.MT.1,Tune,3,97,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.MT.2,Decay,3,98,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.MT.3,Sound,3,99,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.MT.4,Drive,3,100,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.MT.5,Dist,3,101,"[0, 6]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.MT.6,Rev,3,102,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.MT.7,Dly,3,103,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.MT.8,Pan,3,104,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.HT.0,Level,3,112,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.HT.1,Tune,3,113,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.HT.2,Decay,3,114,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.HT.3,Sound,3,115,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.HT.4,Drive,3,116,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.HT.5,Dist,3,117,"[0, 6]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.HT.6,Rev,3,118,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.HT.7,Dly,3,119,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.HT.8,Pan,4,0,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.RS.0,Level,4,8,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.RS.1,Tune,4,9,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.RS.2,Decay,4,10,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.RS.3,Sound,4,11,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.RS.4,Drive,4,12,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.RS.5,Dist,4,13,"[0, 6]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.RS.6,Rev,4,14,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.RS.7,Dly,4,15,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.RS.8,Pan,4,16,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CP.0,Level,4,24,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CP.1,Tune,4,25,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CP.2,Decay,4,26,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CP.3,Attack,4,27,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CP.4,Sound,4,28,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CP.5,Drive,4,29,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CP.6,Dist,4,30,"[0, 6]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CP.7,Rev,4,31,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CP.8,Dly,4,64,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CP.9,Pan,4,65,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CB.0,Level,4,72,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CB.1,Tune,4,73,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CB.2,Decay,4,74,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CB.3,Drive,4,75,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CB.4,Dist,4,76,"[0, 6]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CB.5,Rev,4,77,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CB.6,Dly,4,78,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CB.7,Pan,4,79,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CY.0,Level,4,88,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CY.1,Decay,4,89,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CY.2,Tune,4,90,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CY.3,Drive,4,91,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CY.4,Dist,4,92,"[0, 6]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CY.5,Rev,4,93,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CY.6,Dly,4,94,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CY.7,Pan,4,95,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.OH.0,Level,4,104,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.OH.1,Decay,4,105,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.OH.2,Tune,4,106,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.OH.3,Drive,4,107,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.OH.4,Dist,4,108,"[0, 6]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.OH.5,Rev,4,109,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.OH.6,Dly,4,110,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.OH.7,Pan,4,111,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CH.0,Level,5,0,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CH.1,Tune,5,1,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CH.2,Decay,5,2,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CH.3,Drive,5,3,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CH.4,Dist,5,4,"[0, 6]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CH.5,Rev,5,5,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CH.6,Dly,5,6,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.CH.7,Pan,5,7,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.KIT.0,Level,5,16,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.808.KIT.1,Accent,5,17,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.303.A.0,Cutoff,5,64,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.303.A.1,Reso,5,65,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.303.A.2,EnvMod,5,66,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.303.A.3,Decay,5,67,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.303.A.4,Accent,5,68,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.303.A.5,Wave,5,69,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.303.A.6,Tune,5,70,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.303.A.7,Volume,5,71,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.303.A.8,Drive,5,72,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.303.A.9,DrvTyp,5,73,"[0, 2]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.303.A.10,Slide,5,74,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.303.A.11,AccDec,5,75,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.303.B.0,Cutoff,5,80,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.303.B.1,Reso,5,81,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.303.B.2,EnvMod,5,82,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.303.B.3,Decay,5,83,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.303.B.4,Accent,5,84,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.303.B.5,Wave,5,85,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.303.B.6,Tune,5,86,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.303.B.7,Volume,5,87,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.303.B.8,Drive,5,88,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.303.B.9,DrvTyp,5,89,"[0, 2]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.303.B.10,Slide,5,90,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.303.B.11,AccDec,5,91,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.FX.GLOBAL.0,Volume,5,112,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.FX.GLOBAL.1,Dist,5,113,"[0, 7]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.FX.GLOBAL.2,Drive,5,114,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.FX.GLOBAL.3,Comp,5,115,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.FX.GLOBAL.4,RvDec,5,116,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.FX.GLOBAL.5,RvTone,5,117,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.FX.GLOBAL.6,RvHPF,5,118,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.FX.GLOBAL.7,RvLvl,5,119,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.FX.GLOBAL.8,DlTime,6,0,"[0, 12]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.FX.GLOBAL.9,DlFdbk,6,1,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.FX.GLOBAL.10,DlTone,6,2,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.FX.GLOBAL.11,DlLvl,6,3,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.FX.GLOBAL.12,DlHPF,6,4,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.FX.GLOBAL.13,DlType,6,5,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.FX.GLOBAL.14,Wear,6,6,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.FX.GLOBAL.15,Ping,6,7,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MIX.909.0,LEVEL,6,24,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MIX.909.1,REV,6,25,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MIX.909.2,DLY,6,26,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MIX.909.3,PAN,6,27,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MIX.808.0,LEVEL,6,72,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MIX.808.1,REV,6,73,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MIX.808.2,DLY,6,74,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MIX.808.3,PAN,6,75,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MIX.303A.0,LEVEL,6,88,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MIX.303A.1,REV,6,89,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MIX.303A.2,DLY,6,90,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MIX.303A.3,PAN,6,91,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MIX.303B.0,LEVEL,6,104,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MIX.303B.1,REV,6,105,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MIX.303B.2,DLY,6,106,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MIX.303B.3,PAN,6,107,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MASTER.GLOBAL.0,THRESH,7,16,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MASTER.GLOBAL.1,RATIO,7,17,"[0, 9]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MASTER.GLOBAL.2,ATTACK,7,18,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MASTER.GLOBAL.3,RELEAS,7,19,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MASTER.GLOBAL.4,MAKEUP,7,20,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MASTER.GLOBAL.5,MIX,7,21,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MASTER.GLOBAL.6,PUMP,7,22,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MASTER.GLOBAL.7,PUMP BY,7,23,"[0, 2]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MASTER.GLOBAL.8,FILTER,7,24,"[0, 3]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MASTER.GLOBAL.9,CUTOFF,7,25,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MASTER.GLOBAL.10,RESO,7,26,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MASTER.GLOBAL.11,LIMIT,7,27,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MASTER.GLOBAL.12,COMP,7,28,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sound.MASTER.GLOBAL.13,FILTER,7,29,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.0.highpass,highpass,7,80,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.0.lowpass,lowpass,7,81,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.0.boost,boost,7,82,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.0.ceiling,ceiling,7,83,"[0, 48]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.0.release,release,7,84,"[10, 250]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.0.flags,flags,7,85,"[0, 15]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.0.enabled,enabled,7,86,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.0.highpass_enabled,highpass_enabled,7,87,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.0.lowpass_enabled,lowpass_enabled,7,88,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.0.limiter_enabled,limiter_enabled,7,89,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.1.highpass,highpass,7,92,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.1.lowpass,lowpass,7,93,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.1.boost,boost,7,94,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.1.ceiling,ceiling,7,95,"[0, 48]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.1.release,release,7,96,"[10, 250]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.1.flags,flags,7,97,"[0, 15]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.1.enabled,enabled,7,98,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.1.highpass_enabled,highpass_enabled,7,99,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.1.lowpass_enabled,lowpass_enabled,7,100,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.1.limiter_enabled,limiter_enabled,7,101,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.2.highpass,highpass,7,104,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.2.lowpass,lowpass,7,105,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.2.boost,boost,7,106,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.2.ceiling,ceiling,7,107,"[0, 48]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.2.release,release,7,108,"[10, 250]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.2.flags,flags,7,109,"[0, 15]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.2.enabled,enabled,7,110,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.2.highpass_enabled,highpass_enabled,7,111,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.2.lowpass_enabled,lowpass_enabled,7,112,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.2.limiter_enabled,limiter_enabled,7,113,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.3.highpass,highpass,7,116,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.3.lowpass,lowpass,7,117,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.3.boost,boost,7,118,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.3.ceiling,ceiling,7,119,"[0, 48]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.3.release,release,8,0,"[10, 250]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.3.flags,flags,8,1,"[0, 15]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.3.enabled,enabled,8,2,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.3.highpass_enabled,highpass_enabled,8,3,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.3.lowpass_enabled,lowpass_enabled,8,4,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.3.limiter_enabled,limiter_enabled,8,5,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.4.highpass,highpass,8,8,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.4.lowpass,lowpass,8,9,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.4.boost,boost,8,10,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.4.ceiling,ceiling,8,11,"[0, 48]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.4.release,release,8,12,"[10, 250]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.4.flags,flags,8,13,"[0, 15]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.4.enabled,enabled,8,14,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.4.highpass_enabled,highpass_enabled,8,15,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.4.lowpass_enabled,lowpass_enabled,8,16,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.4.limiter_enabled,limiter_enabled,8,17,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.5.highpass,highpass,8,20,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.5.lowpass,lowpass,8,21,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.5.boost,boost,8,22,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.5.ceiling,ceiling,8,23,"[0, 48]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.5.release,release,8,24,"[10, 250]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.5.flags,flags,8,25,"[0, 15]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.5.enabled,enabled,8,26,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.5.highpass_enabled,highpass_enabled,8,27,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.5.lowpass_enabled,lowpass_enabled,8,28,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.5.limiter_enabled,limiter_enabled,8,29,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.6.highpass,highpass,8,64,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.6.lowpass,lowpass,8,65,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.6.boost,boost,8,66,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.6.ceiling,ceiling,8,67,"[0, 48]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.6.release,release,8,68,"[10, 250]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.6.flags,flags,8,69,"[0, 15]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.6.enabled,enabled,8,70,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.6.highpass_enabled,highpass_enabled,8,71,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.6.lowpass_enabled,lowpass_enabled,8,72,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.6.limiter_enabled,limiter_enabled,8,73,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.7.highpass,highpass,8,76,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.7.lowpass,lowpass,8,77,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.7.boost,boost,8,78,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.7.ceiling,ceiling,8,79,"[0, 48]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.7.release,release,8,80,"[10, 250]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.7.flags,flags,8,81,"[0, 15]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.7.enabled,enabled,8,82,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.7.highpass_enabled,highpass_enabled,8,83,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.7.lowpass_enabled,lowpass_enabled,8,84,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.7.limiter_enabled,limiter_enabled,8,85,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.8.highpass,highpass,8,88,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.8.lowpass,lowpass,8,89,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.8.boost,boost,8,90,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.8.ceiling,ceiling,8,91,"[0, 48]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.8.release,release,8,92,"[10, 250]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.8.flags,flags,8,93,"[0, 15]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.8.enabled,enabled,8,94,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.8.highpass_enabled,highpass_enabled,8,95,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.8.lowpass_enabled,lowpass_enabled,8,96,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.8.limiter_enabled,limiter_enabled,8,97,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.9.highpass,highpass,8,100,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.9.lowpass,lowpass,8,101,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.9.boost,boost,8,102,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.9.ceiling,ceiling,8,103,"[0, 48]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.9.release,release,8,104,"[10, 250]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.9.flags,flags,8,105,"[0, 15]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.9.enabled,enabled,8,106,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.9.highpass_enabled,highpass_enabled,8,107,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.9.lowpass_enabled,lowpass_enabled,8,108,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.9.limiter_enabled,limiter_enabled,8,109,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.10.highpass,highpass,8,112,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.10.lowpass,lowpass,8,113,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.10.boost,boost,8,114,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.10.ceiling,ceiling,8,115,"[0, 48]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.10.release,release,8,116,"[10, 250]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.10.flags,flags,8,117,"[0, 15]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.10.enabled,enabled,8,118,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.10.highpass_enabled,highpass_enabled,8,119,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.10.lowpass_enabled,lowpass_enabled,9,0,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.10.limiter_enabled,limiter_enabled,9,1,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.11.highpass,highpass,9,4,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.11.lowpass,lowpass,9,5,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.11.boost,boost,9,6,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.11.ceiling,ceiling,9,7,"[0, 48]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.11.release,release,9,8,"[10, 250]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.11.flags,flags,9,9,"[0, 15]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.11.enabled,enabled,9,10,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.11.highpass_enabled,highpass_enabled,9,11,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.11.lowpass_enabled,lowpass_enabled,9,12,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.11.limiter_enabled,limiter_enabled,9,13,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.12.highpass,highpass,9,16,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.12.lowpass,lowpass,9,17,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.12.boost,boost,9,18,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.12.ceiling,ceiling,9,19,"[0, 48]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.12.release,release,9,20,"[10, 250]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.12.flags,flags,9,21,"[0, 15]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.12.enabled,enabled,9,22,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.12.highpass_enabled,highpass_enabled,9,23,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.12.lowpass_enabled,lowpass_enabled,9,24,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.12.limiter_enabled,limiter_enabled,9,25,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.13.highpass,highpass,9,28,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.13.lowpass,lowpass,9,29,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.13.boost,boost,9,30,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.13.ceiling,ceiling,9,31,"[0, 48]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.13.release,release,9,64,"[10, 250]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.13.flags,flags,9,65,"[0, 15]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.13.enabled,enabled,9,66,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.13.highpass_enabled,highpass_enabled,9,67,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.13.lowpass_enabled,lowpass_enabled,9,68,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.13.limiter_enabled,limiter_enabled,9,69,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.14.highpass,highpass,9,72,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.14.lowpass,lowpass,9,73,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.14.boost,boost,9,74,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.14.ceiling,ceiling,9,75,"[0, 48]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.14.release,release,9,76,"[10, 250]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.14.flags,flags,9,77,"[0, 15]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.14.enabled,enabled,9,78,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.14.highpass_enabled,highpass_enabled,9,79,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.14.lowpass_enabled,lowpass_enabled,9,80,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.14.limiter_enabled,limiter_enabled,9,81,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.15.highpass,highpass,9,84,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.15.lowpass,lowpass,9,85,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.15.boost,boost,9,86,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.15.ceiling,ceiling,9,87,"[0, 48]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.15.release,release,9,88,"[10, 250]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.15.flags,flags,9,89,"[0, 15]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.15.enabled,enabled,9,90,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.15.highpass_enabled,highpass_enabled,9,91,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.15.lowpass_enabled,lowpass_enabled,9,92,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.15.limiter_enabled,limiter_enabled,9,93,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.16.highpass,highpass,9,96,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.16.lowpass,lowpass,9,97,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.16.boost,boost,9,98,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.16.ceiling,ceiling,9,99,"[0, 48]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.16.release,release,9,100,"[10, 250]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.16.flags,flags,9,101,"[0, 15]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.16.enabled,enabled,9,102,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.16.highpass_enabled,highpass_enabled,9,103,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.16.lowpass_enabled,lowpass_enabled,9,104,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.16.limiter_enabled,limiter_enabled,9,105,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.17.highpass,highpass,9,108,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.17.lowpass,lowpass,9,109,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.17.boost,boost,9,110,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.17.ceiling,ceiling,9,111,"[0, 48]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.17.release,release,9,112,"[10, 250]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.17.flags,flags,9,113,"[0, 15]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.17.enabled,enabled,9,114,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.17.highpass_enabled,highpass_enabled,9,115,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.17.lowpass_enabled,lowpass_enabled,9,116,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.17.limiter_enabled,limiter_enabled,9,117,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.18.highpass,highpass,10,0,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.18.lowpass,lowpass,10,1,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.18.boost,boost,10,2,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.18.ceiling,ceiling,10,3,"[0, 48]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.18.release,release,10,4,"[10, 250]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.18.flags,flags,10,5,"[0, 15]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.18.enabled,enabled,10,6,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.18.highpass_enabled,highpass_enabled,10,7,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.18.lowpass_enabled,lowpass_enabled,10,8,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.18.limiter_enabled,limiter_enabled,10,9,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.19.highpass,highpass,10,12,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.19.lowpass,lowpass,10,13,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.19.boost,boost,10,14,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.19.ceiling,ceiling,10,15,"[0, 48]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.19.release,release,10,16,"[10, 250]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.19.flags,flags,10,17,"[0, 15]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.19.enabled,enabled,10,18,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.19.highpass_enabled,highpass_enabled,10,19,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.19.lowpass_enabled,lowpass_enabled,10,20,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.19.limiter_enabled,limiter_enabled,10,21,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.20.highpass,highpass,10,24,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.20.lowpass,lowpass,10,25,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.20.boost,boost,10,26,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.20.ceiling,ceiling,10,27,"[0, 48]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.20.release,release,10,28,"[10, 250]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.20.flags,flags,10,29,"[0, 15]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.20.enabled,enabled,10,30,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.20.highpass_enabled,highpass_enabled,10,31,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.20.lowpass_enabled,lowpass_enabled,10,64,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.20.limiter_enabled,limiter_enabled,10,65,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.21.highpass,highpass,10,68,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.21.lowpass,lowpass,10,69,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.21.boost,boost,10,70,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.21.ceiling,ceiling,10,71,"[0, 48]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.21.release,release,10,72,"[10, 250]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.21.flags,flags,10,73,"[0, 15]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.21.enabled,enabled,10,74,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.21.highpass_enabled,highpass_enabled,10,75,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.21.lowpass_enabled,lowpass_enabled,10,76,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.21.limiter_enabled,limiter_enabled,10,77,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.22.highpass,highpass,10,80,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.22.lowpass,lowpass,10,81,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.22.boost,boost,10,82,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.22.ceiling,ceiling,10,83,"[0, 48]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.22.release,release,10,84,"[10, 250]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.22.flags,flags,10,85,"[0, 15]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.22.enabled,enabled,10,86,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.22.highpass_enabled,highpass_enabled,10,87,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.22.lowpass_enabled,lowpass_enabled,10,88,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.22.limiter_enabled,limiter_enabled,10,89,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.23.highpass,highpass,10,92,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.23.lowpass,lowpass,10,93,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.23.boost,boost,10,94,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.23.ceiling,ceiling,10,95,"[0, 48]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.23.release,release,10,96,"[10, 250]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.23.flags,flags,10,97,"[0, 15]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.23.enabled,enabled,10,98,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.23.highpass_enabled,highpass_enabled,10,99,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.23.lowpass_enabled,lowpass_enabled,10,100,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.23.limiter_enabled,limiter_enabled,10,101,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.24.highpass,highpass,10,104,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.24.lowpass,lowpass,10,105,"[20, 20000]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.24.boost,boost,10,106,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.24.ceiling,ceiling,10,107,"[0, 48]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.24.release,release,10,108,"[10, 250]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.24.flags,flags,10,109,"[0, 15]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.24.enabled,enabled,10,110,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.24.highpass_enabled,highpass_enabled,10,111,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.24.lowpass_enabled,lowpass_enabled,10,112,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+strip.24.limiter_enabled,limiter_enabled,10,113,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sync.global_mode,SYNC RATE MODE,,,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+sync.strip_override,RATE MODE,,,"[0, 3]","{""strip"": [0, 24]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+pref.SQ_SWING,SWING,11,20,"[0, 100]","{""pattern"": [0, 31]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+pref.SQ_DLEN,LENGTH,11,21,"[0, 63]","{""pattern"": [0, 31], ""kit"": [0, 1]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+pref.SQ_DRATE,RATE,11,22,"[0, 3]","{""pattern"": [0, 31], ""kit"": [0, 1]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+pref.SQ_BLEN,LENGTH,11,23,"[0, 63]","{""pattern"": [0, 31], ""bass"": [0, 1]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+pref.SQ_BRATE,RATE,11,24,"[0, 3]","{""pattern"": [0, 31], ""bass"": [0, 1]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+pref.SQ_BDIR,DIR,11,25,"[0, 3]","{""pattern"": [0, 31], ""bass"": [0, 1]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+pref.SQ_BTRANS,TRANSP,11,26,"[0, 48]","{""pattern"": [0, 31], ""bass"": [0, 1]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+pref.SQ_TEMPO,TEMPO,11,27,"[0, 255]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+pref.SQ_ACCENT,ACCENT,11,28,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+pref.SQ_CLK,CLOCK OUT,11,29,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+pref.SQ_NOTES,NOTES OUT,11,30,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+pref.SQ_THEME,THEME,11,31,"[0, 4]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+pref.SQ_KEYLED,LIGHTS,11,64,"[0, 2]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+pref.SQ_KEYSOUND,KEY SOUND,11,65,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+pref.SQ_AUTOSAVE,AUTOSAVE,11,66,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+generator.0,DENS,11,72,"[0, 100]","{""pattern"": [0, 31], ""bass"": [0, 1]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+generator.1,ACCENT,11,73,"[0, 100]","{""pattern"": [0, 31], ""bass"": [0, 1]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+generator.2,SLIDE,11,74,"[0, 100]","{""pattern"": [0, 31], ""bass"": [0, 1]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+generator.3,OCTS,11,75,"[0, 2]","{""pattern"": [0, 31], ""bass"": [0, 1]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+generator.4,ROOT,11,76,"[0, 11]","{""pattern"": [0, 31], ""bass"": [0, 1]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+generator.5,SCALE,11,77,"[0, 5]","{""pattern"": [0, 31], ""bass"": [0, 1]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+generator.6,OCTAVE,11,78,"[0, 4]","{""pattern"": [0, 31], ""bass"": [0, 1]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+generator.7,MUTATE,11,79,"[0, 16]","{""pattern"": [0, 31], ""bass"": [0, 1]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+part.channel.0,PS-909 MIDI CH,11,104,"[0, 16]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+part.channel.1,PS-808 MIDI CH,11,105,"[0, 16]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+part.channel.2,303A MIDI CH,11,106,"[0, 16]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+part.channel.3,303B MIDI CH,11,107,"[0, 16]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+pref.OUT_P,OUTPUT,11,112,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+pref.USBA_P,USB AUDIO,11,113,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+pref.FREEPLAY_P,FREE PLAY,11,114,"[0, 1]","{""bass"": [0, 1]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+pref.SREP_P,REPEAT,11,115,"[0, 7]","{""block"": [0, 191]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+pref.STALLS_P,STALLS,11,116,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+pref.BATT_P,BATTERY,,,"[0, 5]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+song.0,PS-909,12,4,"[0, 31]","{""block"": [0, 191]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+song.1,PS-808,12,5,"[0, 31]","{""block"": [0, 191]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+song.2,303A,12,6,"[0, 31]","{""block"": [0, 191]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+song.3,303B,12,7,"[0, 31]","{""block"": [0, 191]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+song.5,LENGTH,12,9,"[0, 192]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+action.0,No action,,,"[0, 127]","{""pattern"": [0, 31], ""part"": [0, 4], ""block"": [0, 191]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+action.1,SAVE PROJECT,12,17,"[0, 127]","{""pattern"": [0, 31], ""part"": [0, 4], ""block"": [0, 191]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+action.2,CLEAR THIS PART,12,18,"[0, 127]","{""pattern"": [0, 31], ""part"": [0, 4], ""block"": [0, 191]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+action.3,CLEAR PATTERN,12,19,"[0, 127]","{""pattern"": [0, 31], ""part"": [0, 4], ""block"": [0, 191]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+action.4,COPY PATTERN,12,20,"[0, 127]","{""pattern"": [0, 31], ""part"": [0, 4], ""block"": [0, 191]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+action.5,FACTORY RESET,12,21,"[0, 127]","{""pattern"": [0, 31], ""part"": [0, 4], ""block"": [0, 191]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+action.6,ABOUT X0X,12,22,"[0, 127]","{""pattern"": [0, 31], ""part"": [0, 4], ""block"": [0, 191]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+action.7,INSERT BAR,12,23,"[0, 127]","{""pattern"": [0, 31], ""part"": [0, 4], ""block"": [0, 191]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+action.8,DELETE BAR,12,24,"[0, 127]","{""pattern"": [0, 31], ""part"": [0, 4], ""block"": [0, 191]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+action.9,CLEAR SONG,12,25,"[0, 127]","{""pattern"": [0, 31], ""part"": [0, 4], ""block"": [0, 191]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+action.10,PERFORMANCE,12,26,"[0, 127]","{""pattern"": [0, 31], ""part"": [0, 4], ""block"": [0, 191]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+action.11,RUN PERF TEST,12,27,"[0, 127]","{""pattern"": [0, 31], ""part"": [0, 4], ""block"": [0, 191]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+action.12,DUP AS VARIATION,,,"[0, 127]","{""pattern"": [0, 31], ""part"": [0, 4], ""block"": [0, 191]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+action.13,EDIT BLOCK NOTES,,,"[0, 127]","{""pattern"": [0, 31], ""part"": [0, 4], ""block"": [0, 191]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+action.14,QUEUE BLOCK,,,"[0, 127]","{""pattern"": [0, 31], ""part"": [0, 4], ""block"": [0, 191]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+action.15,DELETE BLOCK,,,"[0, 127]","{""pattern"": [0, 31], ""part"": [0, 4], ""block"": [0, 191]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+action.16,UNDO,,,"[0, 127]","{""pattern"": [0, 31], ""part"": [0, 4], ""block"": [0, 191]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+action.17,PASTE KEEP ACC/SW,,,"[0, 127]","{""pattern"": [0, 31], ""part"": [0, 4], ""block"": [0, 191]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+action.18,COPY/PASTE SEQUENCES,,,"[0, 127]","{""pattern"": [0, 31], ""part"": [0, 4], ""block"": [0, 191]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+system.one_core,Second core disabled at next power-on,,,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+selector.pattern,selector.pattern,12,74,"[0, 31]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+selector.part,selector.part,12,75,"[0, 4]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+selector.drum,selector.drum,12,76,"[0, 10]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+selector.bass,selector.bass,12,77,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+selector.step,selector.step,12,78,"[0, 63]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+selector.block_low,selector.block_low,12,79,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+selector.block_high,selector.block_high,12,80,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+selector.motion_low,selector.motion_low,12,81,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+selector.motion_high,selector.motion_high,12,82,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+pref.break_slot_a,pref.break_slot_a,12,83,"[0, 127]","{""pattern"": [0, 31]}",historical/retired sampler scope; not advertised as current
+pref.break_slot_b,pref.break_slot_b,12,84,"[0, 127]","{""pattern"": [0, 31]}",historical/retired sampler scope; not advertised as current
+pref.song_edit_block,pref.song_edit_block,12,85,"[0, 191]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+pref.tape_macro,pref.tape_macro,12,86,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+step.drum_hit,step.drum_hit,12,87,"[0, 1]","{""pattern"": [0, 31], ""kit"": [0, 1], ""drum"": [0, 10], ""step"": [0, 63]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+step.drum_accent,step.drum_accent,12,88,"[0, 1]","{""pattern"": [0, 31], ""kit"": [0, 1], ""step"": [0, 63]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+step.bass_note,step.bass_note,12,89,"[0, 127]","{""pattern"": [0, 31], ""bass"": [0, 1], ""step"": [0, 63]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+step.bass_gate,step.bass_gate,12,90,"[0, 2]","{""pattern"": [0, 31], ""bass"": [0, 1], ""step"": [0, 63]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+step.bass_accent,step.bass_accent,12,91,"[0, 1]","{""pattern"": [0, 31], ""bass"": [0, 1], ""step"": [0, 63]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+step.bass_slide,step.bass_slide,12,92,"[0, 1]","{""pattern"": [0, 31], ""bass"": [0, 1], ""step"": [0, 63]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+step.break_allowed,step.break_allowed,12,93,"[0, 1]","{""pattern"": [0, 31], ""step"": [0, 63]}",historical/retired sampler scope; not advertised as current
+motion.value,motion.value,12,95,"[0, 255]","{""lane"": [0, 159], ""step"": [0, 63]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+motion.target,motion.target,12,96,"[0, 7]","{""lane"": [0, 159]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+motion.voice,motion.voice,12,97,"[0, 127]","{""lane"": [0, 159]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+motion.param,motion.param,12,98,"[0, 15]","{""lane"": [0, 159]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+motion.pattern,motion.pattern,12,99,"[0, 31]","{""lane"": [0, 159]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+motion.part,motion.part,12,100,"[0, 4]","{""lane"": [0, 159]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+motion.record,motion.record,12,101,"[0, 1]","{""lane"": [0, 159]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+motion.hold,motion.hold,12,102,"[0, 1]","{""lane"": [0, 159]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+motion.clear,motion.clear,12,103,"[0, 1]","{""lane"": [0, 159]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+probability.value,probability.value,12,104,"[0, 135]","{""pattern"": [0, 31], ""part"": [0, 4], ""drum"": [0, 10], ""step"": [0, 63]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+performance.mute,performance.mute,12,105,"[0, 1]","{""strip"": [0, 24]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+performance.solo,performance.solo,12,106,"[0, 1]","{""strip"": [0, 24]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+performance.pattern_cue,performance.pattern_cue,12,107,"[0, 31]","{""part"": [0, 4]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+performance.chain_start,performance.chain_start,12,108,"[0, 31]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+performance.chain_end,performance.chain_end,12,109,"[0, 31]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+performance.song_enabled,performance.song_enabled,12,110,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+performance.song_record,performance.song_record,12,111,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+generator.new,generator.new,12,112,"[0, 1]","{""pattern"": [0, 31], ""bass"": [0, 1]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+generator.mutate,generator.mutate,12,113,"[0, 1]","{""pattern"": [0, 31], ""bass"": [0, 1]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+generator.seed_byte,generator.seed_byte,12,114,"[0, 255]","{""pattern"": [0, 31], ""bass"": [0, 1], ""seed_byte"": [0, 3]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+arrangement.enabled,arrangement.enabled,12,115,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+arrangement.length,arrangement.length,12,116,"[0, 192]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+arrangement.key,arrangement.key,12,117,"[0, 11]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+arrangement.mode,arrangement.mode,12,118,"[0, 9]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+arrangement.parent,arrangement.parent,12,119,"[0, 255]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+arrangement.degree,arrangement.degree,13,0,"[0, 7]","{""block"": [0, 191]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+arrangement.duration,arrangement.duration,13,1,"[1, 32]","{""block"": [0, 191]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+arrangement.pattern,arrangement.pattern,13,2,"[0, 31]","{""block"": [0, 191], ""part"": [0, 4]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+arrangement.mute,arrangement.mute,13,3,"[0, 1]","{""block"": [0, 191], ""part"": [0, 4]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+arrangement.queue,arrangement.queue,13,4,"[0, 191]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+follow.mode,follow.mode,13,5,"[0, 3]","{""bass"": [0, 1]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+follow.low,follow.low,13,6,"[0, 127]","{""bass"": [0, 1]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+follow.high,follow.high,13,7,"[0, 127]","{""bass"": [0, 1]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+pad.channel,pad.channel,13,8,"[0, 255]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+pad.root,pad.root,13,9,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+pad.low,pad.low,13,10,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+pad.high,pad.high,13,11,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+selector.kit,selector.kit,13,12,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+selector.strip,selector.strip,13,13,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+selector.seed_byte,selector.seed_byte,13,14,"[0, 3]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+selector.commit,selector.commit,13,15,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+selector.parameter_low,selector.parameter_low,13,16,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+selector.parameter_high,selector.parameter_high,13,17,"[0, 15]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+value.exact_low7,value.exact_low7,13,18,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+value.exact_mid7,value.exact_mid7,13,19,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+value.exact_high2,value.exact_high2,13,20,"[0, 3]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+value.exact_commit,value.exact_commit,13,21,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+lane.length,Individual sound-lane length,13,104,"[1, 64]","{""pattern"": [0, 31], ""strip"": [0, 24]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+lane.rate,Individual sound-lane rate,13,105,"[0, 7]","{""pattern"": [0, 31], ""strip"": [0, 24]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+value.exact_high7,21-bit exact value high chunk,13,106,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+lane.mode,Prepared independent clock mode,13,107,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+selector.destination_pattern,Explicit pattern-copy destination,13,108,"[0, 31]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+action_control.arm,Arm destructive native action,13,109,"[0, 11]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+action_control.cancel,Cancel source action arm,13,110,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+rate.enable,Enable expanded rates (stopped),13,111,"[0, 1]","{""pattern"": [0, 31], ""strip"": [0, 24]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+rate.exact,Expanded exact division,13,112,"[0, 20]","{""pattern"": [0, 31], ""strip"": [0, 24]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+rate.family,Rate sweep family,13,113,"[0, 3]","{""pattern"": [0, 31], ""strip"": [0, 24]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+rate.boundary,Rate latch boundary,13,114,"[0, 1]","{""pattern"": [0, 31], ""strip"": [0, 24]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+rate.hysteresis,Rate sweep hysteresis CC units,13,115,"[0, 2]","{""pattern"": [0, 31], ""strip"": [0, 24]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+rate.sweep_v1,Family-safe rate sweep ABI1,13,116,"[0, 127]","{""pattern"": [0, 31], ""strip"": [0, 24]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+output.master_knob,MASTER gain Q12,13,76,"[0, 4096]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+slice.level_percent,slice.level_percent,13,80,"[0, 100]",{},historical/retired sampler scope; not advertised as current
+slice.repeat,slice.repeat,13,81,"[0, 1]",{},historical/retired sampler scope; not advertised as current
+slice.layer,slice.layer,13,82,"[0, 1]",{},historical/retired sampler scope; not advertised as current
+slice.source_bpm_milli,slice.source_bpm_milli,13,83,"[20000, 300000]",{},historical/retired sampler scope; not advertised as current
+slice.audition_index,slice.audition_index,13,84,"[0, 63]",{},historical/retired sampler scope; not advertised as current
+slice.play,slice.play,13,85,"[0, 1]",{},historical/retired sampler scope; not advertised as current
+slice.stop,slice.stop,13,86,"[0, 1]",{},historical/retired sampler scope; not advertised as current
+slice.arm_sync,slice.arm_sync,13,87,"[0, 1]",{},historical/retired sampler scope; not advertised as current
+slice.import,slice.import,13,88,"[0, 1]",{},historical/retired sampler scope; not advertised as current
+slice.demo,slice.demo,13,89,"[0, 1]",{},historical/retired sampler scope; not advertised as current
+slice.save_import,slice.save_import,13,90,"[0, 1]",{},historical/retired sampler scope; not advertised as current
+slice.reopen_import,slice.reopen_import,13,91,"[0, 1]",{},historical/retired sampler scope; not advertised as current
+slice.export,slice.export,13,92,"[0, 1]",{},historical/retired sampler scope; not advertised as current
+editor.undo,editor.undo,13,93,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+editor.redo,editor.redo,13,94,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+transport.play,transport.play,13,95,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+transport.stop,transport.stop,13,96,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+transport.record,transport.record,13,97,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+route.connect_permission,route.connect_permission,,,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+route.output_selection,route.output_selection,,,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+route.activate,route.activate,,,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+route.retry_cleanup,route.retry_cleanup,,,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+route.disconnect,route.disconnect,,,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+file.audio_selection,file.audio_selection,,,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+file.marker_selection,file.marker_selection,,,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+file.hardware_slot_upload,file.hardware_slot_upload,,,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+file.hardware_slot_clear,file.hardware_slot_clear,,,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.navigation,ui.navigation,,,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.keyboard_latch,ui.keyboard_latch,,,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.factory_reset,ui.factory_reset,,,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.pattern_copy.source,Stopped copy source,15,9,"[0, 31]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.pattern_copy.destination,Stopped copy destination,15,10,"[0, 31]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.pattern_copy.scope,Stopped copy scope,15,11,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.constrained_generation.mode,Constrained generation mode,14,91,"[0, 4]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.constrained_generation.chord_block,Constrained generation chord_block,14,92,"[0, 191]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.constrained_generation.generate_confirmed,Constrained generation generate_confirmed,14,93,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.drum_generation.density,Drum generation density,14,94,"[0, 100]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.drum_generation.positions,Drum generation positions,14,95,"[0, 3]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.drum_generation.anchors,Drum generation anchors,14,96,"[0, 5]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.drum_generation.seed_index,Drum generation seed_index,14,97,"[0, 255]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.drum_generation.replace_confirm,Drum generation replace_confirm,14,98,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.repeating_variation.every,Repeating variation every,14,99,"[0, 2]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.repeating_variation.changes,Repeating variation changes,14,100,"[0, 8]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.repeating_variation.anchor_lock,Repeating variation anchor_lock,14,101,"[0, 3]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.repeating_variation.seed,Repeating variation seed,14,102,"[0, 255]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.repeating_variation.mode,Repeating variation mode,14,103,"[0, 2]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.repeating_variation.shape,Repeating variation shape,14,104,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.repeating_variation.range,Repeating variation range,14,105,"[0, 3]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.repeating_variation.arm_confirm,Repeating variation arm_confirm,14,106,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.repeating_variation.off_confirm,Repeating variation off_confirm,14,107,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.live_overlay,Live drum display overlay (session only; default OFF),,,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.freeze_commit.destination,Freeze/Commit destination,14,108,"[0, 31]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.freeze_commit.freeze_request,Freeze/Commit freeze_request,14,109,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.freeze_commit.commit_confirm,Freeze/Commit commit_confirm,14,110,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.random_options.length,Random options length,14,111,"[0, 64]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.random_options.note_step,Random options note_step,14,112,"[0, 64]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+remote.generation.seed_byte0,remote.generation.seed_byte0,14,115,"[0, 255]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+remote.generation.seed_byte1,remote.generation.seed_byte1,14,116,"[0, 255]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+remote.generation.seed_byte2,remote.generation.seed_byte2,14,117,"[0, 255]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+remote.generation.seed_byte3,remote.generation.seed_byte3,14,118,"[0, 255]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+remote.request_low7,remote.request_low7,14,119,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+remote.request_high7,remote.request_high7,15,0,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+remote.action_arm,remote.action_arm,15,1,"[0, 7]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+remote.cancel,remote.cancel,15,2,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.cc_mode,GLO MIDI CC MODE,,,"[0, 2]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.0,HYBRID,15,18,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.1,WAVE,15,19,"[0, 4]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.2,WAVE MIX,15,20,"[0, 100]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.3,WAVE HZ,15,21,"[0, 100]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.4,W DECAY,15,22,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.5,W SWEEP,15,23,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.6,K FILTER,15,24,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.7,K CUTOFF,15,25,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.8,V CUTOFF,15,26,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.9,V PITCH,15,27,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.10,V DECAY,15,28,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.11,V BLEND,15,29,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.12,LOW VEL,15,30,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.13,MID VEL,15,31,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.14,HIGH VEL,15,64,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.15,J CHANCE,15,65,"[0, 100]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.16,J RANGE,15,66,"[0, 40]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.17,VEL TIERS,15,67,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.18,S ATTACK,15,68,"[0, 100]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.19,S PUNCH,15,69,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.20,S P TIME,15,70,"[0, 200]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.21,S TAIL,15,71,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.22,S LEVEL,15,72,"[0, 100]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.23,V PUNCH,15,73,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.24,S ENV,15,74,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.25,S ATTACK,15,75,"[0, 100]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.26,S HOLD,15,76,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.27,S DECAY,15,77,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.28,S CURVE,15,78,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.29,W ENV,15,79,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.30,W ATTACK,15,80,"[0, 100]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.31,W HOLD,15,81,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.32,W DECAY,15,82,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.33,W CURVE,15,83,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.34,CLICK,15,84,"[0, 60]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.35,C TONE,15,85,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.36,C LENGTH,15,86,"[0, 80]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.37,CRUNCH,15,87,"[0, 100]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+hybrid808.session.38,SMOOTH,15,88,"[0, 100]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+kick.preset.store_arm,Kick preset store_arm,15,90,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+kick.preset.store_execute,Kick preset store_execute,15,91,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+kick.preset.recall_arm,Kick preset recall_arm,15,92,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+kick.preset.recall_execute,Kick preset recall_execute,15,93,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+kick.preset.request_low7,Kick preset request_low7,15,94,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+kick.preset.request_high7,Kick preset request_high7,15,95,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+kick.step_tier,808 kick step velocity tier,15,96,"[0, 3]","{""pattern"": [0, 31], ""step"": [0, 63]}",lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+phase303b.engine,303B PHASE engine,,,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+phase303b.wave,303B PHASE wave,,,"[0, 7]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+phase303b.shape,303B PHASE shape,,,"[0, 127]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+phase303b.envelope,303B PHASE envelope,,,"[0, 15]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+remote.variation.constraint_mode,Variation303 constraint mode,15,3,"[0, 3]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+remote.variation.chord_block,Variation303 chord block,15,4,"[0, 191]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+remote.capture.token_byte0,Expected captured-pass token byte0,15,5,"[0, 255]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+remote.capture.token_byte1,Expected captured-pass token byte1,15,6,"[0, 255]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+remote.capture.token_byte2,Expected captured-pass token byte2,15,7,"[0, 255]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+remote.capture.token_byte3,Expected captured-pass token byte3,15,8,"[0, 255]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.pattern_copy.destination_scope,Scoped cross-part copy destination_scope,15,12,"[0, 24]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.pattern_copy.preview_arm,Scoped cross-part copy preview_arm,15,13,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied
+ui.pattern_copy.execute,Scoped cross-part copy execute,15,14,"[0, 1]",{},lookup encoding matches current header; range/context from retained registry; physical coverage not implied

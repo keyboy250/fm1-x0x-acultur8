@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Backup, compatibility and recovery · 3loomin8 0.2.45-clockinv01</title>
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+<main>
+  <section id="current194" class="notice" data-search>
+    <h2>3loomin8 0.2.45-clockinv01 release preview</h2>
+    <p>Windows rollback and UBOOT application recovery were verified on the test FM-1.</p>
+    <p><a href="../runtime/index.html">Open the emulator</a> · <a href="../faq-mainr01.md">Standalone release FAQ</a></p>
+  </section>
+  <nav>
+    <a href="index.html">Guide home</a>
+    <a href="faq.html">Full FAQ</a>
+    <a href="manual.html">Manual</a>
+    <a href="tutorials.html">Tutorials</a>
+    <a href="midi.html">MIDI reference</a>
+    <a href="release-notes.html">Release notes</a>
+  </nav>
+  <h1>Backup, compatibility and recovery</h1>
+  <p>Firmware identity <code>FM-1_9000245</code></p>
+  <h2 id="read-first">Before an update</h2>
+  <p>Back up your projects and settings using the procedure for the firmware already installed. Keep device images with the unit they came from. Stop playback on HOME, turn MASTER down, turn REC off, and close other MIDI applications. Leave only the FM‑1 being updated connected.</p>
+  <h2 id="protected-checkpoint-sequence">What has been verified</h2>
+  <p>The test FM-1 was updated to 0.2.45-clockinv01 and rolled back to 0.1.94 using the Windows MIDI route. With 0.2.45 reinstalled, UBOOT recovery restored the 0.1.94 application from that unit’s verified backup. The complete flash matched the expected image, including its current protected project and motion data. The unit returned to HOME and its saved phrases matched. Use the backup made for your own unit.</p>
+  <h2 id="separate-approvals-and-fail-stop-behavior">If an update is interrupted</h2>
+  <p>Keep the FM‑1 and cable in place and record the message and screen state. Keep the updater journal under <code>%LOCALAPPDATA%\3loomin8\firmware-updates</code>. An incomplete recorded transfer holds a second install at that port for recovery review. Preserve the journal and use the recovery procedure for your exact build and hardware.</p>
+  <h2 id="hardware-and-publication-boundaries">After the device returns</h2>
+  <p>Check the reported firmware version, confirm the display shows HOME, and verify saved phrases before resuming playback. The downloadable release will include the supported update and recovery instructions. Keep private backups out of public bug reports and downloads.</p>
+</main>
+</body>
+</html>
