@@ -1,0 +1,598 @@
+{
+  "status": "PASS_GENERATED_HELP_HUFFMAN_ROUNDTRIP",
+  "strings": 207,
+  "literal_call_sites": 92,
+  "maximum_literal_length": 35,
+  "original_unique_literal_bytes": 3613,
+  "packed_bitstream_bytes": 2063,
+  "tree_bytes": 92,
+  "offset_bytes": 414,
+  "packed_table_bytes": 2569,
+  "caller_line_storage_bytes": 280,
+  "direct_dynamic_rows": true,
+  "page_constructor_sites": 67,
+  "page_literals": [
+    {
+      "index": 144,
+      "literal": "NO SAMPLER",
+      "cached": "NO SAMPLER"
+    },
+    {
+      "index": 145,
+      "literal": "LOCK TARGET",
+      "cached": "LOCK TARGET"
+    },
+    {
+      "index": 146,
+      "literal": "LOCAL LOCKS",
+      "cached": "LOCAL LOCKS"
+    },
+    {
+      "index": 147,
+      "literal": "NOTE STEP",
+      "cached": "NOTE STEP"
+    },
+    {
+      "index": 148,
+      "literal": "INHERITED",
+      "cached": "INHERITED"
+    },
+    {
+      "index": 149,
+      "literal": "LAST AUTO",
+      "cached": "LAST AUTO"
+    },
+    {
+      "index": 150,
+      "literal": "PAD LIMITS",
+      "cached": "PAD LIMITS"
+    },
+    {
+      "index": 151,
+      "literal": "VOICE POLICY",
+      "cached": "VOICE POLIC"
+    },
+    {
+      "index": 152,
+      "literal": "SEED BYTES",
+      "cached": "SEED BYTES"
+    },
+    {
+      "index": 153,
+      "literal": "LOCK FIELDS",
+      "cached": "LOCK FIELDS"
+    },
+    {
+      "index": 154,
+      "literal": "LOCK POLICY",
+      "cached": "LOCK POLICY"
+    },
+    {
+      "index": 155,
+      "literal": "PICK SYNTH",
+      "cached": "PICK SYNTH"
+    },
+    {
+      "index": 156,
+      "literal": "MODULATION",
+      "cached": "MODULATION"
+    },
+    {
+      "index": 157,
+      "literal": "LFO1 SOURCE",
+      "cached": "LFO1 SOURCE"
+    },
+    {
+      "index": 158,
+      "literal": "LFO2 SOURCE",
+      "cached": "LFO2 SOURCE"
+    },
+    {
+      "index": 159,
+      "literal": "LFO FINE",
+      "cached": "LFO FINE"
+    },
+    {
+      "index": 160,
+      "literal": "ROUTE 1",
+      "cached": "ROUTE 1"
+    },
+    {
+      "index": 161,
+      "literal": "ROUTE 2",
+      "cached": "ROUTE 2"
+    },
+    {
+      "index": 162,
+      "literal": "ROUTE 3",
+      "cached": "ROUTE 3"
+    },
+    {
+      "index": 163,
+      "literal": "PAT FILTER",
+      "cached": "PAT FILTER"
+    },
+    {
+      "index": 164,
+      "literal": "PAT TIMING",
+      "cached": "PAT TIMING"
+    },
+    {
+      "index": 165,
+      "literal": "PAT FINE",
+      "cached": "PAT FINE"
+    },
+    {
+      "index": 166,
+      "literal": "PERFORM",
+      "cached": "PERFORM"
+    },
+    {
+      "index": 167,
+      "literal": "SEQUENCE",
+      "cached": "SEQUENCE"
+    },
+    {
+      "index": 167,
+      "literal": "SEQUENCE",
+      "cached": "SEQUENCE"
+    },
+    {
+      "index": 168,
+      "literal": "KEYS",
+      "cached": "KEYS"
+    },
+    {
+      "index": 169,
+      "literal": "GROOVE",
+      "cached": "GROOVE"
+    },
+    {
+      "index": 170,
+      "literal": "RETRIG",
+      "cached": "RETRIG"
+    },
+    {
+      "index": 171,
+      "literal": "DIVISION",
+      "cached": "DIVISION"
+    },
+    {
+      "index": 172,
+      "literal": "RATE POLICY",
+      "cached": "RATE POLICY"
+    },
+    {
+      "index": 173,
+      "literal": "KIT",
+      "cached": "KIT"
+    },
+    {
+      "index": 173,
+      "literal": "KIT",
+      "cached": "KIT"
+    },
+    {
+      "index": 174,
+      "literal": "SYNTH 2 ENG",
+      "cached": "SYNTH 2 ENG"
+    },
+    {
+      "index": 175,
+      "literal": "SYNTH 1 ENG",
+      "cached": "SYNTH 1 ENG"
+    },
+    {
+      "index": 176,
+      "literal": "OCTAVE FOLD",
+      "cached": "OCTAVE FOLD"
+    },
+    {
+      "index": 177,
+      "literal": "ARP SOURCE",
+      "cached": "ARP SOURCE"
+    },
+    {
+      "index": 178,
+      "literal": "ARP NOTES",
+      "cached": "ARP NOTES"
+    },
+    {
+      "index": 179,
+      "literal": "303B ENGINE",
+      "cached": "303B ENGINE"
+    },
+    {
+      "index": 180,
+      "literal": "TONE",
+      "cached": "TONE"
+    },
+    {
+      "index": 181,
+      "literal": "VOICE",
+      "cached": "VOICE"
+    },
+    {
+      "index": 182,
+      "literal": "LOOPS",
+      "cached": "LOOPS"
+    },
+    {
+      "index": 183,
+      "literal": "STRIP FILTERS",
+      "cached": "STRIP FILTE"
+    },
+    {
+      "index": 184,
+      "literal": "STRIP LIMITER",
+      "cached": "STRIP LIMIT"
+    },
+    {
+      "index": 185,
+      "literal": "STRIP SYNC",
+      "cached": "STRIP SYNC"
+    },
+    {
+      "index": 186,
+      "literal": "STRIP DEFAULTS",
+      "cached": "STRIP DEFAU"
+    },
+    {
+      "index": 187,
+      "literal": "RHYTHM",
+      "cached": "RHYTHM"
+    },
+    {
+      "index": 188,
+      "literal": "VARIATION",
+      "cached": "VARIATION"
+    },
+    {
+      "index": 189,
+      "literal": "VAR OPTIONS",
+      "cached": "VAR OPTIONS"
+    },
+    {
+      "index": 190,
+      "literal": "FREEZE / STORE",
+      "cached": "FREEZE / ST"
+    },
+    {
+      "index": 191,
+      "literal": "RANDOM SIZE",
+      "cached": "RANDOM SIZE"
+    },
+    {
+      "index": 192,
+      "literal": "EUCLIDEAN",
+      "cached": "EUCLIDEAN"
+    },
+    {
+      "index": 193,
+      "literal": "EUCL SCOPE",
+      "cached": "EUCL SCOPE"
+    },
+    {
+      "index": 194,
+      "literal": "GENERATE",
+      "cached": "GENERATE"
+    },
+    {
+      "index": 195,
+      "literal": "SCALE",
+      "cached": "SCALE"
+    },
+    {
+      "index": 196,
+      "literal": "CONSTRAINED",
+      "cached": "CONSTRAINED"
+    },
+    {
+      "index": 188,
+      "literal": "VARIATION",
+      "cached": "VARIATION"
+    },
+    {
+      "index": 189,
+      "literal": "VAR OPTIONS",
+      "cached": "VAR OPTIONS"
+    },
+    {
+      "index": 190,
+      "literal": "FREEZE / STORE",
+      "cached": "FREEZE / ST"
+    },
+    {
+      "index": 192,
+      "literal": "EUCLIDEAN",
+      "cached": "EUCLIDEAN"
+    },
+    {
+      "index": 193,
+      "literal": "EUCL SCOPE",
+      "cached": "EUCL SCOPE"
+    },
+    {
+      "index": 197,
+      "literal": "REVERB",
+      "cached": "REVERB"
+    },
+    {
+      "index": 198,
+      "literal": "DELAY",
+      "cached": "DELAY"
+    },
+    {
+      "index": 199,
+      "literal": "PARTS",
+      "cached": "PARTS"
+    },
+    {
+      "index": 200,
+      "literal": "PS-808 MIX",
+      "cached": "PS-808 MIX"
+    },
+    {
+      "index": 201,
+      "literal": "PS-909 MIX",
+      "cached": "PS-909 MIX"
+    },
+    {
+      "index": 202,
+      "literal": "MASTER",
+      "cached": "MASTER"
+    },
+    {
+      "index": 203,
+      "literal": "PERF",
+      "cached": "PERF"
+    },
+    {
+      "index": 204,
+      "literal": "BLOCK",
+      "cached": "BLOCK"
+    },
+    {
+      "index": 205,
+      "literal": "BAR",
+      "cached": "BAR"
+    },
+    {
+      "index": 204,
+      "literal": "BLOCK",
+      "cached": "BLOCK"
+    },
+    {
+      "index": 205,
+      "literal": "BAR",
+      "cached": "BAR"
+    },
+    {
+      "index": 204,
+      "literal": "BLOCK",
+      "cached": "BLOCK"
+    },
+    {
+      "index": 206,
+      "literal": "",
+      "cached": ""
+    }
+  ],
+  "page_builder_source_sha256": "031445f454cab68f1cfd802b81cd7dc0643f49f45f64baa268f8c3d6998b118c",
+  "page_header_sha256": "c41d4bea51e4c25637979e2f2da88f9c882e04b2d640d28d93fa6a338334c983",
+  "footer_source_sha256": "5ddbcae212d72cdc2e48bcc0cd6939a6a3e032b855a3c390d1cd9067efc3cce5",
+  "footer_header_sha256": "96bd667cd745d7cb27aa3a5c0c5e7d8bd204e87db705fee90491737e3bf96a73",
+  "removed_static_temporary_bytes": 72,
+  "original_function_sha256": "0169c1c9b72fa7d3b8a3cb02ad2840c7c74c3574a3e5b26ed932e74ebae763ae",
+  "generated_header_sha256": "9efb75f4994265596f7beb31d4fc712fcf8c11a89fa94dee84a3317a00fb538a",
+  "generator_sha256": "22a80bf38e652a8ef9b92647f0127651dfa1d21a7714fb900162f401eaff96c2",
+  "strings_oracle": [
+    "THE EFFECTS: REVERB, DELAY,",
+    "TAPE AND KIT DRIVE",
+    "AGAIN: THE NEXT PAGE",
+    "THIS SCREEN AS A LIST",
+    "IN A LIST: RUN THE ACTION",
+    "IN A QUESTION: YES",
+    "HOLD + KEY: AN ACCENT",
+    "WRITING: + OCT: A REST",
+    "HOLD + WHITE KEY: ACCENT",
+    "HOLD + BLACK KEY: LOUD HIT",
+    "HOLD + KNOB: ITS DEFAULT",
+    "THE MIXER AND THE MASTER",
+    "HOME + BLACK KEY: MUTE",
+    "HOLD + KEY: A SLIDE",
+    "HOLD + OCT: A TIE",
+    "THE PART'S SOUND",
+    "HOLD A STEP + KNOB: P-LOCK",
+    "HOLD A STEP + SELECT: ITS CHANCE",
+    "SETTINGS, SAVE, CLEAR,",
+    "FACTORY RESET, PERFORMANCE",
+    "AGAIN: CLOSE",
+    "THE PATTERN: ALL FOUR PARTS",
+    "THE PATTERN: ALL FIVE PARTS",
+    "AGAIN: THE SONG   + SELECT: TEMPO",
+    "+ WHITE KEY: PATTERN",
+    "+ BLACK KEY: MUTE THE TRACK",
+    "+ REC: UNDO   + PLAY: REDO",
+    "LIST: BACK   QUESTION: NO",
+    "TAP: SAVE EVERYTHING",
+    "    TO P17-32 (+ OCT-: P1-16)",
+    "    TO P1-16 (+ OCT+: P17-32)",
+    "+ KNOB: FORGET ITS MOTION",
+    "AUTOSAVE IS OFF",
+    "STOPPED: SAVES BY ITSELF",
+    "LIVE: SELECTED VOICE / PATTERN",
+    "PLAY MODE: PATTERN / EUCLIDEAN",
+    "HITS LENGTH ROTATE RATE",
+    "EACH PARAMETER HAS ITS OWN LFO",
+    "PATTERN MODE RESTORES BASE STEPS",
+    "HITS ROTATE LENGTH RATE",
+    "NEXT PAGE: SOUND SCOPE",
+    "ALL+U1: USER1 GATES TOO",
+    "CONFIRM REPLACEMENT; HOME: NO",
+    "C L T: CHANGES LOCK TIES",
+    "FREEZE THE CURRENT FULL PASS",
+    "OCT+: REQUEST; WAIT FOR END",
+    "KNOB1: DESTINATION P1-32",
+    "STOP; OCT-: STORE WITH UNDO",
+    "TEMPORARY PITCH VARIATION",
+    "OCT+: ARM; OCT-: OFF",
+    "STOP TO CHANGE THE RECIPE",
+    "AGAIN: OPTIONS / FREEZE",
+    "TEMPORARY REPEAT VARIATION",
+    "OCT+: ARM TRACK/PATTERN",
+    "OCT-: OFF; STOP TO CHANGE",
+    "BASE PATTERN IS NEVER WRITTEN",
+    "DRUM RHYTHM: SELECT A TRACK",
+    "DENSITY, STEPS, ANCHOR, SEED",
+    "STOP; OCT+: NEW, OCT-: REPEAT",
+    "TB-3PO: THE 303 LINE",
+    "GENERATOR (303A, 303B)",
+    "STEPS: WHOLE LINE LENGTH",
+    "STEP ALL OR ONE NOTE ONLY",
+    "OCT+: NEW; OCT-: SAME SEED",
+    "STOP; CONFIRM WITH UNDO",
+    "OCT+: A NEW LINE",
+    "OCT-: MUTATE IT",
+    "THE PART'S STEPS: LENGTH, RATE",
+    "START / STOP",
+    "HOME + PLAY: REDO",
+    "RECORD ON / OFF:",
+    "THE KEYS PLAY AND WRITE NOTES",
+    "BLACK KEYS, KNOB MOVES",
+    "HOME + REC: UNDO",
+    "SAVE + REC: CLEAR PART",
+    "FREEZE CURRENT FULL PASS",
+    "STORE TO CHOSEN PATTERN",
+    "WAIT FOR END OF THIS PASS",
+    "STOP FIRST; CONFIRM OR CANCEL",
+    "SOURCE PATTERN STAYS UNCHANGED",
+    "ARM REPEAT VARIATION",
+    "TURN VARIATION OFF",
+    "DRUM RHYTHM: NEW SEED",
+    "DRUM RHYTHM: REPEAT SEED",
+    "CONSTRAINED: NEW SEED",
+    "CONSTRAINED: REPEAT SEED",
+    "A NEW 303 LINE",
+    "MUTATE THE LINE",
+    "THE KEYBOARD'S OCTAVE",
+    "LFO + OCT: A TIE  ENV + OCT: A REST",
+    "PATTERNS 17-32",
+    "PATTERNS 1-16",
+    "THE NEXT 16 STEPS",
+    "THE 16 STEPS BEFORE",
+    "PAGES: 1-16 17-32 33-48 49-64",
+    "HOLDING A STEP: ITS OCTAVE",
+    "SEL: REVIEW LIST",
+    "HOME: BACK",
+    "KEYS OFF",
+    "SEL: LIST",
+    "ENV: RESET",
+    "LIVE: USE KNOBS",
+    "ARP: NEXT PAGE",
+    "SEQ: NEXT PAGE",
+    "BASE STEPS KEPT",
+    "HOLD ANY BUTTON: WHAT IT DOES",
+    "SEL: YES",
+    "HOME: NO",
+    "SELECT: MOVE",
+    "ALGO: CHANGE",
+    "WHITE: PATTERN",
+    "TWO: CHAIN",
+    "BLACK: MUTE",
+    "WHITE: THE BAR'S PATTERN",
+    "BLACK 1-5: PART",
+    "HOME+BLK: MUTE",
+    "BLACK: TRACK",
+    "AGAIN: NEXT PAGE",
+    "SEL: ALL AS A LIST",
+    "OCT: APPLY",
+    "SEL: CONFIRM",
+    "STOP TO CHANGE",
+    "OCT+: FREEZE",
+    "OCT-: STORE",
+    "STOP TO STORE",
+    "OCT+: ARM",
+    "OCT-: OFF",
+    "OCT+: NEW",
+    "OCT-: REPEAT",
+    "OCT+: NEW LINE *",
+    "OCT+: NEW LINE",
+    "OCT-: MUTATE",
+    "WHITE: STEP",
+    "KEYS WRITE NOTES",
+    "ENV+OCT: REST",
+    "LFO+OCT: TIE",
+    "FREE PLAY: KEYS PLAY",
+    "OCT: OCTAVE",
+    "REC: WRITE",
+    "PRESS: ON",
+    "TAP: OFF",
+    "HOLD + KNOBS: EDIT",
+    "STEP + 1-8: PIN A SLICE",
+    "9 REV 10 HALF 11 STUT",
+    "NO SAMPLER",
+    "LOCK TARGET",
+    "LOCAL LOCKS",
+    "NOTE STEP",
+    "INHERITED",
+    "LAST AUTO",
+    "PAD LIMITS",
+    "VOICE POLIC",
+    "SEED BYTES",
+    "LOCK FIELDS",
+    "LOCK POLICY",
+    "PICK SYNTH",
+    "MODULATION",
+    "LFO1 SOURCE",
+    "LFO2 SOURCE",
+    "LFO FINE",
+    "ROUTE 1",
+    "ROUTE 2",
+    "ROUTE 3",
+    "PAT FILTER",
+    "PAT TIMING",
+    "PAT FINE",
+    "PERFORM",
+    "SEQUENCE",
+    "KEYS",
+    "GROOVE",
+    "RETRIG",
+    "DIVISION",
+    "RATE POLICY",
+    "KIT",
+    "SYNTH 2 ENG",
+    "SYNTH 1 ENG",
+    "OCTAVE FOLD",
+    "ARP SOURCE",
+    "ARP NOTES",
+    "303B ENGINE",
+    "TONE",
+    "VOICE",
+    "LOOPS",
+    "STRIP FILTE",
+    "STRIP LIMIT",
+    "STRIP SYNC",
+    "STRIP DEFAU",
+    "RHYTHM",
+    "VARIATION",
+    "VAR OPTIONS",
+    "FREEZE / ST",
+    "RANDOM SIZE",
+    "EUCLIDEAN",
+    "EUCL SCOPE",
+    "GENERATE",
+    "SCALE",
+    "CONSTRAINED",
+    "REVERB",
+    "DELAY",
+    "PARTS",
+    "PS-808 MIX",
+    "PS-909 MIX",
+    "MASTER",
+    "PERF",
+    "BLOCK",
+    "BAR",
+    ""
+  ]
+}

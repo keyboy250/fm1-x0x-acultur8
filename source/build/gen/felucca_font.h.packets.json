@@ -1,0 +1,29 @@
+{
+  "baseline_payload_bytes": 16148,
+  "selected_payload_bytes": 15711,
+  "recovered_payload_bytes": 437,
+  "rounds": [
+    {
+      "iteration": 0,
+      "payload_bytes": 15718,
+      "maximum_code_bits": 12,
+      "packet_symbols": 21742,
+      "original_packet_symbols": 21758
+    },
+    {
+      "iteration": 1,
+      "payload_bytes": 15713,
+      "maximum_code_bits": 12,
+      "packet_symbols": 21741,
+      "original_packet_symbols": 21758
+    },
+    {
+      "iteration": 2,
+      "payload_bytes": 15711,
+      "maximum_code_bits": 12,
+      "packet_symbols": 21742,
+      "original_packet_symbols": 21758
+    }
+  ],
+  "per_glyph_symbol_budget_preserved": true
+}

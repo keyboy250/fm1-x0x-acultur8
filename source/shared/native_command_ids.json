@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "editor_header": [
+    125,
+    70,
+    76
+  ],
+  "commands": {
+    "strip": 48,
+    "pattern": 49,
+    "runtime": 50,
+    "generation": 51,
+    "timing": 52,
+    "euclidean": 53,
+    "performance": 54,
+    "follow": 55
+  }
+}
