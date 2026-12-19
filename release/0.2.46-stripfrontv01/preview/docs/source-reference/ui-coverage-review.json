@@ -1,0 +1,74 @@
+{
+  "status": "PASS_CURRENT_SOURCE_UI_COVERAGE_AND_FAIL_CLOSED_CONTRACT_TESTS",
+  "recorded_utc": "2026-12-06T01:12:17.264549+00:00",
+  "UI_reference_count": 75,
+  "known_new_references": {
+    "R_LEVOICE": "Per-pattern/per-voice live Euclidean and independent LFO fields; channel16 NRPN4095 pattern selector and4096+voice*64+field; synth-only stagger fields33..38; guarded writes; no new legacy CC assignment",
+    "R_FINECLICKS": "HOME SEL-held filter fine clicks1/2/5/10; panel-only R_FINECLICKS stored in project settings rsv_bright160..163; no direct CC or NRPN field assigned"
+  },
+  "legacy_rows": 803,
+  "reviewed_name_changes": {
+    "part.channel.0": [
+      "909 MIDI CH",
+      "PS-909 MIDI CH"
+    ],
+    "part.channel.1": [
+      "808 MIDI CH",
+      "PS-808 MIDI CH"
+    ],
+    "song.0": [
+      "909",
+      "PS-909"
+    ],
+    "song.1": [
+      "808",
+      "PS-808"
+    ]
+  },
+  "legacy_numeric_addresses_ranges_and_contexts_unchanged": true,
+  "negative_cases": [
+    {
+      "case": "unknown-reference",
+      "refused": true,
+      "reason": "UI reference coverage must be updated"
+    },
+    {
+      "case": "missing-reviewed-reference",
+      "refused": true,
+      "reason": "UI reference coverage must be updated"
+    },
+    {
+      "case": "reordered-reference",
+      "refused": true,
+      "reason": "UI reference coverage must be updated"
+    },
+    {
+      "case": "duplicate-reference",
+      "refused": true,
+      "reason": "UI reference coverage must be updated"
+    },
+    {
+      "case": "legacy-address-mutation",
+      "refused": true
+    },
+    {
+      "case": "legacy-range-mutation",
+      "refused": true
+    }
+  ],
+  "frozen_tool_sha256": "c2b1aa0746ae8808b2a8df42843db55eeb9a8dba7f91fb7c8eb8995390cf2d10",
+  "new_tool_sha256": "4ab831e55a0301c0f6c1dffe6cff54bfd81965e5e72b3308cf20a2f14a321d9e",
+  "source_evidence": {
+    "firmware/src/app/ui.c": "41be0f6f9114ad76db5606d221f86d0ec6bfe05ca05d082823ab32c1898a8042",
+    "firmware/src/app/live_euclidean_ui.inc": "6272b5b7187f856a6ec92467c204376fde8e605e5eaacbaf88844ed7c9b23d60",
+    "firmware/src/app/cc.c": "b4ea1efa41d73258bac67d767c28745f2110f4adfea36a7f48575a327d394ddf",
+    "firmware/src/app/staggered_ui.inc": "88fa9447e3039f68e7c021453f457cc4232de8c5afb3ae0e4874812add5556bb",
+    "firmware/src/seq/pattern_nrpn.h": "2a64e1f5f7f3e869e3faab69e977fa926354f4955796dbb2eab1500a012a3c5b",
+    "firmware/src/seq/pattern_nrpn.c": "79c2711875f85db770dce993ed51a617a7279da8448f37e88f36c3ff63949094",
+    "firmware/src/seq/pattern_bank.c": "da5ef241992235f01dcce0f82f509a82bf4df7238480dcb4db462e064b3d5278",
+    "firmware/src/seq/staggered_mutation.c": "347f53ea44b8402cc72ec19875ea00f54653abf296966148ee04aa3aeb08a7c8"
+  },
+  "scope": "Unconditional source enum/descriptor/documentation coverage and legacy lookup contract only; not active-build or physical MIDI/DAW acceptance.",
+  "frozen_source_modified": false,
+  "device_or_engine_access": false
+}

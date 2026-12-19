@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3loomin8 0.2.46-stripfrontv01 · Standalone release</title>
+<link rel="icon" href="preview/favicon.ico">
+<style>
+  :root { color-scheme: dark; background: #111513; color: #e7ede8; font: 17px/1.55 system-ui, sans-serif; }
+  main { max-width: 58rem; margin: auto; padding: 2rem clamp(1rem, 5vw, 3rem) 4rem; }
+  header { border-bottom: 1px solid #43554b; padding-bottom: 1.4rem; }
+  h1 { font-size: clamp(2.25rem, 7vw, 4.5rem); letter-spacing: -.045em; line-height: 1.08; }
+  h2 { margin-top: 1.6rem; }
+  p, li { max-width: 66ch; }
+  a { color: #a5f2be; text-underline-offset: .2em; }
+  nav { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; }
+  .status { color: #ffd884; }
+</style>
+<main>
+  <header>
+    <p class="status">Standalone release</p>
+    <h1>3loomin8 0.2.46-stripfrontv01</h1>
+    <p>Drum and synth firmware for the M‑VAVE FM‑1, for standalone playback.</p>
+    <nav aria-label="Release links">
+      <a href="https://github.com/keyboy250/fm1-x0x-acultur8/releases/download/v0.2.46-stripfrontv01/3loomin8-0.2.46-stripfrontv01-download-r01.zip">Download firmware and tools</a>
+      <a href="preview/runtime/index.html">Open the silent browser emulator</a>
+      <a href="https://acultur8.com/3loomin8.html">Explore the 3loomin8 promo on Acultur8</a>
+      <a href="preview/docs/index.html">Read the guide</a>
+      <a href="FAQ.md">Release FAQ</a>
+      <a href="PRERELEASE.md">Release notes</a>
+    </nav>
+  </header>
+  <p><a href="https://github.com/keyboy250/fm1-x0x-acultur8/releases/tag/v0.2.46-stripfrontv01">GitHub release and checksum</a> · Windows upgrade from 0.2.45-clockinv01.</p>
+  <section aria-labelledby="changes">
+    <h2 id="changes">What changed</h2>
+    <p>From HOME, press EDIT once to reach Strip On/Off on the first Sound page. Enabling a strip briefly displays <strong>MANY STRIPS MAY GLITCH</strong>. If you hear glitches, turn off strips you do not need.</p>
+    <p>Use GLO → MIDI → CLOCK IN to switch between internal timing and incoming MIDI clock. The emulator uses simulated clock timing.</p>
+  </section>
+  <section aria-labelledby="hardware">
+    <h2 id="hardware">Hardware qualification</h2>
+    <p>The test FM-1 booted to HOME and preserved all 62,492 saved settings bytes on upgrade from 0.2.45. The PS-909 kick strip passed On → Off → On, and its warning appeared on the display. External-clock Follow is experimental.</p>
+  </section>
+</main>
+</html>
