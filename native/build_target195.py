@@ -113,7 +113,7 @@ def le_resource_tc(tool,*args):
  if str(tool).endswith('/ld'):args=('-u','le_runtime_boundary')+args
  return le_previous_tc(tool,*args)
 m.tc=le_resource_tc
-sys.argv=['tools/build.py','--release','0.2.45-clockinv01' if mode=='synth' else '0.1.60-stoppedtrace','--sdk','/sdk']
+sys.argv=['tools/build.py','--release','0.2.46-stripfrontv01' if mode=='synth' else '0.1.60-stoppedtrace','--sdk','/sdk']
 original_generate=m.generate
 def generate_metadata():
  original_generate()

@@ -164,78 +164,78 @@
     },
     {
       "index": 173,
-      "literal": "KIT",
-      "cached": "KIT"
+      "literal": "STRIP DEFAULTS",
+      "cached": "STRIP DEFAU"
     },
     {
-      "index": 173,
+      "index": 174,
       "literal": "KIT",
       "cached": "KIT"
     },
     {
       "index": 174,
+      "literal": "KIT",
+      "cached": "KIT"
+    },
+    {
+      "index": 175,
       "literal": "SYNTH 2 ENG",
       "cached": "SYNTH 2 ENG"
     },
     {
-      "index": 175,
+      "index": 176,
       "literal": "SYNTH 1 ENG",
       "cached": "SYNTH 1 ENG"
     },
     {
-      "index": 176,
+      "index": 177,
       "literal": "OCTAVE FOLD",
       "cached": "OCTAVE FOLD"
     },
     {
-      "index": 177,
+      "index": 178,
       "literal": "ARP SOURCE",
       "cached": "ARP SOURCE"
     },
     {
-      "index": 178,
+      "index": 179,
       "literal": "ARP NOTES",
       "cached": "ARP NOTES"
     },
     {
-      "index": 179,
+      "index": 180,
       "literal": "303B ENGINE",
       "cached": "303B ENGINE"
     },
     {
-      "index": 180,
+      "index": 181,
       "literal": "TONE",
       "cached": "TONE"
     },
     {
-      "index": 181,
+      "index": 182,
       "literal": "VOICE",
       "cached": "VOICE"
     },
     {
-      "index": 182,
+      "index": 183,
       "literal": "LOOPS",
       "cached": "LOOPS"
     },
     {
-      "index": 183,
+      "index": 184,
       "literal": "STRIP FILTERS",
       "cached": "STRIP FILTE"
     },
     {
-      "index": 184,
+      "index": 185,
       "literal": "STRIP LIMITER",
       "cached": "STRIP LIMIT"
     },
     {
-      "index": 185,
+      "index": 186,
       "literal": "STRIP SYNC",
       "cached": "STRIP SYNC"
-    },
-    {
-      "index": 186,
-      "literal": "STRIP DEFAULTS",
-      "cached": "STRIP DEFAU"
     },
     {
       "index": 187,
@@ -378,13 +378,13 @@
       "cached": ""
     }
   ],
-  "page_builder_source_sha256": "031445f454cab68f1cfd802b81cd7dc0643f49f45f64baa268f8c3d6998b118c",
-  "page_header_sha256": "c41d4bea51e4c25637979e2f2da88f9c882e04b2d640d28d93fa6a338334c983",
+  "page_builder_source_sha256": "9e5a10ed87648ebb19ab2d03fe6f8453b8080dea3c0c334043a0e52e568330f0",
+  "page_header_sha256": "b90c94236c03034d79587e951464dd7917d724e3fc9c68b80d952989d060f000",
   "footer_source_sha256": "5ddbcae212d72cdc2e48bcc0cd6939a6a3e032b855a3c390d1cd9067efc3cce5",
   "footer_header_sha256": "96bd667cd745d7cb27aa3a5c0c5e7d8bd204e87db705fee90491737e3bf96a73",
   "removed_static_temporary_bytes": 72,
   "original_function_sha256": "0169c1c9b72fa7d3b8a3cb02ad2840c7c74c3574a3e5b26ed932e74ebae763ae",
-  "generated_header_sha256": "9efb75f4994265596f7beb31d4fc712fcf8c11a89fa94dee84a3317a00fb538a",
+  "generated_header_sha256": "21b6160149c17c9489ca402e3eb3703e3d8f8ee5ff9b676549436fe9a922922d",
   "generator_sha256": "22a80bf38e652a8ef9b92647f0127651dfa1d21a7714fb900162f401eaff96c2",
   "strings_oracle": [
     "THE EFFECTS: REVERB, DELAY,",
@@ -560,6 +560,7 @@
     "RETRIG",
     "DIVISION",
     "RATE POLICY",
+    "STRIP DEFAU",
     "KIT",
     "SYNTH 2 ENG",
     "SYNTH 1 ENG",
@@ -573,7 +574,6 @@
     "STRIP FILTE",
     "STRIP LIMIT",
     "STRIP SYNC",
-    "STRIP DEFAU",
     "RHYTHM",
     "VARIATION",
     "VAR OPTIONS",

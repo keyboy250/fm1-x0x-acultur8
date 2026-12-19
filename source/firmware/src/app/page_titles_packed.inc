@@ -90,6 +90,11 @@ static POLY_COLD void build_pages(void)
 #endif
         break;
     case V_PART:                                       /* the part's sound */
+        if (!is_drum() || ui.sel[p] < 11) {
+            int lane = is_drum() ? p * 11 + ui.sel[p] : is_303() ? 22 + b : 24;
+            pg_grp = GR_NONE;
+            add_page_packed(173,PR(R_STRIPFLAG,lane,0,0),PR(R_STRIPDEFAULT,lane,0,0),PR(R_STRIPDEFAULT,lane,0,1),NONE);
+        }
         if (is_drum()) {
             int t = p == PART_909 ? T_909 : T_808;
             add_track_pages(t, ui.sel[p]);
@@ -103,31 +108,31 @@ static POLY_COLD void build_pages(void)
 
             pg_grp = GR_KIT;
             if (p == PART_909)                         /* (the kit's gain: the mixer's level does it) */
-                add_page_packed(173, PR(R_ENG, T_909, NDRUM, 1), NONE, NONE, NONE);
+                add_page_packed(174, PR(R_ENG, T_909, NDRUM, 1), NONE, NONE, NONE);
             else
-                add_page_packed(173, PR(R_ENG, T_808, NDRUM, 1),ui.sel[p]==0?PR(R_KPRESET,0,0,0):NONE,ui.sel[p]==0?PR(R_KPRESET,0,0,1):NONE,ui.sel[p]==0?PR(R_KPRESET,0,0,2):NONE);
+                add_page_packed(174, PR(R_ENG, T_808, NDRUM, 1),ui.sel[p]==0?PR(R_KPRESET,0,0,0):NONE,ui.sel[p]==0?PR(R_KPRESET,0,0,1):NONE,ui.sel[p]==0?PR(R_KPRESET,0,0,2):NONE);
         } else if (is_303()) {
             pg_grp = GR_SOUND;
 #ifdef X0X_MODULATION_PROJECT
             more(PR(R_ACT,ACT_MODULATION,0,0));
 #endif
 #ifdef X0X_DUAL_SYNTH_PROTOTYPE
-            add_page_packed(b?174:175,PR(R_PHASE,b?0:1,0,0),PR(R_PHASE,b?0:1,0,1),PR(R_PHASE,b?0:1,0,2),PR(R_PHASE,b?0:1,0,3));
+            add_page_packed(b?175:176,PR(R_PHASE,b?0:1,0,0),PR(R_PHASE,b?0:1,0,1),PR(R_PHASE,b?0:1,0,2),PR(R_PHASE,b?0:1,0,3));
 #ifdef X0X_OCTAVE_FOLD_PROTOTYPE
-            add_page_packed(176,PR(R_FOLD,b,0,0),PR(R_FOLD,b,0,1),PR(R_FOLD,b,0,2),PR(R_FOLD,b,0,3));
+            add_page_packed(177,PR(R_FOLD,b,0,0),PR(R_FOLD,b,0,1),PR(R_FOLD,b,0,2),PR(R_FOLD,b,0,3));
 #ifdef X0X_ARP_PROTOTYPE
-            add_page_packed(177,PR(R_ARP,b,0,0),PR(R_ARP,b,0,5),PR(R_NONE,0,0,0),PR(R_NONE,0,0,0));
-            add_page_packed(178,PR(R_ARP,b,0,1),PR(R_ARP,b,0,2),PR(R_ARP,b,0,3),PR(R_ARP,b,0,4));
+            add_page_packed(178,PR(R_ARP,b,0,0),PR(R_ARP,b,0,5),PR(R_NONE,0,0,0),PR(R_NONE,0,0,0));
+            add_page_packed(179,PR(R_ARP,b,0,1),PR(R_ARP,b,0,2),PR(R_ARP,b,0,3),PR(R_ARP,b,0,4));
 #endif
 #endif
             if(!engine_synth_get((unsigned)b,0)){
 #else
-            if(b==1)add_page_packed(179,PR(R_PHASE,0,0,0),PR(R_PHASE,0,0,1),PR(R_PHASE,0,0,2),PR(R_PHASE,0,0,3));
+            if(b==1)add_page_packed(180,PR(R_PHASE,0,0,0),PR(R_PHASE,0,0,1),PR(R_PHASE,0,0,2),PR(R_PHASE,0,0,3));
             if(b==0 || !engine_phase_get(0)){
 #endif
-            add_page_packed(180, PR(R_ENG, T_303, b, BASS303_CUTOFF), PR(R_ENG, T_303, b, BASS303_RESO),
+            add_page_packed(181, PR(R_ENG, T_303, b, BASS303_CUTOFF), PR(R_ENG, T_303, b, BASS303_RESO),
                      PR(R_ENG, T_303, b, BASS303_ENVMOD), PR(R_ENG, T_303, b, BASS303_DECAY));
-            add_page_packed(181, PR(R_ENG, T_303, b, BASS303_ACCENT), PR(R_ENG, T_303, b, BASS303_WAVE),
+            add_page_packed(182, PR(R_ENG, T_303, b, BASS303_ACCENT), PR(R_ENG, T_303, b, BASS303_WAVE),
                      PR(R_ENG, T_303, b, BASS303_DRIVE), PR(R_ENG, T_303, b, BASS303_SLIDE));
             more(PR(R_ENG, T_303, b, BASS303_TUNE));
             more(PR(R_ENG, T_303, b, BASS303_VOLUME));
@@ -136,23 +141,22 @@ static POLY_COLD void build_pages(void)
             }
         } else UI_SAMPLER_IF {
             pg_grp = GR_PAT;                           /* (its groove and retrigs: SEQ) */
-            add_page_packed(182, PR(R_BRKSLOT, 0, 0, 0), PR(R_BRKSLOT, 1, 0, 0), PR(R_BRKSET, 0, 0, BRK_BCHANCE),
+            add_page_packed(183, PR(R_BRKSLOT, 0, 0, 0), PR(R_BRKSLOT, 1, 0, 0), PR(R_BRKSET, 0, 0, BRK_BCHANCE),
                      PR(R_ENG, T_BRK, 0, 1));
             more(PR(R_ENG, T_BRK, 0, 0));
         }
         if(!is_drum() || ui.sel[p]<11){
             int lane=is_drum()?p*11+ui.sel[p]:is_303()?22+b:24;
             pg_grp=GR_NONE;
-            add_page_packed(183,PR(R_STRIP,lane,0,0),PR(R_STRIP,lane,0,1),PR(R_STRIPFLAG,lane,0,1),PR(R_STRIPFLAG,lane,0,2));
-            add_page_packed(184,PR(R_STRIP,lane,0,2),PR(R_STRIP,lane,0,3),PR(R_STRIP,lane,0,4),PR(R_STRIPFLAG,lane,0,3));
-            add_page_packed(185,PR(R_SYNCLOCAL,lane,0,0),
+            add_page_packed(184,PR(R_STRIP,lane,0,0),PR(R_STRIP,lane,0,1),PR(R_STRIPFLAG,lane,0,1),PR(R_STRIPFLAG,lane,0,2));
+            add_page_packed(185,PR(R_STRIP,lane,0,2),PR(R_STRIP,lane,0,3),PR(R_STRIP,lane,0,4),PR(R_STRIPFLAG,lane,0,3));
+            add_page_packed(186,PR(R_SYNCLOCAL,lane,0,0),
 #ifdef X0X_LIVE_EUCLIDEAN_RUNTIME
                      (is_drum()||is_303())?PR(R_LEVOICE,0,0,0):NONE,
 #else
                      NONE,
 #endif
                      NONE,NONE);
-            add_page_packed(186,PR(R_STRIPFLAG,lane,0,0),PR(R_STRIPDEFAULT,lane,0,0),PR(R_STRIPDEFAULT,lane,0,1),NONE);
         }
         break;
     case V_GEN:
