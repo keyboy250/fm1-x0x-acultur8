@@ -1315,7 +1315,10 @@ static POLY_COLD void pref_set(pref_t r, int v)
         int value=index<2?(int)strip_pot_hz((unsigned)v):index==VP_RELEASE?(v<10?10:v):
             index==VP_FLAGS?(proj.variant.strip[P_A(r)].flags&~(1u<<P_C(r)))|((unsigned)v<<P_C(r)):v;
         variant_command_t command={VARIANT_ABI,VC_SET_STRIP,0,P_A(r),0,(uint8_t)index,0,value};variant_reply_t reply;
-        if(variant_command(&command,&reply)<0)say("STRIP EDIT REFUSED",0);return;
+        if (variant_command(&command, &reply) < 0) say("STRIP EDIT REFUSED", 0);
+        else if (P_KIND(r) == R_STRIPFLAG && P_C(r) == 0 && v)
+            say("MANY STRIPS MAY GLITCH", 0);
+        return;
     }
     if(P_KIND(r)==R_KPRESET){if(!P_C(r))kick_slot=(uint8_t)v;else if(v)ask(P_C(r)==1?ACT_KICK_STORE:ACT_KICK_RECALL,kick_slot,P_C(r)==1?"STORE/OVERWRITE KICK?":"RECALL KICK?","SELECT:YES HOME:CANCEL");return;}
     if(P_KIND(r)==R_KVEL){if(ui.hold_step<0)say("HOLD A KICK STEP",0);else if(engine_kick_step_set(seq.ppat[1],ui.hold_step,v)){ui.hold_used=1;mark_dirty();}else say("STEP VELOCITY REFUSED",0);return;}
@@ -1941,6 +1944,11 @@ static POLY_COLD void build_pages(void)
 #endif
         break;
     case V_PART:                                       /* the part's sound */
+        if (!is_drum() || ui.sel[p] < 11) {
+            int lane = is_drum() ? p * 11 + ui.sel[p] : is_303() ? 22 + b : 24;
+            pg_grp = GR_NONE;
+            add_page("STRIP DEFAULTS",PR(R_STRIPFLAG,lane,0,0),PR(R_STRIPDEFAULT,lane,0,0),PR(R_STRIPDEFAULT,lane,0,1),NONE);
+        }
         if (is_drum()) {
             int t = p == PART_909 ? T_909 : T_808;
             add_track_pages(t, ui.sel[p]);
@@ -2003,7 +2011,6 @@ static POLY_COLD void build_pages(void)
                      NONE,
 #endif
                      NONE,NONE);
-            add_page("STRIP DEFAULTS",PR(R_STRIPFLAG,lane,0,0),PR(R_STRIPDEFAULT,lane,0,0),PR(R_STRIPDEFAULT,lane,0,1),NONE);
         }
         break;
     case V_GEN:
