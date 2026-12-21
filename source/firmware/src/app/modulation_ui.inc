@@ -1,6 +1,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 /* Exact decimal components fit the existing uint8 pot descriptor without
  * quantizing saved mHz/ms/Hz values. ENV resets the whole compound field. */
+#include "pitch_ui.inc"
 static const x0x_param_t *mod_ui_desc(unsigned f,unsigned component){
  static const char *const wave[]={"SINE","TRI","SQR"},*const sync[]={"FREE","1/8","1/4","1/2","1","2","4","8","16"},*const source[]={"LFO1","LFO2","ENV"},*const dest[]={"PITCH","CUT","RES","EMOD","SHAPE","PENV","LEVEL"},*const filter[]={"LP","BP"},*const length[]={"16","32"};
  static const 
@@ -49,13 +50,14 @@ x0x_param_t steps[32]={
  };
 #endif
 
- if(f>=58)return 0;if(!f)return &enable;
+ if(f>=58)return pitch_ui_desc(f-58);if(!f)return &enable;
  if(f<9){unsigned l=(f-1)/4;switch((f-1)%4){case 0:return l?&tri:&waves;case 1:return component<3?&rate[l][component]:0;case 2:return l?&free_rate:&synced;default:return &restart[l];}}
  if(f<18){unsigned r=(f-9)/3;return (f-9)%3==0?&src[r]:(f-9)%3==1?&dst[r]:&depth[r];}
  if(f<26){if(component){if(f==21)return &fine[0];if(f==23)return &fine[1];if(f==24)return component==1?&fine[2]:&fine[3];return 0;}return &pattern[f-18];}
  return &steps[f-26];
 }
 static int mod_ui_value(unsigned part,unsigned f,unsigned component){
+ if(f>=58)return engine_pitch_range_field(part,f-58);
  int v=engine_modulation_field(part,f);if(v< -127)return 0;
  if(f==2||f==6)return component==0?v/1000:component==1?(v/10)%100:v%10;
  if(f==21)return component?v%100:v/100;if(f==23)return component?v%10:v/10;if(f==24)return component==0?v/100:component==1?(v/10)%10:v%10;
@@ -63,6 +65,13 @@ static int mod_ui_value(unsigned part,unsigned f,unsigned component){
 }
 static void mod_ui_set(unsigned part,unsigned f,unsigned component,int value,int reset){
  if(mod_ui_owned()){say("EDITOR BUSY",0);return;}
+ if(f>=58){
+  unsigned field=f-58;
+  if(reset)value=pitch_ui_default(part,field);
+  if(engine_pitch_range_field(part,field)==value)return;
+  if(engine_pitch_range_set(part,field,value))mark_dirty();else say("RANGE REFUSED / STOP",0);
+  return;
+ }
  int old=engine_modulation_field(part,f),v=value;
  if(reset)v=engine_modulation_field_default(f);
  else if(f==2||f==6){v=component==0?value*1000+old%1000:component==1?(old/1000)*1000+value*10+old%10:(old/10)*10+value;if(v<20)v=20;if(v>20000)v=20000;}

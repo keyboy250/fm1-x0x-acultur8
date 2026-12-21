@@ -1,5 +1,7 @@
-# Corresponding source for 0.2.49-songauditionv01
+# Corresponding source for 0.2.53-nextv04
 
-See source/LICENSE, source/LICENSING.md and licenses/. The released drum and synth profile excludes the break generator and sample bank.
+See [GPL-3.0-only](source/LICENSE), [licensing and lineage](source/LICENSING.md), and [third-party notices](licenses/).
 
-Native Linux build: run `python3 native/build.py /path/to/dependencies native-output`. The dependency directory must contain the pinned JieLi toolchain archive and an AC79 SDK checkout named `ac79-sdk`. The compiler and vendor SDK are separate dependencies. The staged firmware is the original verified native package.
+On Linux with the separate JieLi toolchain archive and AC79 SDK checkout, run `python3 native/build.py /path/to/dependencies native-output`. The directory must contain `jieli-linux-toolchains-20260730.1.tar.xz` and `ac79-sdk`. Use the SDK and compiler for the 0.2.46 build profile. The script verifies the compiler archive checksum.
+
+For the browser core with Emscripten 4.0.23, run `python browser/build_browser.py /path/to/emsdk source browser/profile.json /path/to/new-output`. The build uses the included generated font and sample tables.

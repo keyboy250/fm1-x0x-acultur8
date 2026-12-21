@@ -77,7 +77,7 @@ int pattern_generate_drum(uint32_t hits[NSW],int len,int density,int positions,i
 int pattern_variation_valid(const pattern_variation_t *v)
 {
     return v && (v->lane<24 || v->lane==255) && v->pattern<NPAT && v->every<3 && v->amount<=8 &&
-        v->anchor<4 && v->mode<3 && v->options<8 &&
+        v->anchor<4 && v->mode<3 && v->options<16 &&
         (v->lane<22 || v->lane==255 || (v->notes && !(v->notes&~0xfffu) && v->low<=v->high && v->high<128));
 }
 /* Constant work: a seed rotates a bounded run of candidate positions. Every
@@ -85,16 +85,24 @@ int pattern_variation_valid(const pattern_variation_t *v)
 int pattern_variation_selected(const pattern_variation_t *v,int step,int length,unsigned cycle)
 {
     unsigned cadence,window,span,first,rank,offset;uint32_t h;
-    if(!pattern_variation_valid(v) || v->lane==255 || !v->amount || length<1 || length>NSTEPS || step<0 || step>=length)return 0;
+    if(!pattern_variation_valid(v) || v->lane==255 || !v->amount || length<1 || length>128 || step<0 || step>=length)return 0;
     cadence=2u<<v->every;if((cycle+1u)&(cadence-1u))return 0;
     if(((v->anchor&1u) && !(step&3)) || ((v->anchor&2u) && ((step&15)==4 || (step&15)==12)))return 0;
-    window=v->options>>1;span=window?(2u<<window):(unsigned)length;if(span>(unsigned)length)span=(unsigned)length;
+    window=(v->options&VAR_WINDOW_MASK)>>1;span=window?(2u<<window):(unsigned)length;if(span>(unsigned)length)span=(unsigned)length;
     first=(unsigned)length-span;if((unsigned)step<first)return 0;
-    h=(uint32_t)v->seed+1u;if(v->options&1u)h^=((cycle>>(v->every+1u))+1u)*0x9e3779b9u;
+    h=(uint32_t)v->seed+1u;if(v->options&(VAR_EVOLVE|VAR_NATURAL))h^=((cycle>>(v->every+1u))+1u)*0x9e3779b9u;
     h^=h<<13;h^=h>>17;h^=h<<5;
     offset=h%span;rank=((unsigned)step-first+span-offset)%span;
     if((h>>16)&1u)rank=(span-rank)%span;
     if(rank>=v->amount)return 0;
+    if(v->options&VAR_NATURAL){
+        /* Preserve the upper limit on changes, and favor hits near the turn. */
+        const unsigned position=(unsigned)step-first;
+        const unsigned chance=30u+55u*position/(span>1?span-1:1);
+        uint32_t draw=h^(((unsigned)step+1u)*0x85ebca6bu);
+        draw^=draw<<13;draw^=draw>>17;draw^=draw<<5;
+        return draw%100u<chance;
+    }
     return 1;
 }
 int pattern_variation_hit(const pattern_variation_t *v,int base,int step,int length,unsigned cycle)

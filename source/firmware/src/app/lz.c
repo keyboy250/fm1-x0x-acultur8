@@ -30,7 +30,16 @@ typedef struct {
     void *ctx;
 } lz_src_t;
 
+#ifdef LZ_STAGING_TYPE
+static union {
+    uint16_t head[1u << LZ_HBITS];
+    LZ_STAGING_TYPE stage;
+} lz_workspace;
+typedef char lz_staging_fits[(sizeof(LZ_STAGING_TYPE) <= sizeof lz_workspace.head) ? 1 : -1];
+#define lz_head (lz_workspace.head)
+#else
 static uint16_t lz_head[1u << LZ_HBITS];
+#endif
 
 static uint32_t lz_hash(const uint8_t *p)
 {

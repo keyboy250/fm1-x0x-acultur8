@@ -119,7 +119,8 @@ static uint32_t font_next(font_reader_t *r)
 #endif
 
 #ifdef X0X_TILED_MAIN_CANVAS
-#define CV_MAX (240u * 117u)
+/* The 82-row knob strip fits along with the project staging requirements. */
+#define CV_MAX (52480u / sizeof(uint16_t))
 #else
 #define CV_MAX (240u * 144u)      /* X0X: the main area, both bands, is 240 x 144 */
 #endif

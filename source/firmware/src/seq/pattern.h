@@ -101,6 +101,7 @@ enum { DR_AN_NONE, DR_AN_BEAT, DR_AN_BACK, DR_AN_KEEP, DR_AN_BEATLOCK, DR_AN_BAC
 int pattern_generate_drum(uint32_t hits[NSW],int len,int density,int positions,int anchor,uint32_t seed);
 
 /* Runtime-only repeat overlay; never part of pattern/project storage. */
+enum { VAR_EVOLVE = 1u, VAR_WINDOW_MASK = 6u, VAR_NATURAL = 8u };
 /* Runtime only: the extra four bytes capture the 303 constraint snapshot. */
 typedef struct { uint8_t lane,pattern,every,amount,seed,anchor,mode,options; uint16_t notes; uint8_t low,high; } pattern_variation_t;
 typedef char pattern_variation_size_12[(sizeof(pattern_variation_t)==12)?1:-1];

@@ -32,14 +32,24 @@ static void to_base(motion_t *m, const lane_t *l, lane_rt_t *r)
 void motion_step(motion_t *m, int part, int pat, int step, int next, int pass)
 {
     int k;
-    if (part < 0 || part >= MOT_PARTS || step < 0 || step >= NSTEPS)
+    if (part < 0 || part >= MOT_PARTS || step < 0 || step >= 2*NSTEPS)return;
+    if(step>=NSTEPS){
+        for(k=0;k<NLANE;k++)if(m->lane[k].used && m->lane[k].part==part){
+            lane_rt_t *r=&m->rt[k];
+            to_base(m,&m->lane[k],r);
+            r->rec_req=r->hold_req=r->hold_left=0;
+            r->rec_last=MOT_NONE;
+        }
+        m->age[part]=0;
+        m->last[part]=(uint8_t)step;
         return;
+    }
     if (m->age[part])
         m->len[part][m->last[part] & 1u] = m->age[part];
     m->age[part] = 0;
     m->last[part] = (uint8_t)step;
-    if (next < 0 || next >= NSTEPS)
-        next = 0;
+    if(pass>NSTEPS)pass=NSTEPS;
+    if(next<0)next=0;
     for (k = 0; k < NLANE; k++) {
         lane_t *l = &m->lane[k];
         lane_rt_t *r = &m->rt[k];
@@ -94,7 +104,7 @@ void motion_step(motion_t *m, int part, int pat, int step, int next, int pass)
         }
         v = l->val[step];
         put(m, l, r, v == MOT_NONE ? m->base(m->ctx, l->t, l->v, l->i) : v);
-        nv = l->val[next];
+        nv = next<NSTEPS?l->val[next]:MOT_NONE;
         r->ramp = (uint8_t)(v != MOT_NONE && nv != MOT_NONE && nv != v);
         r->from = (uint8_t)v;
         r->to = (uint8_t)nv;

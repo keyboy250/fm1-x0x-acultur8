@@ -5,6 +5,7 @@
 #include "../dsp/phase303b.h"
 /* Runtime ABI1: no CC or saved-project assignment is implied. */
 #include "modulation_types.h"
+#include "pitch_project.inc"
 typedef struct {
  uint32_t phase[2],increment[2],attack_left,control_left;
  uint32_t last_step,last_epoch,run_epoch;uint16_t bpm_x10;uint8_t last_playing,pattern_cursor;
@@ -17,11 +18,11 @@ static void mod_defaults(mod_config *c){
  c->pattern.length=16;c->pattern.cutoff=650;c->pattern.resonance=38;c->pattern.attack_ms=3;c->pattern.decay_ms=220;c->pattern.depth=3;
 }
 static int mod_valid(const mod_config *c){
- if(!c||c->abi!=1||c->enabled>1||c->reserved)return 0;
- for(unsigned i=0;i<2;i++)if(c->lfo[i].mhz<20||c->lfo[i].mhz>20000||c->lfo[i].wave>2||c->lfo[i].sync>8||c->lfo[i].retrigger>1||c->lfo[i].reserved)return 0;
+ if(!c||c->abi!=1||c->enabled>1||!pitch_project_valid(c))return 0;
+ for(unsigned i=0;i<2;i++)if(c->lfo[i].mhz<20||c->lfo[i].mhz>20000||c->lfo[i].wave>2||c->lfo[i].sync>8||c->lfo[i].retrigger>1)return 0;
  for(unsigned i=0;i<3;i++)if(c->route[i].source>2||c->route[i].destination>=MOD_DESTS||c->route[i].depth<-127||c->route[i].depth>127)return 0;
  const mod_pattern *p=&c->pattern;
- if(p->enabled>1||p->mode>1||(p->length!=16&&p->length!=32)||p->resonance>127||p->cutoff<30||p->cutoff>10000||p->attack_ms<1||p->attack_ms>2000||p->decay_ms<5||p->decay_ms>8000||p->depth>6||p->reserved)return 0;
+ if(p->enabled>1||p->mode>1||(p->length!=16&&p->length!=32)||p->resonance>127||p->cutoff<30||p->cutoff>10000||p->attack_ms<1||p->attack_ms>2000||p->decay_ms<5||p->decay_ms>8000||p->depth>6)return 0;
  for(unsigned i=0;i<32;i++)if(p->step[i]>127)return 0;
  return 1;
 }

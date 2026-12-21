@@ -23,7 +23,13 @@ static int le_last_save_code;
 #endif
 #include "../dsp/drum909.h"            /* DR_SD (the sound's revisions) */
 #include "../dsp/master.h"             /* MST_* (the sound's revisions) */
+#include "../seq/long_pattern.h"
+/* Save/measure finish compression before readback. Load only decodes. Both
+ * operations already own the synchronous project I/O reservation. */
+#define LZ_STAGING_TYPE long_bank_t
 #include "lz.c"
+#undef LZ_STAGING_TYPE
+#define long_staged (lz_workspace.stage)
 #ifdef X0X_SYNTH_FADE_PROTOTYPE
 #include "performance_readback.h"
 #endif
@@ -101,6 +107,8 @@ static POLY_COLD int wider_project_present(const uint8_t *wire){
 }
 #endif
 project_t proj;
+#include "long_pattern.inc"
+#define LONG_STREAM_FLAG UINT32_C(0x80000000)
 
 #define PROJ_STREAM 2u                  /* the format word of the packed objects */
 #define PROJ_VARIANT_STREAM 3u
@@ -508,6 +516,7 @@ void project_defaults_into(project_t *destination)
 
 void project_defaults(void)
 {
+    memset(&long_bank,0,sizeof long_bank);
 #ifdef X0X_SYNTH_FADE_PROTOTYPE
     performance_saved_format=0;performance_upgrade_ack=0;
 #endif
@@ -537,6 +546,8 @@ uint32_t project_fingerprint(void)
 {
     const uint8_t *p=(const uint8_t *)&proj;uint32_t h=2166136261u,i;
     for(i=0;i<sizeof proj;i++)h=(h^p[i])*16777619u;
+    p=(const uint8_t *)&long_bank;
+    for(i=0;i<sizeof long_bank;i++)if(p[i])h=(h^p[i]^i)*16777619u;
 #ifdef X0X_WIDER_LOCK_UNDO
     h=wider_lock_hash(h);
 #endif
@@ -726,6 +737,21 @@ static POLY_COLD int st_put(void *ctx, const uint8_t *p, uint32_t n)
 }
 
 #ifdef X0X_DUAL_SYNTH_PROTOTYPE
+static int long_present(void)
+{
+    const uint8_t *bytes=(const uint8_t *)&long_bank;
+    for(unsigned i=0;i<sizeof long_bank;i++)if(bytes[i])return 1;
+    return 0;
+}
+
+static int long_pack(lz_sink_t *sink)
+{
+    const uint8_t *raw=(const uint8_t *)&long_bank;
+    uint8_t stamp[4];
+    put32(stamp,crc32_of(raw,sizeof long_bank));
+    return sink->put(sink->ctx,stamp,sizeof stamp)||lz_compress(raw,sizeof long_bank,sink);
+}
+
 static POLY_COLD int stream_measure_at(const uint8_t *raw,uint32_t raw_len,uint32_t *packed)
 #else
 static POLY_COLD int stream_measure(uint32_t raw_len, uint32_t raw_off,uint32_t *packed)
@@ -734,7 +760,7 @@ static POLY_COLD int stream_measure(uint32_t raw_len, uint32_t raw_off,uint32_t 
     st_out_t o = {1, 0, 0, 0, 0, 0};
     lz_sink_t sink = {st_put, &o};
 #ifdef X0X_DUAL_SYNTH_PROTOTYPE
-    if (lz_compress(raw, raw_len, &sink)) return -7;
+    if (lz_compress(raw, raw_len, &sink) || (long_present() && long_pack(&sink))) return -7;
 #else
     if (lz_compress((const uint8_t *)&proj + raw_off, raw_len, &sink)) return -7;
 #endif
@@ -750,6 +776,8 @@ static POLY_COLD int save_stream(uint32_t raw_len, uint32_t raw_off,uint32_t for
 {
     const uint8_t *raw = (const uint8_t *)&proj + raw_off;
 #endif
+    int extended=long_present();
+    if(extended)format|=LONG_STREAM_FLAG;
     uint32_t crc = crc32_of(raw, raw_len);
     st_out_t o = {0, 0, 0, STREAM_HDR, 0, format};
     lz_sink_t sink = {st_put, &o};
@@ -758,7 +786,7 @@ static POLY_COLD int save_stream(uint32_t raw_len, uint32_t raw_off,uint32_t for
     put32(io_buf + 4, raw_len);
     put32(io_buf + 8, crc);
     put32(io_buf + 12, packed_len);
-    if (lz_compress(raw, raw_len, &sink) || o.err || st_flush(&o))
+    if (lz_compress(raw, raw_len, &sink) || (extended && long_pack(&sink)) || o.err || st_flush(&o))
         return -3;
     while (o.k < NSTREAM)                             /* the objects past the stream: empty */
         if (st_flush(&o))
@@ -805,14 +833,23 @@ static POLY_COLD int st_get(void *ctx)
 static POLY_COLD int load_stream(int n, uint32_t format, uint8_t *raw, uint32_t raw_len, uint32_t prev)
 {
     uint32_t crc = get32(io_buf + 8), plen = get32(io_buf + 12);
-    st_in_t s = {0, n, STREAM_HDR, plen, format, prev};
+    const uint32_t wire_format=get32(io_buf);
+    st_in_t s = {0, n, STREAM_HDR, plen, wire_format, prev};
+    if((wire_format&~LONG_STREAM_FLAG)!=format)return -1;
     lz_src_t src = {st_get, &s};
     if (n < (int)STREAM_HDR || get32(io_buf + 4) != raw_len || !plen || plen > STREAM_CAP)
         return -1;
     stored_known[STREAM_OBJ[0]] = !(prev & 1u);
     stored_hash[STREAM_OBJ[0]] = hash_of(io_buf, (uint32_t)n);
-    if (lz_decompress(&src, raw, raw_len) || s.left || crc32_of(raw, raw_len) != crc)
-        return -1;
+    if (lz_decompress(&src, raw, raw_len) || crc32_of(raw, raw_len) != crc)return -1;
+    if(wire_format&LONG_STREAM_FLAG){
+        uint8_t check[4];
+        for(unsigned j=0;j<sizeof check;j++){int b=st_get(&s);if(b<0)return -1;check[j]=(uint8_t)b;}
+        if(lz_decompress(&src,(uint8_t *)&long_staged,sizeof long_staged) ||
+           get32(check)!=crc32_of((const uint8_t *)&long_staged,sizeof long_staged) ||
+           !long_bank_valid(&long_staged))return -1;
+    }else memset(&long_staged,0,sizeof long_staged);
+    if(s.left)return -1;
     packed_len = plen;
     return 0;
 }
@@ -826,7 +863,7 @@ static POLY_COLD int load_stream_recover(uint32_t format, uint8_t *raw, uint32_t
     for (count=0; count<=NSTREAM; count++) for(prev=0;prev<(1u<<NSTREAM);prev++) {
         if((uint32_t)__builtin_popcount(prev)!=count)continue;
         n=stream_obj_load(0,prev);
-        if(n<4 || get32(io_buf)!=format || load_stream(n,format,raw,raw_len,prev))continue;
+        if(n<4 || (get32(io_buf)&~LONG_STREAM_FLAG)!=format || load_stream(n,format,raw,raw_len,prev))continue;
         if(LANE_FORMAT(format)
 #ifdef X0X_SYNTH_FADE_PROTOTYPE
            && !PERFORMANCE_FORMAT(format)
@@ -1148,7 +1185,7 @@ static POLY_COLD int project_load_impl(void)
     if (!engine_queue_space()) return -9;
     n = plat_store_load(OBJ_PAT0, io_buf, sizeof io_buf);
     if(n<0)n=plat_store_load_prev(OBJ_PAT0,io_buf,sizeof io_buf);
-    if (n >= 4) format = get32(io_buf);
+    if (n >= 4) format = get32(io_buf)&~LONG_STREAM_FLAG;
     if (n < 0) {
         /* A lost first sector must not turn a remaining packed save into fresh defaults. */
         for (i = 1; i < NSTREAM; i++) {
@@ -1189,7 +1226,7 @@ static POLY_COLD int project_load_impl(void)
 #ifdef X0X_SYNTH_FADE_PROTOTYPE
         int stream_error=load_stream_recover(format,stage,raw_len);
         if(stream_error){
-            int prior_n=stream_obj_load(0,1u);uint32_t prior=prior_n>=4?get32(io_buf):0;
+            int prior_n=stream_obj_load(0,1u);uint32_t prior=prior_n>=4?(get32(io_buf)&~LONG_STREAM_FLAG):0;
             if(prior!=format && (prior==PROJ_STREAM || prior==PROJ_VARIANT_STREAM || prior==PROJ_ARRANGEMENT_STREAM || LANE_FORMAT(prior))){
                 format=prior;raw_len=performance_raw_len(format);raw_off=PERFORMANCE_FORMAT(format)?0:LANE_FORMAT(format)?LANE_RAW_OFF:RAW_OFF;
 #ifdef X0X_STAGED_LEGACY_LOAD
@@ -1512,7 +1549,9 @@ int project_load(void)
 #ifdef X0X_LE_NATIVE_STORAGE
     le_loaded=0;
 #endif
+    memset(&long_staged,0,sizeof long_staged);
     rc = project_load_impl();
+    if(!rc)long_bank=long_staged;
 #ifdef X0X_LIVE_EUCLIDEAN_RUNTIME
     if(!rc){
 #ifdef X0X_LE_NATIVE_STORAGE
@@ -1576,6 +1615,7 @@ static POLY_COLD int project_save_impl(void)
 #if defined(X0X_HIERARCHY_UNDO) && !defined(X0X_HIERARCHY_PROJECT)
     if(hierarchy_nonzero())return -8; /* No hierarchy-capable saved format is bound yet. */
 #endif
+    if (!long_bank_valid(&long_bank))return -8;
     if (rejected_save || !variant_valid(&proj.variant) || !phase_saved_valid(&proj.variant,&proj.arr.song)) return -8;
     format = variant_is_default(&proj.variant) ? PROJ_STREAM : PROJ_ARRANGEMENT_STREAM;
     raw_len = format == PROJ_STREAM ? LEGACY_RAW_LEN : RAW_LEN;
@@ -1672,7 +1712,8 @@ static POLY_COLD int project_save_impl(void)
         }
 #endif
         performance_upgrade_ack=0;int result=save_stream_at(verify,raw_len,format,measured);
-        if(!result && load_stream_recover(format,verify,raw_len))result=-3;
+        if(!result && (load_stream_recover(format,verify,raw_len) ||
+           memcmp(&long_bank,&long_staged,sizeof long_bank)))result=-3;
 #ifdef X0X_OCTAVE_FOLD_PROTOTYPE
         if(!result && !performance_matches(verify,format))result=-3;
 #else

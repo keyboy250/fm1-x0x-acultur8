@@ -36,14 +36,15 @@ static int variation_control(int f)
 {
     const pattern_variation_t *v=&seq.variation;
     switch(f){case 0:return v->every;case 1:return v->amount;case 2:return v->anchor;case 3:return v->seed;
-        case 4:return v->mode;case 5:return v->options&1u;default:return v->options>>1;}
+        case 4:return v->mode;case 5:return v->options&VAR_NATURAL?2:v->options&VAR_EVOLVE;default:return (v->options&VAR_WINDOW_MASK)>>1;}
 }
 static int variation_set_control(int f,int value)
 {
     pattern_variation_t v=seq.variation;
     switch(f){case 0:v.every=(uint8_t)value;break;case 1:v.amount=(uint8_t)value;break;case 2:v.anchor=(uint8_t)value;break;
         case 3:v.seed=(uint8_t)value;break;case 4:v.mode=(uint8_t)value;break;
-        case 5:v.options=(uint8_t)((v.options&6u)|(unsigned)value);break;default:v.options=(uint8_t)((v.options&1u)|((unsigned)value<<1));break;}
+        case 5:v.options=(uint8_t)((v.options&VAR_WINDOW_MASK)|(value==2?VAR_NATURAL:value));break;
+        default:v.options=(uint8_t)((v.options&(VAR_EVOLVE|VAR_NATURAL))|((unsigned)value<<1));break;}
     return ui_variation_config(&v)==VR_OK;
 }
 /* Include transient settings in the confirmation guard, not just project data. */
@@ -74,12 +75,12 @@ static POLY_COLD void variation_native_action(int confirm,int off,int arg)
             char *q=put_s(second,GEN_MODE_N[mode]);if(mode==GEN_CHORD || mode==GEN_BOTH)q=put_i(put_s(q," B"),ui.song_sel+1);
             put_s(q," SNAP / PITCH");
         }
-        ask(ACT_VARIATION_ARM,v.lane|(v.pattern<<5)|(v.every<<10)|(v.amount<<12)|(v.seed<<16)|(v.anchor<<24)|(v.mode<<26)|(v.options<<28),first,second);return;
+        ask(ACT_VARIATION_ARM,v.lane|(v.pattern<<5)|(v.every<<10)|(v.amount<<12)|(v.seed<<16)|(v.anchor<<24)|(v.mode<<26)|((v.options&7u)<<28),first,second);return;
     }
     if(edit_fingerprint!=variation_fingerprint() || edit_epoch!=seq.transport_epoch){say("CHANGED: CONFIRM AGAIN",0);return;}
     if(off)v.lane=255;
     else {v.lane=(uint8_t)(arg&31);v.pattern=(uint8_t)((arg>>5)&31);v.every=(uint8_t)((arg>>10)&3);v.amount=(uint8_t)((arg>>12)&15);
-        v.seed=(uint8_t)((arg>>16)&255);v.anchor=(uint8_t)((arg>>24)&3);v.mode=(uint8_t)((arg>>26)&3);v.options=(uint8_t)((arg>>28)&7);}
+        v.seed=(uint8_t)((arg>>16)&255);v.anchor=(uint8_t)((arg>>24)&3);v.mode=(uint8_t)((arg>>26)&3);v.options=(uint8_t)(((arg>>28)&7)|(v.options&VAR_NATURAL));}
     if(!off && v.lane>=22 && v.lane<24){
         const bpart_t *bp=&proj.pat[v.pattern].bass[v.lane-22];int mode=ui.gen_mode[v.lane-22];
         if(mode>=GEN_FREE || bp->gen.root>11 || bp->gen.scale>=TB3PO_NSCALES || bp->gen.base_oct>4 || bp->gen.oct_range<1 || bp->gen.oct_range>3){say("INVALID NOTE CONSTRAINTS",0);return;}

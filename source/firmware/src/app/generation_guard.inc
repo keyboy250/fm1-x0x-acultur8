@@ -1,3 +1,4 @@
+#include "../seq/long_pattern.h"
 /* SPDX-License-Identifier: GPL-3.0-only */
 #include "../seq/tb3po.h"
 #include "../seq/generation_guard.h"
@@ -89,8 +90,8 @@ static int s_locked_mutate(void *ctx,int bass,uint32_t *rng,bpart_t *out){
 static int s_variation_domain(void *ctx,int bass,int step,uint16_t *mask,uint8_t *low,uint8_t *high){
  (void)ctx;if(seq.pat!=proj.pat){*mask=0xfffu;*low=0;*high=127;return 1;}
  unsigned block=(seq.arrangement.flags&ARR_ENABLED)&&seq.song&&seq.song_pos<seq.song->len&&seq.song_pos<192?seq.song_pos:255;
- sg_request q;int strict;int rc=engine_generation_request(seq.ppat[PART_303A+bass],(unsigned)bass,block,4,0,0,&q,&strict);if(rc!=SG_OK||step<0||step>=64)return 0;
- unsigned fields=gg_fields(&q),locked=fields&(SG_NOTES|SG_SCOPE);for(unsigned i=0;i<6;i++)locked|=(q.path[i].steps[(unsigned)step>>5]>>((unsigned)step&31))&1u;
+ sg_request q;int strict;int rc=engine_generation_request(seq.ppat[PART_303A+bass],(unsigned)bass,block,4,0,0,&q,&strict);if(rc!=SG_OK||step<0||step>=LONG_STEPS)return 0;
+ unsigned fields=gg_fields(&q),locked=fields&(SG_NOTES|SG_SCOPE);if(step<NSTEPS)for(unsigned i=0;i<6;i++)locked|=(q.path[i].steps[(unsigned)step>>5]>>((unsigned)step&31))&1u;
  if(locked)return 0;*mask=strict?q.pitch_classes:0xfffu;*low=strict?q.low:0;*high=strict?q.high:127;return 1;
 }
 
@@ -99,9 +100,11 @@ static int s_variation_domain(void *ctx,int bass,int step,uint16_t *mask,uint8_t
  * patterns remain independent. A noncanonical callback result never grants. */
 static int s_variation_gate_allowed(void *ctx,unsigned lane,unsigned pattern,unsigned step){
  (void)ctx;if(seq.pat!=proj.pat)return 1;
- if(!wider_lock_ready||lane>=24||pattern>=32||step>=64)return 0;
+ if(!wider_lock_ready||lane>=24||pattern>=32||step>=LONG_STEPS)return 0;
  unsigned block=(seq.arrangement.flags&ARR_ENABLED)&&seq.song&&seq.song_pos<seq.song->len&&seq.song_pos<192?seq.song_pos:255;
  int locked=mh_path(&hierarchy_live,MH_GATE,block,pattern,lane);if(locked!=0)return 0;
+ /* The existing per-step lock plane covers the legacy prefix only. */
+ if(step>=NSTEPS)return 1;
  unsigned byte=(pattern*24u+lane)*8u+step/8u;
  return ((wider_lock_plane[byte]>>(step&7u))&1u)==0;
 }

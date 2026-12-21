@@ -96,6 +96,7 @@ typedef struct {
 #endif
 } project_t;
 
+#include "../seq/long_pattern.h"
 extern project_t proj;
 
 void project_defaults(void);

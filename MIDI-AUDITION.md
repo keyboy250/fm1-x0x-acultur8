@@ -1,6 +1,6 @@
-# 3loomin8 0.2.49-songauditionv01
+# 3loomin8 0.2.53-nextv04 MIDI audition
 
-This firmware adds a read-only audition status reply and guarded USB MIDI controls. The 128-bar cue table is read directly during playback. The audition can run while autosave is enabled because it does not create or edit a project song, and project saves are held while it runs.
+The firmware provides a read-only audition status reply and guarded USB MIDI controls. The 128-bar cue table is read directly during playback. The audition can run while autosave is enabled because it does not create or edit a project song, and project saves are held while it runs.
 
 ## MIDI map
 
@@ -43,4 +43,4 @@ After the header come ABI 1, token, and status. Success contains a count of 15 a
 | 124–127 | P17 | 4 |
 | 128 | P18 turnaround | 1 |
 
-The draft uses one-based bars. Holding P2 through bar 23 preserves the P3 cue at 24. Giving P9 one bar takes one bar from P8 and preserves the P10 cue at 64. P18 is a one-bar turnaround back to P1.
+The cue sheet uses one-based bars. Holding P2 through bar 23 preserves the P3 cue at 24. Giving P9 one bar takes one bar from P8 and preserves the P10 cue at 64. P18 is a one-bar turnaround back to P1.

@@ -71,6 +71,7 @@ static POLY_COLD int ui_pattern_copy_checked(int src,int dst,int scope,int to,co
     project_t *candidate;
     int rc;
     if(src<0 || src>=NPAT || dst<0 || dst>=NPAT || scope<0 || scope>=PCOPY_COUNT || to<0 || to>=PCOPY_COUNT || pc_group(scope)!=pc_group(to))return VR_INVALID;
+    if(long_pattern_extended(src) || long_pattern_extended(dst))return VR_INVALID;
     if(project_write_protected())return VR_PROTECTED;
     if(UI_GENERATED_LEGACY_BUSY() ||
        UI_GENERATED_TRANSPORT_BUSY())return VR_BUSY;

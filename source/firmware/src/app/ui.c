@@ -309,8 +309,19 @@ static struct {
 
 static pattern_t *pat_of(int part) { return &proj.pat[seq.ppat[part]]; }
 static pattern_t *cur_pat(void) { return pat_of(ui.part); }    /* the pattern the part on screen plays */
+static bstep_t ui_bass_at(const bpart_t *bp,int step)
+{unsigned b=ui.part==PART_303B;return long_bass_at(bp,seq.ppat[NKIT+b],b,(unsigned)step);}
+static int ui_bass_store(bpart_t *bp,int step,bstep_t value)
+{
+    unsigned b=ui.part==PART_303B;
+    if((unsigned)step<NSTEPS){bp->step[step]=value;return 1;}
+    return !seq.playing && long_bass_put(seq.ppat[NKIT+b],b,(unsigned)step,value);
+}
+static int ui_bass_length(int b){return (int)long_length(seq.ppat[NKIT+b],NKIT+b,pat_of(NKIT+b)->bass[b].len);}
 static POLY_COLD int ui_drum_length(const pattern_t *p,int kit,int voice)
-{return (proj.variant.arrangement.flags&POLY_FLAG)?poly_length(proj.pat,(const uint8_t *)&proj.sound,(int)(p-proj.pat),kit*11+voice):p->drum[kit].len;}
+{unsigned pattern=(unsigned)(p-proj.pat);
+ return (int)long_length(pattern,kit,(proj.variant.arrangement.flags&POLY_FLAG)?
+  poly_length(proj.pat,(const uint8_t *)&proj.sound,pattern,kit*11+voice):p->drum[kit].len);}
 static POLY_COLD int ui_break_slice(const brkpart_t *bp,int step)
 {return (proj.variant.arrangement.flags&POLY_FLAG)?poly_break_slice(proj.pat,(const uint8_t *)&proj.sound,seq.ppat[TRK_BRK],step):bp->slice[step];}
 
@@ -522,15 +533,18 @@ x0x_param_t DRUMGEN_P[]={{"DENS",100,50,0},{"STEPS",DR_POS_COUNT-1,0,DR_POS_N},
 #endif
 
 static const char *const VAR_EVERY_N[]={"2","4","8"},*const VAR_LOCK_N[]={"NONE","BEAT","BACK","BOTH"};
-static const char *const VAR_MODE_N[]={"TOGGL","ADD","DROP"},*const VAR_SHAPE_N[]={"SAME","EVOLV"},*const VAR_RANGE_N[]={"ALL","LAST4","LAST8","LAST16"};
+static const char *const VAR_MODE_N[]={"TOGGL","ADD","DROP"},*const VAR_SHAPE_N[]={"SAME","EVOLV","NATRL"},*const VAR_RANGE_N[]={"ALL","LAST4","LAST8","LAST16"};
 static const 
 #ifdef X0X_PARAM_DICTIONARY
 x0x_param_t VAR_P[]={{3316,124},{2279,202},{276,162},{1073,141},{115,122},{1112,19},{1710,151}};
 #else
 x0x_param_t VAR_P[]={{"EVERY",2,1,VAR_EVERY_N},{"CHANGE",8,2,0},{"LOCK",3,3,VAR_LOCK_N},{"SEED",255,0,0},
-    {"MODE",2,0,VAR_MODE_N},{"SHAPE",1,0,VAR_SHAPE_N},{"RANGE",3,0,VAR_RANGE_N}};
+    {"MODE",2,0,VAR_MODE_N},{"SHAPE",2,0,VAR_SHAPE_N},{"RANGE",3,0,VAR_RANGE_N}};
 #endif
 
+#ifdef X0X_PARAM_DICTIONARY
+static const xp_dynamic_t VAR_SHAPE_P={{1112,255},2,0,VAR_SHAPE_N};
+#endif
 static const char *const BVAR_MODE_N[]={"NEAR","UP","DOWN"};
 static uint8_t kick_slot X0X_POOL;
 static void ask(int act,int arg,const char *q1,const char *q2);
@@ -859,6 +873,13 @@ static int le_history_field(unsigned,unsigned,unsigned,unsigned);
 #endif
 static POLY_COLD const x0x_param_t *pref_desc(pref_t r)
 {
+    if(P_KIND(r)==R_DLEN || P_KIND(r)==R_BLEN){
+#ifdef X0X_PARAM_DICTIONARY
+        static const xp_dynamic_t length={{0,255},127,15,0};return &length.base;
+#else
+        static const x0x_param_t length={"LENGTH",127,15,0};return &length;
+#endif
+    }
 #ifdef X0X_LIVE_EUCLIDEAN_RUNTIME
     if(P_KIND(r)==R_LEVOICE)return le_ui_desc(P_A(r));
 #endif
@@ -1010,7 +1031,11 @@ x0x_param_t params[]={{"SAVE DEFAULT",1,0,names},{"APPLY DEFAULT",1,0,names}};
     case R_CCMODE: return &CCMODE_P;
     case R_RANDOM: return &RANDOM_P[P_C(r)&1];
     case R_CAPTURE: return &CAPTURE_P;
-    case R_VARIATION: if(P_C(r)==7)return &LIVE_OVERLAY_P; return P_A(r) && P_C(r)==4?&BVAR_MODE_P:&VAR_P[P_C(r)%7];
+    case R_VARIATION: if(P_C(r)==7)return &LIVE_OVERLAY_P;
+#ifdef X0X_PARAM_DICTIONARY
+        if(P_C(r)==5)return &VAR_SHAPE_P.base;
+#endif
+        return P_A(r) && P_C(r)==4?&BVAR_MODE_P:&VAR_P[P_C(r)%7];
 #ifdef X0X_EUCLIDEAN_PROJECT
     case R_EUCLIDEAN:{
 #ifdef X0X_MAIN_EUCLIDEAN_SCOPE
@@ -1190,9 +1215,9 @@ static POLY_COLD int pref_get(pref_t r)
 
     case R_ENG: return proj.sound.v[P_A(r)][P_B(r)][P_C(r)];
     case R_SWING: return pat_of(PART_909)->swing;
-    case R_DLEN: return (proj.variant.arrangement.flags&POLY_FLAG)?poly_length(proj.pat,(const uint8_t *)&proj.sound,seq.ppat[P_A(r)],P_A(r)*11+ui.sel[P_A(r)])-1:pat_of(P_A(r))->drum[P_A(r)].len - 1;
+    case R_DLEN: return ui_drum_length(pat_of(P_A(r)),P_A(r),ui.sel[P_A(r)])-1;
     case R_DRATE: return (proj.variant.arrangement.flags&POLY_FLAG)?poly_rate(proj.pat,(const uint8_t *)&proj.sound,seq.ppat[P_A(r)],P_A(r)*11+ui.sel[P_A(r)]):pat_of(P_A(r))->drum[P_A(r)].rate;
-    case R_BLEN: return pat_of(NKIT + P_A(r))->bass[P_A(r)].len - 1;
+    case R_BLEN: return ui_bass_length(P_A(r))-1;
     case R_BRATE: return pat_of(NKIT + P_A(r))->bass[P_A(r)].rate;
     case R_BDIR: return pat_of(NKIT + P_A(r))->bass[P_A(r)].dir;
     case R_BTRANS: return pat_of(NKIT + P_A(r))->bass[P_A(r)].transpose;
@@ -1343,6 +1368,20 @@ static POLY_COLD void pref_set(pref_t r, int v)
         int lane=P_A(r),field=P_KIND(r)==R_RATEENABLE?0:P_KIND(r)-R_RATEFAMILY+2;
         if(!field && !(proj.variant.arrangement.flags&POLY_FLAG)){if(engine_queue_space()<2 || !engine_lane_mode(1)){say("STOP TO EXPAND RATES",0);return;}}
         if(engine_rate_set(seq.ppat[poly_part(lane)],lane,field,v))mark_dirty();else say("RATE CHANGE REFUSED",0);return;
+    }
+    if(P_KIND(r)==R_DLEN || P_KIND(r)==R_BLEN){
+        unsigned part=P_KIND(r)==R_DLEN?P_A(r):NKIT+P_A(r);
+        uint8_t *extended=&long_bank.length[seq.ppat[part]][part];
+        if(v>=NSTEPS || *extended){
+            if(seq.playing || seq.req_start || seq.req_cont){say("STOP TO CHANGE LENGTH",0);return;}
+            if(v>=NSTEPS){*extended=(uint8_t)(v+1);mark_dirty();return;}
+            if(proj.variant.arrangement.flags&POLY_FLAG){
+                unsigned lane=part<NKIT?part*11+ui.sel[part]:22+part-NKIT;
+                if(!engine_lane_set(seq.ppat[part],lane,0,v+1)){say("CONTROL QUEUE BUSY",0);return;}
+                *extended=0;mark_dirty();return;
+            }
+            *extended=0;
+        }
     }
     if((proj.variant.arrangement.flags&POLY_FLAG) && (P_KIND(r)==R_DLEN || P_KIND(r)==R_DRATE || P_KIND(r)==R_BLEN || P_KIND(r)==R_BRATE)){
         int drum=P_KIND(r)==R_DLEN || P_KIND(r)==R_DRATE,rate=P_KIND(r)==R_DRATE || P_KIND(r)==R_BRATE;
@@ -1553,6 +1592,12 @@ static POLY_COLD const char *pref_name(pref_t r)
     }
     if (P_KIND(r) == R_BRKSLOT)
         return P_A(r) ? "LOOP B" : "LOOP A";
+#ifdef X0X_MODULATION_PROJECT
+    if(P_KIND(r)==R_MOD&&P_C(r)>=58&&P_C(r)<64){
+        static const char *const names[]={"MODE","SOURCE","STEPS","LOW","HIGH","OCTAVE"};
+        return names[P_C(r)-58];
+    }
+#endif
     return d ? xp_name(d) : "";
 }
 
@@ -1594,6 +1639,16 @@ static POLY_COLD void pref_value_of(pref_t r, int v, char *num, char *unit)
     if(P_KIND(r)==R_CNST&&(P_C(r)==1||P_C(r)==2)){put_i(num,v);put_note(unit,v);return;}
     if(P_KIND(r)==R_CNST&&P_C(r)==8&&!v){put_s(num,"OFF");return;}
 #endif
+    if(P_KIND(r)==R_MOD&&P_C(r)>=61){
+        int mode=engine_pitch_range_field(P_A(r),0);
+        unsigned field=P_C(r)-58;
+        if(!mode||(field==5&&mode!=2)){put_s(num,"-");return;}
+        if(field==5){put_i(num,v-1);return;}
+        const int note=engine_pitch_range_note(P_A(r),field==PITCH_F_HIGH);
+        if(note<0)put_s(num,"-");else put_note(num,note);
+        if(mode==PITCH_PROJECT_KEY)put_i(put_s(unit,"DEG "),v+1);
+        return;
+    }
     if(P_KIND(r)==R_MOD&&P_C(r)>=9&&P_C(r)<18&&(P_C(r)-9)%3==2){put_i(num,v-127);return;}
     if(P_KIND(r)==R_MODSTAT&&P_C(r)==1){if(!v)put_s(num,"-");else put_i(num,v);return;}
 #endif
@@ -1906,6 +1961,8 @@ static POLY_COLD void build_pages(void)
         add_page("LFO2 SOURCE",PR(R_MOD,b,0,5),PR(R_MOD,b,0,7),PR(R_MOD,b,0,8),PR(R_MOD,b,0,6));
         add_page("LFO FINE",PR(R_MOD,b,1,2),PR(R_MOD,b,2,2),PR(R_MOD,b,1,6),PR(R_MOD,b,2,6));
         for(unsigned route=0;route<3;route++)add_page(route==0?"ROUTE 1":route==1?"ROUTE 2":"ROUTE 3",PR(R_MOD,b,0,9+route*3),PR(R_MOD,b,0,10+route*3),PR(R_MOD,b,0,11+route*3),NONE);
+        add_page("PITCH LFO",PR(R_MOD,b,0,58),PR(R_MOD,b,0,59),PR(R_MOD,b,0,60),NONE);
+        add_page("PITCH LIMITS",PR(R_MOD,b,0,61),PR(R_MOD,b,0,62),PR(R_MOD,b,0,63),NONE);
         add_page("PAT FILTER",PR(R_MOD,b,0,18),PR(R_MOD,b,0,19),PR(R_MOD,b,0,20),PR(R_MOD,b,0,21));
         add_page("PAT TIMING",PR(R_MOD,b,0,22),PR(R_MOD,b,0,23),PR(R_MOD,b,0,24),PR(R_MOD,b,0,25));
         add_page("PAT FINE",PR(R_MOD,b,1,21),PR(R_MOD,b,1,23),PR(R_MOD,b,1,24),PR(R_MOD,b,2,24));
@@ -3611,12 +3668,22 @@ static POLY_COLD void run_action(int act, int arg)
     if (act == ACT_RESET && (arrangement_panel_locked() || (proj.variant.arrangement.flags&POLY_FLAG)) && !(reset_held = engine_transport_reserve())) {
         say("STOP FOR ARRANGEMENT RESET", 0); return;
     }
+    if((act==ACT_COPY || act==ACT_CLEAR_PART || act==ACT_CLEAR_PAT) &&
+       (seq.playing || seq.req_start || seq.req_cont)){
+        int has_long=act==ACT_COPY && long_pattern_extended(arg&255);
+        for(int p=0;p<NKIT+NBASS;p++)has_long|=long_pattern_extended(seq.ppat[p]);
+        if(has_long){
+            if(copy_held)engine_transport_release();
+            say("STOP TO EDIT LONG PATTERNS",0);return;
+        }
+    }
     if(act==ACT_PERF_TEST && (proj.variant.arrangement.flags&POLY_FLAG)){say("USE LEGACY PROJECT FOR TEST",0);return;}
     switch (act) {
     case ACT_UNDO: do_undo(0); break;
     case ACT_SAVE: save_project(); break;
     case ACT_KICK_STORE:case ACT_KICK_RECALL:{int rc=ui_kick_preset_action((unsigned)arg,act==ACT_KICK_RECALL);say(rc==VR_OK?(act==ACT_KICK_RECALL?"KICK RECALLED":"KICK STORED"):rc==VR_MISSING?"EMPTY/CHANGED SAMPLE":rc==VR_BUSY?"STOP AND RELEASE":"KICK PRESET REFUSED",0);break;}
     case ACT_CLEAR_PART:
+        long_clear_part(seq.ppat[arg],arg);
         edit_clear_part(&proj,pat_of(arg),arg);
         clear_lanes(seq.ppat[arg], arg);
         mark_dirty();
@@ -3625,6 +3692,7 @@ static POLY_COLD void run_action(int act, int arg)
     case ACT_CLEAR_PAT: {
         int i;
         for (i = 0; i < NPARTS; i++) {
+            long_clear_part(seq.ppat[i],i);
             edit_clear_part(&proj,pat_of(i),i);
             clear_lanes(seq.ppat[i], i);
         }
@@ -3634,6 +3702,11 @@ static POLY_COLD void run_action(int act, int arg)
     }
     case ACT_COPY: {                                  /* arg: the pattern to paste onto (all five parts, */
         int dst = arg & 0xFF, i, rc = 0;              /* each as it plays now) */
+        if(!long_home_paste(dst,seq.ppat)){
+            say("LONG PATTERN SLOTS FULL",0);
+            if(copy_held)engine_transport_release();
+            break;
+        }
         for (i = 0; i < NPARTS; i++)
             if (seq.ppat[i] != dst)
                 rc |= copy_part(dst, seq.ppat[i], i);
@@ -3932,7 +4005,7 @@ static int lock_step(void)
     if (ui.view != V_PART || ui.overlay != O_NONE)
         return -1;
     if (is_303())
-        return ui.rec ? -1 : ui.held_step;
+        return ui.rec || ui.held_step>=NSTEPS ? -1 : ui.held_step;
     return is_drum() ? ui.hold_step : ui.brk_held;
 }
 static int lockable(pref_t r) { return P_KIND(r) == R_ENG && engine_motion_part(P_A(r), P_B(r)) == ui.part; }
@@ -4011,7 +4084,7 @@ static int held_any_step(void)
     if (!steps_view() || ui.overlay != O_NONE)
         return -1;
     if (is_303())
-        return ui.rec ? -1 : ui.held_step;
+        return ui.rec || ui.held_step>=NSTEPS ? -1 : ui.held_step;
     return is_drum() ? ui.hold_step : ui.brk_held;
 }
 static POLY_COLD void prob_turn(int e)
@@ -4167,8 +4240,15 @@ static POLY_COLD void drum_step(int white, int down)
     int k = ui.part, s = ui.spage * 16 + white;
     dpart_t *d = &cur_pat()->drum[k];
     uint32_t *bits = d->hit[ui.sel[k]];
-    if (s >= NSTEPS)
-        return;
+    if(s>=NSTEPS){
+        if(!down)return;
+        if(s>=ui_drum_length(cur_pat(),k,ui.sel[k])){say("SET A LONGER LENGTH FIRST",0);return;}
+        if(seq.playing || seq.req_start || seq.req_cont){say("STOP TO EDIT STEPS 65-128",0);return;}
+        unsigned voice=(ui.btn&(1u<<B_ENV))?NDRUM:ui.sel[k];
+        if(!long_drum_toggle(seq.ppat[k],k,voice,s)){say("LONG STEP BANK FULL",0);return;}
+        if(voice==NDRUM)ui.btn_used|=1u<<B_ENV;
+        mark_dirty();sp_step(s,voice==NDRUM);return;
+    }
     if (!down) {
         if (ui.hold_step == s) {
             if (!ui.hold_created && !ui.hold_used && STEP_EVENT_SAME(hold_generation) && STEP_EVENT_MS() - ui.hold_t0 < STEP_TAP_MS) {
@@ -4205,7 +4285,9 @@ static int kbd_note(int k) { return 41 + k + 12 * ui.oct; }
 static POLY_COLD void bass_write(int b, int note, int gate)
 {
     bpart_t *bp = &cur_pat()->bass[b];
-    int len = bp->len ? bp->len : 16, w = ui.wpos[b] % len;
+    int len=ui_bass_length(b),w=ui.wpos[b]%(len?len:16);
+    if(!len)len=16;
+    bstep_t value=ui_bass_at(bp,w);
     uint8_t f = (uint8_t)gate;
     if (gate == G_NOTE) {
         if (ui.btn & (1u << B_ENV)) {
@@ -4216,9 +4298,10 @@ static POLY_COLD void bass_write(int b, int note, int gate)
             f |= BS_SLIDE;
             ui.btn_used |= 1u << B_LFO;
         }
-        bp->step[w].note = (uint8_t)note;
+        value.note=(uint8_t)note;
     }
-    bp->step[w].flags = f;
+    value.flags=f;
+    if(!ui_bass_store(bp,w,value)){say("LONG STEP BANK FULL",0);return;}
     ui.wpos[b] = (uint8_t)((w + 1) % len);
     mark_dirty();
 }
@@ -4234,9 +4317,11 @@ static POLY_COLD void bass_kbd(int key, int down)
         } else if (ui.rec && seq.playing) {
             bpart_t *bp = &cur_pat()->bass[b];
             int s = rec_step(TRK_BASS0 + b);
-            bp->step[s].note = (uint8_t)n;
-            bp->step[s].flags = (uint8_t)(G_NOTE | ((ui.btn & (1u << B_ENV)) ? BS_ACCENT : 0));
-            mark_dirty();
+            if((unsigned)s<NSTEPS){
+                bp->step[s].note = (uint8_t)n;
+                bp->step[s].flags = (uint8_t)(G_NOTE | ((ui.btn & (1u << B_ENV)) ? BS_ACCENT : 0));
+                mark_dirty();
+            }
         }
     } else if (kbd_held_note[b] == n) {
         engine_bass_off(b);
@@ -4254,25 +4339,27 @@ static POLY_COLD void bass_step_key(int white, int down)
 {
     int b = bidx(), s = ui.spage * 16 + white;
     bpart_t *bp = &cur_pat()->bass[b];
-    if (s >= NSTEPS)
-        return;
+    if(s>=NSTEPS && down && s>=ui_bass_length(b)){say("SET A LONGER LENGTH FIRST",0);return;}
+    if(s>=NSTEPS && (seq.playing || seq.req_start || seq.req_cont)){if(down)say("STOP TO EDIT STEPS 65-128",0);else if(ui.held_step==s){ui.held_step=-1;if(ui.step_preview)engine_bass_off(b);}return;}
+    bstep_t value=ui_bass_at(bp,s);
     if (down) {                                       /* an empty step is on at once: hold it to edit it */
         ui.held_step = (int8_t)s;
         ui.step_edited = 0;
         ui.step_t0 = STEP_EVENT_MS();STEP_EVENT_SET(step_generation);
-        ui.step_created = bstep_gate(&bp->step[s]) == G_REST;
+        ui.step_created = bstep_gate(&value)==G_REST;
         if (ui.step_created) {
-            bp->step[s].flags = G_NOTE;
+            value.flags=G_NOTE;
+            if(!ui_bass_store(bp,s,value)){ui.held_step=-1;say("LONG STEP BANK FULL",0);return;}
             mark_dirty();
             sp_step(s, 0);
         }
         ui.step_preview = key_sounds();               /* as the drum keys */
         if (ui.step_preview)
-            engine_bass_on(b, bp->step[s].note + bp->transpose - 24, (bp->step[s].flags & BS_ACCENT) != 0, 0);
+            engine_bass_on(b,value.note+bp->transpose-24,(value.flags&BS_ACCENT)!=0,0);
     } else if (ui.held_step == s) {
         if (!ui.step_created && !ui.step_edited && STEP_EVENT_SAME(step_generation) && STEP_EVENT_MS() - ui.step_t0 < STEP_TAP_MS) {   /* a tap takes it off */
-            bp->step[s].flags = G_REST;
-            mark_dirty();
+            value.flags=G_REST;
+            if(ui_bass_store(bp,s,value))mark_dirty();
             sp_step(s, 0);
         }
         if (ui.step_preview)
@@ -4304,11 +4391,12 @@ static int perf_testing(void) { return perf.test >= 0 && perf.phase != 4; }
 static POLY_COLD void held_note_by(int by)
 {
     bpart_t *bp = &cur_pat()->bass[bidx()];
-    bstep_t *st = &bp->step[ui.held_step];
+    bstep_t value=ui_bass_at(bp,ui.held_step),*st=&value;
     int n = held_note_of(bp, ui.held_step) + by;
     st->note = (uint8_t)(n < 12 ? 12 : n > 108 ? 108 : n);
     if (bstep_gate(st) != G_NOTE)
         st->flags = (uint8_t)((st->flags & ~BS_GATE_MASK) | G_NOTE);
+    if(!ui_bass_store(bp,ui.held_step,value))return;
     ui.step_edited = 1;
     mark_dirty();
     if (key_sounds()) {                                /* as the drum keys: playing, the line is heard */
@@ -4761,7 +4849,7 @@ static POLY_COLD void button_tap(int b)
         } else {
             char t[20];
             int pg_ = ui.spage + (up ? 1 : -1);
-            ui.spage = (uint8_t)(pg_ < 0 ? 0 : pg_ > NSTEPS / 16 - 1 ? NSTEPS / 16 - 1 : pg_);
+            ui.spage = (uint8_t)(pg_ < 0 ? 0 : pg_ > (is_drum()||is_303()?7:3) ? (is_drum()||is_303()?7:3) : pg_);
             put_i(put_s(put_i(put_s(t, "STEPS "), ui.spage * 16 + 1), "-"), ui.spage * 16 + 16);
             say(t, 0);
         }
@@ -4931,7 +5019,7 @@ static POLY_COLD void input(void)
         }
         if (ui.view == V_SEQ && is_303() && ui.held_step >= 0) {     /* SEQ, a held step's knobs edit it */
             bpart_t *bp = &cur_pat()->bass[bidx()];
-            bstep_t *st = &bp->step[ui.held_step];
+            bstep_t value=ui_bass_at(bp,ui.held_step),*st=&value;
             ui.step_edited = 1;
             mark_dirty();
             if (i == 0) {
@@ -4943,6 +5031,7 @@ static POLY_COLD void input(void)
             } else {
                 st->flags ^= BS_SLIDE;
             }
+            if(i)ui_bass_store(bp,ui.held_step,value);
             continue;
         }
         if (ui.btn & (1u << B_SAVE)) {                  /* SAVE + knob: forget that knob's motion */
@@ -5419,7 +5508,7 @@ static int steps_len(void)
     if (is_drum())
         return ui_drum_length(cur_pat(),ui.part,ui.sel[ui.part]);
     if (is_303() && !ui.rec)
-        return cur_pat()->bass[bidx()].len;
+        return ui_bass_length(bidx());
     return 0;
 }
 
@@ -5538,7 +5627,7 @@ static POLY_COLD void draw_drum(int band)
             box(0, y - 1, 24, DROW, col);
         cv_text(5, vc(&FONT_XS, y - 1, DROW - 1), &FONT_XS, nm, sel ? C_BLACK : muted ? C_LINE : v < NDRUM ? C_GRAY : C_WHITE);
         for (c = 0; c < 16; c++) {
-            int s = step_of(c), x = col_x(c), hit = s < NSTEPS && sm_get(bits, s);
+            int s=step_of(c),x=col_x(c),hit=long_drum_at(d,seq.ppat[k],k,v,s);
             if (s >= len) {
                 cv_rect(x + 5, y + 3, 2, 2, C_LINE);
                 continue;
@@ -5553,7 +5642,7 @@ static POLY_COLD void draw_drum(int band)
             box(x, y, 12, DROW - 2, hit ? (muted ? C_DIM : sel ? col : on_dim) : (s == ph ? C_DIM : C_LINE));
             /* Stored fill remains the editable base; the small amber strip is
              * this pass's accepted prefix. White is the current accepted gate. */
-            int observed = live.active && sel && live_drum_hit(&live,s);
+            int observed = s<NSTEPS && live.active && sel && live_drum_hit(&live,s);
             if (observed)
                 box(x + 2, y + DROW - 4, 8, 1, C_AMB);
             if ((live.active && sel ? observed && s == live.step : hit && s == ph))
@@ -5571,6 +5660,16 @@ static int note_y(int n, int lo, int hi) { return ROLL_BOT - (n - lo) * (ROLL_BO
 /* the note step s sounds: a TIE holds the note of the NOTE it follows (its own is not played) */
 static int held_note_of(const bpart_t *bp, int s)
 {
+    if(s>=NSTEPS || long_bank.length[seq.ppat[ui.part]][ui.part]){
+        const int len=ui_bass_length(bidx());
+        int pos=s%len;
+        for(int k=0;k<len;k++){
+            const bstep_t value=ui_bass_at(bp,pos);
+            if(bstep_gate(&value)!=G_TIE)return value.note;
+            pos=(pos+len-1)%len;
+        }
+        return ui_bass_at(bp,s).note;
+    }
     int k;
     for (k = 0; k < bp->len && bstep_gate(&bp->step[s]) == G_TIE; k++)
         s = s ? s - 1 : bp->len - 1;
@@ -5586,13 +5685,12 @@ static POLY_COLD void draw_303(int band, int gen)
     uint32_t lmarks = gen ? 0 : lock_marks(-1, -1, ui.spage * 16);
     char t[40], *q = t;
     (void)gen;
-    for (c = 0; c < bp->len && c < NSTEPS; c++)
-        if (bstep_gate(&bp->step[c]) != G_REST) {
-            if (bp->step[c].note < lo)
-                lo = bp->step[c].note;
-            if (bp->step[c].note > hi)
-                hi = bp->step[c].note;
-        }
+    for(c=0;c<ui_bass_length(b);c++){
+        bstep_t event=ui_bass_at(bp,c);
+        if(bstep_gate(&event)==G_REST)continue;
+        if(event.note<lo)lo=event.note;
+        if(event.note>hi)hi=event.note;
+    }
     if (lo > hi)
         lo = hi = 12 * (bp->gen.base_oct + 1) + bp->gen.root;
     lo -= 2;
@@ -5608,8 +5706,8 @@ static POLY_COLD void draw_303(int band, int gen)
         }
     for (c = 0; c < 16; c++) {
         int s = step_of(c), x = col_x(c), g;
-        const bstep_t *st = &bp->step[s < NSTEPS ? s : 0];
-        if (s >= bp->len) {
+        const bstep_t value=ui_bass_at(bp,s),*st=&value;
+        if(s>=ui_bass_length(b)) {
             cv_rect(x + 5, ROLL_BOT + 4 - o, 2, 2, C_LINE);
             continue;
         }
@@ -5625,7 +5723,7 @@ static POLY_COLD void draw_303(int band, int gen)
             if (g == G_TIE && c > 0)                 /* a tie: one brick with the note it holds */
                 cv_rect(col_x(c - 1) + 6, y, x - col_x(c - 1), 5, fc);
             if ((st->flags & BS_SLIDE) && c < 15) {
-                int nx = s + 1 < bp->len ? s + 1 : 0, ny = note_y(bp->step[nx].note, lo, hi) - o;
+                int nx=s+1<ui_bass_length(b)?s+1:0,ny=note_y(ui_bass_at(bp,nx).note,lo,hi)-o;
                 cv_line(x + 11, y + 2, x + 14, ny + 2, C_WHITE);
             }
         }
@@ -5636,7 +5734,7 @@ static POLY_COLD void draw_303(int band, int gen)
     cv_text(3, vc(&FONT_XS, 111, 8) - o, &FONT_XS, "SL", C_GRAY);
     if (ui.held_step >= 0 || ui.rec) {   /* the step held (or being written) */
         int s = ui.held_step >= 0 ? ui.held_step : ui.wpos[b];
-        const bstep_t *st = &bp->step[s];
+        const bstep_t value=ui_bass_at(bp,s),*st=&value;
         q = put_s(q, ui.held_step >= 0 ? "STEP " : "WRITE ");
         q = put_i(q, s + 1);
         q = put_s(q, "  ");
@@ -6610,7 +6708,7 @@ static POLY_COLD uint32_t knobs_sig(void)
         MIXIN(lock_of(r, lock_step()) + 1);
     }
     if (ui.held_step >= 0) {
-        const bstep_t *st = &cur_pat()->bass[bidx()].step[ui.held_step];
+        const bstep_t value=ui_bass_at(&cur_pat()->bass[bidx()],ui.held_step),*st=&value;
         MIXIN(st->note | st->flags << 8);
     }
 #undef MIXIN
@@ -6707,7 +6805,7 @@ static POLY_COLD void draw_knobs(void)
         static const char *const SN[4] = {"NOTE", "GATE", "ACCENT", "SLIDE"};
         static const char *const G[3] = {"REST", "NOTE", "TIE"};
         const bpart_t *bp = &cur_pat()->bass[bidx()];
-        const bstep_t *st = &bp->step[ui.held_step];
+        const bstep_t value=ui_bass_at(bp,ui.held_step),*st=&value;
         for (i = 0; i < 4; i++) {
             char v[12];
             int cx = i * 60 + 30;
@@ -6843,8 +6941,8 @@ static void leds(void)
             live_drum_overlay_t live = live_drum_overlay();
             int ph = ui.live_overlay && seq.lane_enabled ? seq_lane_position(&seq,ui.part*NDRUM+ui.sel[ui.part]) : eng_step[TRK_DRUM + ui.part];
             for (i = 0; i < 16; i++) {
-                int s = step_of((int)i), on = s < ui_drum_length(cur_pat(),ui.part,ui.sel[ui.part]) && sm_get(bits, s);
-                if (live.active && !(ui.btn & (1u << B_ENV))) {
+                int s = step_of((int)i), on = s < ui_drum_length(cur_pat(),ui.part,ui.sel[ui.part]) && long_drum_at(d0,seq.ppat[ui.part],ui.part,(ui.btn&(1u<<B_ENV))?NDRUM:ui.sel[ui.part],s);
+                if (s<NSTEPS && live.active && !(ui.btn & (1u << B_ENV))) {
                     if (on) d |= 1u << WHITE_KEY[i]; /* base stays visible, dim */
                     if (s == live.step && live_drum_hit(&live,s))
                         k |= 1u << WHITE_KEY[i];    /* accepted trigger, bright */
@@ -6864,7 +6962,7 @@ static void leds(void)
             const bpart_t *bp = &cur_pat()->bass[bidx()];
             int ph = eng_step[TRK_BASS0 + bidx()];
             for (i = 0; i < 16; i++) {
-                int s = step_of((int)i), g = s < bp->len ? bstep_gate(&bp->step[s]) : G_REST, on = g == G_NOTE;
+                int s = step_of((int)i), g=s<ui_bass_length(bidx())?(ui_bass_at(bp,s).flags&BS_GATE_MASK):G_REST, on = g == G_NOTE;
                 if (seq.playing && s == ph)
                     on = !on;
                 if (on)
@@ -7004,8 +7102,8 @@ static void sp_steps(void)
         int s = step_of(c), on;
         if (s >= len)
             break;
-        on = is_drum() ? sm_get(cur_pat()->drum[ui.part].hit[ui.sel[ui.part]], s)
-                       : bstep_gate(&cur_pat()->bass[bidx()].step[s]) != G_REST;
+        on = is_drum()?long_drum_at(&cur_pat()->drum[ui.part],seq.ppat[ui.part],ui.part,ui.sel[ui.part],s)
+                     :(ui_bass_at(&cur_pat()->bass[bidx()],s).flags&BS_GATE_MASK)!=G_REST;
         if (on) {
             sp_cat(" ");
             sp_int(s + 1);
@@ -7149,13 +7247,13 @@ static void sp_step(int s, int accent)
     if (is_drum()) {
         const dpart_t *d = &cur_pat()->drum[ui.part];
         if (accent)
-            put_s(q, sm_get(d->accent, s) ? " ACCENT" : " NO ACCENT");
+            put_s(q, long_drum_at(d,seq.ppat[ui.part],ui.part,NDRUM,s) ? " ACCENT" : " NO ACCENT");
         else
-            put_s(q, sm_get(d->hit[ui.sel[ui.part]], s) ? " ON" : " OFF");
+            put_s(q, long_drum_at(d,seq.ppat[ui.part],ui.part,ui.sel[ui.part],s) ? " ON" : " OFF");
     } else if (is_303()) {
         const bpart_t *bp = &cur_pat()->bass[bidx()];
-        if (bstep_gate(&bp->step[s]) == G_REST)
-            put_s(q, " OFF");
+        if ((ui_bass_at(bp,s).flags&BS_GATE_MASK)==G_REST)
+            put_s(q," OFF");
         else
             put_note(put_s(q, " ON "), held_note_of(bp, s) + bp->transpose - 24);
     }

@@ -48,6 +48,8 @@ static POLY_COLD void build_pages(void)
         add_page_packed(158,PR(R_MOD,b,0,5),PR(R_MOD,b,0,7),PR(R_MOD,b,0,8),PR(R_MOD,b,0,6));
         add_page_packed(159,PR(R_MOD,b,1,2),PR(R_MOD,b,2,2),PR(R_MOD,b,1,6),PR(R_MOD,b,2,6));
         for(unsigned route=0;route<3;route++)add_page_packed(route==0?160:route==1?161:162,PR(R_MOD,b,0,9+route*3),PR(R_MOD,b,0,10+route*3),PR(R_MOD,b,0,11+route*3),NONE);
+        add_page("PITCH LFO",PR(R_MOD,b,0,58),PR(R_MOD,b,0,59),PR(R_MOD,b,0,60),NONE);
+        add_page("PITCH LIMITS",PR(R_MOD,b,0,61),PR(R_MOD,b,0,62),PR(R_MOD,b,0,63),NONE);
         add_page_packed(163,PR(R_MOD,b,0,18),PR(R_MOD,b,0,19),PR(R_MOD,b,0,20),PR(R_MOD,b,0,21));
         add_page_packed(164,PR(R_MOD,b,0,22),PR(R_MOD,b,0,23),PR(R_MOD,b,0,24),PR(R_MOD,b,0,25));
         add_page_packed(165,PR(R_MOD,b,1,21),PR(R_MOD,b,1,23),PR(R_MOD,b,1,24),PR(R_MOD,b,2,24));

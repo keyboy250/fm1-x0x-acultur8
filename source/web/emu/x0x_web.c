@@ -42,6 +42,80 @@ static void web_le_save_finish(int);
 #endif
 
 #undef __attribute__
+
+#if defined(X0X_WEB) && defined(X0X_LONG_PATTERN_TEST)
+__attribute__((export_name("web_long_length")))
+int web_long_length(unsigned part,int length)
+{
+    if(part>=4 || length>128 || length==0)return -1;
+    ui.part=(uint8_t)part;
+    if(length>0)pref_set(PR(part<NKIT?R_DLEN:R_BLEN,part%NKIT,0,0),length-1);
+    return seq_part_len(&seq,part);
+}
+__attribute__((export_name("web_long_key")))
+void web_long_key(unsigned part,unsigned step,unsigned accent)
+{
+    if(part>=4 || step>=128)return;
+    ui.part=(uint8_t)part;ui.spage=(uint8_t)(step/16);
+    if(part<NKIT){
+        const uint32_t buttons=ui.btn;
+        if(accent)ui.btn|=1u<<B_ENV;
+        drum_step(step%16,1);drum_step(step%16,0);
+        ui.btn=buttons;
+    }else{
+        bass_step_key(step%16,1);bass_step_key(step%16,0);
+    }
+}
+__attribute__((export_name("web_long_read")))
+int web_long_read(unsigned part,unsigned step,unsigned accent)
+{
+    if(part>=4 || step>=128)return -1;
+    unsigned pattern=seq.ppat[part];
+    if(part<NKIT)return long_drum_at(&proj.pat[pattern].drum[part],pattern,part,accent?NDRUM:ui.sel[part],step);
+    const bstep_t value=long_bass_at(&proj.pat[pattern].bass[part-NKIT],pattern,part-NKIT,step);
+    return value.note*16+value.flags;
+}
+__attribute__((export_name("web_long_direction")))
+int web_long_direction(unsigned part,int direction)
+{
+    if(part<NKIT || part>=4 || direction<0 || direction>=NDIRS)return 0;
+    pref_set(PR(R_BDIR,part-NKIT,0,0),direction);return 1;
+}
+__attribute__((export_name("web_long_step")))
+int web_long_step(unsigned part)
+{
+    return part<4 && seq.t[part].started?eng_step[part]:-1;
+}
+__attribute__((export_name("web_long_edit_action")))
+void web_long_edit_action(unsigned operation,unsigned pattern)
+{
+    if(pattern>=NPAT)return;
+    if(operation==0)run_action(ACT_COPY,(int)pattern);
+    else{
+        for(unsigned part=0;part<NTRACKS;part++)seq.ppat[part]=(uint8_t)pattern;
+        if(operation==2)run_action(ACT_CLEAR_PAT,0);
+    }
+}
+__attribute__((export_name("web_long_probability")))
+int web_long_probability(unsigned enabled)
+{
+    pattern_variation_t recipe = {0};
+    recipe.lane = enabled ? 0 : 255;
+    recipe.pattern = seq.ppat[0];
+    recipe.every = 1;
+    recipe.amount = 8;
+    recipe.anchor = 3;
+    recipe.mode = 1;
+    recipe.options = VAR_NATURAL | VAR_WINDOW_MASK;
+    return ui_variation_config(&recipe);
+}
+
+__attribute__((export_name("web_long_cycle")))
+unsigned web_long_cycle(void) { return seq_lane_cycles(&seq,0); }
+__attribute__((export_name("web_long_persist")))
+int web_long_persist(unsigned save){return save?project_save():project_load();}
+#endif
+
 __attribute__((used,visibility("default"))) uint32_t *web_audition_status(void)
 {
     static uint32_t words[AUDITION_WORDS];

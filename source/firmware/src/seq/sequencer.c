@@ -7,6 +7,7 @@
 /* SPDX-License-Identifier: GPL-3.0-only */
 /* X0X sequencer; see sequencer.h for the model. */
 #include "sequencer.h"
+#include "long_pattern.h"
 #ifdef X0X_USB_RX_TRACE_V1
 #include "../usb_rx_trace.h"
 #endif
@@ -243,7 +244,7 @@ static int is_bass(int t) { return t >= TRK_BASS0 && t < TRK_BASS0 + NBASS; }
 int seq_freeze_matches(const seq_t *s,int lane)
 {
     int part=lane<22?lane/11:lane-20;
-    return s->freeze && lane<24 && s->variation.lane==lane && s->variation.pattern==s->ppat[part];
+    return s->freeze && lane<24 && !long_bank.length[s->ppat[part]][part] && s->variation.lane==lane && s->variation.pattern==s->ppat[part];
 }
 int seq_freeze_held(const seq_t *s,int lane)
 {return seq_freeze_matches(s,lane) && s->freeze->state==FREEZE_HELD;}
@@ -254,7 +255,7 @@ static bpart_t *bpart(const seq_t *s, int b) {
  * Publish only at the next local boundary, after the requested pass is complete. */
 static void freeze_begin(seq_t *s,int lane,int step)
 {
-    if(!seq_freeze_matches(s,lane) || s->freeze->state==FREEZE_HELD)return;
+    if((unsigned)step>=NSTEPS || !seq_freeze_matches(s,lane) || s->freeze->state==FREEZE_HELD)return;
     pattern_freeze_t *f=s->freeze;
     if(lane>=22 && bpart(s,lane-22)->dir!=DIR_FWD){f->count=0;return;}
     int len=s->lane_enabled?seq_lane_length(s,lane):lane<22?dpart(s,lane/11)->len:bpart(s,lane-22)->len;
@@ -269,7 +270,7 @@ static void freeze_begin(seq_t *s,int lane,int step)
 }
 static void freeze_record(seq_t *s,int lane,int step,int note,int flags)
 {
-    if(!seq_freeze_matches(s,lane) || s->freeze->state==FREEZE_HELD || !s->freeze->count)return;
+    if((unsigned)step>=NSTEPS || !seq_freeze_matches(s,lane) || s->freeze->state==FREEZE_HELD || !s->freeze->count)return;
     s->freeze->bass.step[step].note=(uint8_t)note;
     s->freeze->bass.step[step].flags=(uint8_t)flags;
 }
@@ -277,7 +278,8 @@ static void freeze_record(seq_t *s,int lane,int step,int note,int flags)
 int seq_part_len(const seq_t *s, int t)
 {
     int n = s->lane_sound ? seq_lane_length(s,t<NKIT?t*11:t+20) : is_drum(t) ? dpart(s, t)->len : t == TRK_BRK ? 16 : bpart(s, t - TRK_BASS0)->len;
-    return n < 1 ? 1 : n > NSTEPS ? NSTEPS : n;
+    if(t<TRK_BRK)n=(int)long_length(s->ppat[t],t,(unsigned)n);
+    return n < 1 ? 1 : n > LONG_STEPS ? LONG_STEPS : n;
 }
 
 static __attribute__((noinline)) int part_rate(const seq_t *s, int t)
@@ -609,7 +611,7 @@ static uint8_t bass_variation_source(seq_t *s,int b,int step,uint8_t source,int 
     const pattern_variation_t *v=&s->variation;uint8_t resolved;
     unsigned cycle=s->t[TRK_BASS0+b].variation_cycle;int base=*note;
     if(v->lane!=22+b || v->pattern!=s->ppat[TRK_BASS0+b] ||
-       !pattern_variation_selected(v,step,s->lane_enabled?seq_lane_length(s,22+b):bpart(s,b)->len,cycle))return source;
+       !pattern_variation_selected(v,step,seq_part_len(s,TRK_BASS0+b),cycle))return source;
 #ifdef X0X_SCOPED_LOCKS_PROJECT
     uint16_t lock_mask=0xfffu;uint8_t lock_low=0,lock_high=127;
     if(o&&o->bass_variation_domain&&!o->bass_variation_domain(o->ctx,b,step,&lock_mask,&lock_low,&lock_high))return source;
@@ -678,22 +680,20 @@ void seq_cc_reconcile(seq_t *s,const seq_sink_t *o){
 static void fire_drum_range(seq_t *s, int k, int p, const seq_sink_t *o,int first,int end)
 {
     const dpart_t *d = dpart(s, k);
-    uint32_t bit = 1u << (p & 31);
-    int w = p >> 5;
-    float vel = (d->accent[w] & bit) ? 1.0f : (float)s->accent_q7 / 127.0f;
+    float vel = long_drum_at(d,s->ppat[k],k,NDRUM,p) ? 1.0f : (float)s->accent_q7 / 127.0f;
     int v;
     for (v = first; v < end; v++) {
         freeze_begin(s,k*NDRUM+v,p);
-        int hit=seq_freeze_held(s,k*NDRUM+v)?bstep_gate(&s->freeze->bass.step[p])==G_NOTE:(d->hit[v][w]&bit)!=0;
+        int hit=seq_freeze_held(s,k*NDRUM+v)?bstep_gate(&s->freeze->bass.step[p])==G_NOTE:long_drum_at(d,s->ppat[k],k,v,p);
 #ifdef X0X_LIVE_EUCLIDEAN_RUNTIME
-        if(expanded(s)&&s->lane_enabled&&!seq_freeze_held(s,k*NDRUM+v))hit=le_runtime_gate(s->ppat[k],(unsigned)(k*NDRUM+v),(unsigned)p,hit);
+        if(p<NSTEPS&&expanded(s)&&s->lane_enabled&&!seq_freeze_held(s,k*NDRUM+v))hit=le_runtime_gate(s->ppat[k],(unsigned)(k*NDRUM+v),(unsigned)p,hit);
 #endif
         if(!seq_freeze_held(s,k*NDRUM+v) && s->variation.lane==k*NDRUM+v && s->variation.pattern==s->ppat[k]
 #ifdef X0X_HIERARCHY_VARIATION
             && (!o->variation_gate_allowed || o->variation_gate_allowed(o->ctx,(unsigned)(k*NDRUM+v),s->ppat[k],(unsigned)p)==1)
 #endif
             )
-            hit=pattern_variation_hit(&s->variation,hit,p,s->lane_enabled?seq_lane_length(s,k*NDRUM+v):d->len,seq_lane_cycles(s,k*NDRUM+v));
+            hit=pattern_variation_hit(&s->variation,hit,p,s->lane_enabled?seq_lane_length(s,k*NDRUM+v):seq_part_len(s,k),seq_lane_cycles(s,k*NDRUM+v));
         if (!hit || ((s->mute | s->vmute) & (1u << (k * NDRUM + v))))
             continue;
         int played=o->drum(o->ctx,k,v,vel);
@@ -722,7 +722,9 @@ static void fire_drum(seq_t *s,int k,int p,const seq_sink_t *o) { fire_drum_rang
 static __attribute__((noinline)) void fire_bass(seq_t *s,int b,int p,uint64_t step_q8,uint32_t carry,const seq_sink_t *o)
 {
     freeze_begin(s,22+b,p);
-    seq_track_t *tr=&s->t[TRK_BASS0+b];bpart_t *bp=bpart(s,b);const bstep_t *st=&bp->step[p];
+    seq_track_t *tr=&s->t[TRK_BASS0+b];bpart_t *bp=bpart(s,b);
+    bstep_t event=long_bass_at(bp,s->ppat[TRK_BASS0+b],b,p);
+    const bstep_t *st=&event;
 #ifdef X0X_ARP_PROTOTYPE
     bstep_t generated;int arpeggio=0;
     if(!seq_freeze_held(s,22+b) && o->bass_generated && o->bass_generated(o->ctx,b,p,&generated.note)==1){generated.flags=(uint8_t)(G_NOTE|((p&3)?0:BS_ACCENT));st=&generated;arpeggio=1;}
@@ -731,7 +733,7 @@ static __attribute__((noinline)) void fire_bass(seq_t *s,int b,int p,uint64_t st
 #ifdef X0X_STAGGERED_MUTATION
     bstep_t staggered;
     pattern_t *saved_pattern=&s->pat[s->ppat[TRK_BASS0+b]];
-    if(!seq_freeze_held(s,22+b) && !arpeggio && stg_get(saved_pattern,(unsigned)b,SM_ENABLE)){
+    if(p<NSTEPS && !seq_freeze_held(s,22+b) && !arpeggio && stg_get(saved_pattern,(unsigned)b,SM_ENABLE)){
         uint32_t now=(uint32_t)le_runtime_position();
         if(s->stagger_owner[b]!=s->ppat[TRK_BASS0+b]){s->stagger_owner[b]=s->ppat[TRK_BASS0+b];s->stagger_origin[b]=now;}
         stg_step(saved_pattern,(unsigned)b,(unsigned)p,now-s->stagger_origin[b],&staggered);
@@ -742,7 +744,7 @@ static __attribute__((noinline)) void fire_bass(seq_t *s,int b,int p,uint64_t st
 #endif
 #ifdef X0X_LIVE_EUCLIDEAN_RUNTIME
     bstep_t overlay;
-    if(expanded(s)&&!seq_freeze_held(s,22+b)&&le_runtime_effective(s->ppat[TRK_BASS0+b],(unsigned)(22+b))){overlay=*st;overlay.flags=(uint8_t)((overlay.flags&~BS_GATE_MASK)|(le_runtime_gate(s->ppat[TRK_BASS0+b],(unsigned)(22+b),(unsigned)p,0)?G_NOTE:G_REST));st=&overlay;}
+    if(p<NSTEPS&&expanded(s)&&!seq_freeze_held(s,22+b)&&le_runtime_effective(s->ppat[TRK_BASS0+b],(unsigned)(22+b))){overlay=*st;overlay.flags=(uint8_t)((overlay.flags&~BS_GATE_MASK)|(le_runtime_gate(s->ppat[TRK_BASS0+b],(unsigned)(22+b),(unsigned)p,0)?G_NOTE:G_REST));st=&overlay;}
 #endif
     int gate=bstep_gate(st),hold,nx;uint8_t note;
     uint8_t prev_slide=tr->held_note&128u;
@@ -784,7 +786,7 @@ static __attribute__((noinline)) void fire_bass(seq_t *s,int b,int p,uint64_t st
 #ifdef X0X_ARP_PROTOTYPE
         (!arpeggio &&
 #endif
-        bstep_gate(&bp->step[nx])==G_TIE
+        (long_bass_at(bp,s->ppat[TRK_BASS0+b],b,nx).flags&BS_GATE_MASK)==G_TIE
 #ifdef X0X_ARP_PROTOTYPE
         )
 #endif
@@ -822,10 +824,12 @@ static seq_lane_clock_t *row_clock(seq_t *s,int lane)
 {return &s->lane[(lane/11)*10+lane%11-1];}
 int seq_lane_length(const seq_t *s,int lane)
 {int part=poly_part(lane);
+ if(part<TRK_BRK && long_bank.length[s->ppat[part]][part])return long_bank.length[s->ppat[part]][part];
 #ifdef X0X_LIVE_EUCLIDEAN_RUNTIME
  const le_voice_result *r=le_runtime_effective(s->ppat[part],(unsigned)lane);if(expanded(s)&&(lane>=22||s->lane_enabled)&&r)return r->length;
 #endif
- return poly_length(s->pat,s->lane_sound,s->ppat[part],lane);}
+ int base=poly_length(s->pat,s->lane_sound,s->ppat[part],lane);
+ return part<TRK_BRK?(int)long_length(s->ppat[part],part,base):base;}
 int seq_lane_rate(const seq_t *s,int lane)
 {int part=poly_part(lane);
 #ifdef X0X_LIVE_EUCLIDEAN_RUNTIME

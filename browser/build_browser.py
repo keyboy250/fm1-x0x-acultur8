@@ -8,16 +8,16 @@ import sys
 
 sdk, source, profile_file, staging = (Path(arg).resolve() for arg in sys.argv[1:])
 profile = json.loads(profile_file.read_text(encoding="utf-8"))
-platform = [flag.replace("9000194", "9000249").replace("0.1.94", "0.2.49-songauditionv01")
+platform = [flag.replace("9000194", "9000253").replace("0.1.94", "0.2.53-nextv04")
             for flag in profile["platform_flags"]]
-flags = profile["native_flags"]
+flags = [*profile["native_flags"], "-DX0X_SONG_TEMPLATE_TEST=1", "-DX0X_PITCH_LFO_TEST=1", "-DX0X_LONG_PATTERN_TEST=1"]
 assert not any(feature in flag for flag in flags + platform for feature in
                ("X0X_FIRST_REJECT_DETAIL", "X0X_RX_TIMESTAMP_INTEGRATION", "X0X_NONBLOCKING_RUNTIME_REPLY"))
 inputs = [source / "web/emu/x0x_web.c",
           *(source / "firmware/src" / f"{unit}.c" for unit in profile["units"])]
 assert all(path.is_file() for path in inputs)
 staging.mkdir(exist_ok=False)
-output = staging / "fm1-249-songauditionv01.wasm"
+output = staging / "fm1-253-nextv04.wasm"
 environment = dict(os.environ, EM_CONFIG=str(sdk / ".emscripten"), BINARYEN_CORES="1")
 command = [sys.executable, str(sdk / "upstream/emscripten/emcc.py"),
            "-O2", "-ffp-contract=off", "-std=gnu99", "-w", *platform, *flags,
@@ -30,12 +30,11 @@ with log_file.open("w", encoding="utf-8") as log:
     result = subprocess.run(command, cwd=source, env=environment, stdout=log, stderr=subprocess.STDOUT)
 if result.returncode:
     raise RuntimeError(log_file.read_text(encoding="utf-8", errors="replace")[-6000:])
-receipt = {"status": "BROWSER_BUILD_COMPLETE", "firmware_identity": 9000249,
-           "candidate": "0.2.49-songauditionv01", "compiler": "Emscripten 4.0.23 (Windows)",
-           "browser_profile": "WebAssembly with simulated timing",
+receipt = {"status": "BROWSER_BUILD_COMPLETE", "firmware_identity": 9000253,
+           "candidate": "0.2.53-nextv04", "compiler": "Emscripten 4.0.23 (Windows)",
+           "browser_profile": "WebAssembly with simulated timing and the default 909 render optimization",
            "wasm_bytes": output.stat().st_size, "wasm_sha256": hashlib.sha256(output.read_bytes()).hexdigest()}
 (staging / "BROWSER_BUILD.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
 print(json.dumps(receipt))
-
 
 
