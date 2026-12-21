@@ -5,6 +5,7 @@
 #include "cc.h"
 #include "../seq/rate_families.h"
 #include "cc_bindings.h"
+#include "song_audition_protocol.h"
 #ifdef X0X_LIVE_EUCLIDEAN_RUNTIME
 #include "../seq/pattern_nrpn.h"
 static le_nrpn_state le_cc_sources[CC_SOURCES];
@@ -32,6 +33,7 @@ void ui_composition_stage_source_reset(unsigned source);
 #define CC_STAGE_RESET(source) ((void)0)
 #endif
 void cc_reset_source(uint8_t source){if(source<CC_SOURCES){
+if(!source)ui_song_audition_cc(AUDITION_CC_STOP);
 #ifdef X0X_LIVE_EUCLIDEAN_RUNTIME
 le_nrpn_reset(&le_cc_sources[source]);
 #endif
@@ -410,6 +412,7 @@ invalid:plat_control_leave(saved);return CC_REJECTED;
 POLY_COLD int cc_parameter(uint16_t number,uint32_t value,uint8_t source){
     uint32_t word;int kind,a,b,c,max;cc_source_t *s;
     if(source>=CC_SOURCES)return CC_REJECTED;
+    if(seq.song_audition)return CC_REJECTED;
     if(cc_lookup(number,&word))return CC_UNSUPPORTED;
     s=&cc_sources[source];kind=word&31;a=(word>>5)&31;b=(word>>10)&15;c=(word>>14)&31;
     if(project_write_protected()&&kind!=CCK_MASTER&&kind!=CCK_SELECTOR&&kind!=CCK_EXACT&&!(kind==CCK_TRANSPORT&&c==1)&&!(kind==CCK_HISTORY&&!value)&&kind!=CCK_ACTION&&kind!=CCK_ACTIONCTL&&kind!=CCK_REMOTE)return CC_REJECTED;
@@ -429,6 +432,11 @@ POLY_COLD int cc_message(uint32_t packet,uint8_t source){
     uint8_t status=(uint8_t)(packet>>8),cc=(uint8_t)(packet>>16),raw=(uint8_t)(packet>>24);
     uint32_t word;uint16_t number;int result,kind,a,b,c,max,value;
     if(source>=CC_SOURCES||(status&240)!=176||cc>127||raw>127)return CC_REJECTED;
+    if(status==0xbfu && cc>=AUDITION_CC_ARM && cc<=AUDITION_CC_STOP) {
+        if(source || raw!=127 || (cc_mode()!=0 && cc!=AUDITION_CC_STOP))return CC_REJECTED;
+        return ui_song_audition_cc(cc)?CC_APPLIED:CC_REJECTED;
+    }
+    if(seq.song_audition)return CC_REJECTED;
 #ifdef X0X_LIVE_EUCLIDEAN_RUNTIME
 #ifdef X0X_STAGGERED_MUTATION
     if((status&15u)>=14u&&cc>=110u&&cc<=115u){

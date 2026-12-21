@@ -109,7 +109,7 @@ void seq_init(seq_t *s, pattern_t *patterns)
 
 static int arrangement_active(const seq_t *s)
 {
-    return (s->arrangement.flags & ARR_ENABLED) != 0;
+    return s->song_audition || (s->arrangement.flags & ARR_ENABLED) != 0;
 }
 float seq_tempo(const seq_t *s) { return s->ext ? s->ext_bpm : s->bpm; }
 #ifdef X0X_CLOCK_EFFECTS_STABILITY
@@ -880,21 +880,30 @@ static __attribute__((noinline)) void row_fire(seq_t *s,int lane,const seq_sink_
  CUE_SET(s,lane,rate,p,np);
 }
 
+#include "../app/song_template.h"
 static void arrangement_latch(seq_t *s, uint16_t block)
 {
     s->pad_status|=PAD_ARMED;
     volatile arrangement_runtime_t *a = &s->arrangement;
     uint8_t next[NTRACKS];
     int t;
-    if (block >= s->song->len) block = 0;
+    if (s->song_audition) {
+        block &= 127u;
+        unsigned pattern = intro_128_pattern(block);
+        for (t=0; t<NTRACKS; ++t) next[t] = (uint8_t)pattern;
+        a->mute = 0;
+    } else {
+        if (block >= s->song->len) block = 0;
+        song_read(s, block, next);
+        a->mute = s->song->bar[block].mute;
+    }
     s->song_pos = block;
-    song_read(s, block, next);
-    a->mute = s->song->bar[block].mute;
-    a->degree = ARR_DEGREE(a->intent->degree[block]);
-    a->clock_started=(uint8_t)((a->clock_started&1u)|((a->intent->degree[block]&24u)>>2));
+    unsigned metadata = s->song_audition ? 0 : a->intent->degree[block];
+    a->degree = ARR_DEGREE(metadata);
+    a->clock_started=(uint8_t)((a->clock_started&1u)|((metadata&24u)>>2));
     a->key = a->intent->key; a->mode = a->intent->mode; a->parent = a->intent->parent;
     a->reserved |= FOLLOW_RETUNE_A | (FOLLOW_RETUNE_A<<1);
-    s->song_rep = (uint8_t)ARR_BARS(&s->song->bar[block],a->intent->degree[block]);
+    s->song_rep = (uint8_t)s->song_audition ? 1 : ARR_BARS(&s->song->bar[block],metadata);
     for (t = 0; t < NTRACKS; t++) {
         a->pat[t] = next[t];
         if (next[t] != s->ppat[t]) {
@@ -923,6 +932,11 @@ static void arrangement_tick(seq_t *s)
     if (++a->tick < 96) return;
     a->tick = 0;
     poly_mode_boundary(s);rate_bar(s);
+    if (s->song_audition) {
+        if (s->song_pos == 127 && s->audition_loops != UINT16_MAX) ++s->audition_loops;
+        arrangement_latch(s,(uint16_t)(s->song_pos + 1));
+        return;
+    }
     if (a->queued < s->song->len) {
         uint8_t block = a->queued;
         a->queued = 255; arrangement_latch(s,block);
@@ -1013,6 +1027,7 @@ static void auto_mutate(seq_t *s, int b
     bpart_t *bp = bpart(s, b);
     seq_track_t *tr = &s->t[TRK_BASS0 + b];
     tr->bars++;
+    if (s->song_audition) return;
 #ifdef X0X_STAGGERED_MUTATION
     if(stg_get(&s->pat[s->ppat[TRK_BASS0+b]],(unsigned)b,SM_ENABLE))return;
 #endif

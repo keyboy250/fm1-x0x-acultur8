@@ -1,3 +1,5 @@
-# 3loomin8 0.2.46-stripfrontv01 corresponding source review
+# Corresponding source for 0.2.49-songauditionv01
 
-Corresponding source for rebuild and source-completeness review. The legacy project wrapper preserves saved project layout. Native compilation requires the pinned JieLi toolchain and AC79 SDK. The browser build uses Emscripten 4.0.23.
+See source/LICENSE, source/LICENSING.md and licenses/. The released drum and synth profile excludes the break generator and sample bank.
+
+Native Linux build: run `python3 native/build.py /path/to/dependencies native-output`. The dependency directory must contain the pinned JieLi toolchain archive and an AC79 SDK checkout named `ac79-sdk`. The compiler and vendor SDK are separate dependencies. The staged firmware is the original verified native package.

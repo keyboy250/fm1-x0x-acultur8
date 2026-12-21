@@ -1482,7 +1482,7 @@ int project_load(void)
 #ifdef X0X_STAGED_LEGACY_LOAD
     uint32_t prior_packed=packed_len;
 #endif
-    if (!engine_transport_reserve()) return -9;
+    if (seq.song_audition || !engine_transport_reserve()) return -9;
     if (!project_io_ready()) { engine_transport_release(); return -9; }
 #ifdef X0X_ARP_PROTOTYPE
 #ifdef X0X_STAGED_LEGACY_LOAD

@@ -115,6 +115,9 @@ enum { ACT_NONE, ACT_SAVE, ACT_CLEAR_PART, ACT_CLEAR_PAT, ACT_COPY, ACT_RESET, A
 #endif
 };
 
+enum { ACT_INTRO_128 = 120 };
+extern int engine_intro_128_load(void);
+
 #ifdef X0X_COMPOSITION_REVIEW_UI
 enum {ACT_REVIEW=128,ACT_REVIEW_PREVIEW,ACT_REVIEW_CHANGES,ACT_REVIEW_REASONS,ACT_REVIEW_APPLY,ACT_REVIEW_PREV,ACT_REVIEW_NEXT,ACT_REVIEW_CAUSE,ACT_REVIEW_UNDO,ACT_REVIEW_REDO,ACT_REVIEW_CLOSE};
 #endif
@@ -1046,7 +1049,7 @@ x0x_param_t d = {"LOOP", 0, 0, 0};
         return xp_dynamic_base(&d);
     }
     case R_COPYCFG: return P_A(r)<3?&COPY_P[P_A(r)]:P_A(r)==3?&COPY_DST_P[pc_group(copy_config[2])]:0;
-    case R_ACT: return &ACT_P[P_A(r)];
+    case R_ACT: return &ACT_P[P_A(r)==ACT_INTRO_128?ACT_SONG_INS:P_A(r)];
     case R_SBAR: {
         static 
 #ifdef X0X_PARAM_DICTIONARY
@@ -1494,6 +1497,7 @@ static int in_pattern(pref_t r)
 /* a knob's label: mixer refs name their part */
 static POLY_COLD const char *pref_name(pref_t r)
 {
+    if (P_KIND(r)==R_ACT && P_A(r)==ACT_INTRO_128) return "128-BAR INTRO";
 #ifdef X0X_HOME_FILTER_FINE
     if(P_KIND(r)==R_FINECLICKS)return "FINE CLICKS";
     if(P_C(r)==MST_DJF&&fine_active())return "FINE";
@@ -2197,6 +2201,7 @@ static POLY_COLD void open_list_of_pages(void)
         list_add(PR(R_ACT, ACT_BLOCK_QUEUE,0,0));
         list_add(PR(R_ACT, ACT_BLOCK_DEL,0,0));
         list_add(PR(R_SLEN, 0, 0, 0));
+        if (!song()->len) list_add(PR(R_ACT, ACT_INTRO_128, 0, 0));
         list_add(PR(R_ACT, ACT_SONG_INS, 0, 0));
         list_add(PR(R_ACT, ACT_SONG_CLR, 0, 0));
         list_add(PR(R_AKEY,0,0,0));list_add(PR(R_ASCALE,0,0,0));
@@ -3550,6 +3555,16 @@ static void set_view(int v);
 
 static POLY_COLD void run_action(int act, int arg)
 {
+    if (act==ACT_INTRO_128) {
+        if (ui.view!=V_SONG || ui.rec || external_edit || !engine_intro_128_load()) {
+            say("STOP / EMPTY SONG ONLY",0);
+            return;
+        }
+        ui.song_sel=0;
+        mark_dirty();
+        say("128-BAR INTRO LOADED",0);
+        return;
+    }
 #ifdef X0X_COMPOSITION_REVIEW_UI
     if(review_action(act))return;
 #endif
@@ -4515,6 +4530,8 @@ static POLY_COLD void list_enter(void)
         ask(ACT_CLEAR_PAT, 0, "CLEAR THIS PATTERN?", "ALL PARTS");
     else if (P_A(r) == ACT_RESET)
         ask(ACT_RESET, 0, "FACTORY RESET?", "SOUND, PATTERNS, SONG");
+    else if (P_A(r) == ACT_INTRO_128)
+        ask(ACT_INTRO_128, 0, "LOAD 128-BAR INTRO?", "USES PATTERNS P1-P18");
     else if (P_A(r) == ACT_SONG_CLR)
         ask(ACT_SONG_CLR, 0, "CLEAR THE SONG?", 0);
     else
@@ -4754,8 +4771,22 @@ static POLY_COLD void button_tap(int b)
     }
 }
 
+#include "song_audition_protocol.h"
+#include "song_audition.inc"
+
 static POLY_COLD void input(void)
 {
+    if (seq.song_audition) {
+        uint32_t buttons = plat_buttons();
+        if ((buttons & ~ui.btn & (1u << B_PLAY)) ||
+            (!plat_midi_connected() && (seq.playing || seq.req_start || seq.req_cont)))
+            ui_song_audition_cc(AUDITION_CC_STOP);
+        ui.btn = buttons;
+        ui.keys = plat_keys();
+        for (unsigned i = 0; i < NE; ++i) enc(i);
+        audition_finish_if_stopped();
+        return;
+    }
 #ifdef X0X_EUCLIDEAN_LIVE_UI
     euclidean_live_ui_poll();
 #endif
@@ -7502,7 +7533,7 @@ void ui_flush(void)
         save_wait = 0;
     }
 }
-int ui_saves_held(void) { return save_hold!=0; }
+int ui_saves_held(void) { return save_hold || seq.song_audition; }
 void ui_hold_saves(int on) { save_hold = (uint8_t)(on != 0); }
 void ui_redraw(void)
 {

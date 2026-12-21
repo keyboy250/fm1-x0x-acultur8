@@ -8,6 +8,7 @@
  * parameter / preset / track commands are Felucca's instrument and are not answered.
  * X0X command48 is a versioned, read-only project strip query (see protocol docs). */
 #include "native_command_ids.h"
+#include "song_audition_protocol.h"
 #define ED_HDR0 0x7D
 #define ED_HDR1 0x46
 #define ED_HDR2 0x4C
@@ -219,6 +220,7 @@ static POLY_COLD void ed_handle(const uint8_t *f, uint32_t n)
     uint32_t cmd = f[3], i;
     const uint8_t *a = f + 4;
     uint32_t na = n - 4u;
+    if (seq.song_audition && cmd != AUDITION_QUERY) return;
     ed_begin(cmd);
 #ifdef X0X_FOLLOW_CONTROL
     if(ed_follow_dispatch(cmd,a,na)){ed_send();return;}
@@ -263,6 +265,18 @@ static POLY_COLD void ed_handle(const uint8_t *f, uint32_t n)
     case ED_GENERATION_QUERY:
         ed_generation_query(a,na);
         break;
+    case AUDITION_QUERY: {
+        uint32_t words[AUDITION_WORDS];
+        unsigned status = na!=2 ? 1 : a[0]!=1 ? 3 : 0;
+        ed_b(1); ed_b(na>1 ? a[1] : 0); ed_b(status);
+        if (!status) {
+            ed_b(AUDITION_WORDS);
+            ui_audition_snapshot(words);
+            for (i=0; i<AUDITION_WORDS; ++i) ed_pq_u32(words[i]);
+        }
+        ed_pq_u32(st_crc32(ed_out+1,ed_n-1));
+        break;
+    }
     case ED_RUNTIME_QUERY:
         ed_runtime_query(a,na);
         break;

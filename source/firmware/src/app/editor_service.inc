@@ -2,10 +2,10 @@
 static POLY_COLD void ed_service(void)
 {
 #ifdef X0X_PERFORMANCE_USB_COMMAND
-    if(pu_native_service())return;
+    if(!seq.song_audition && pu_native_service())return;
 #endif
 #ifdef X0X_EUCLIDEAN_USB_COMMAND
-    if(egu_service())return;
+    if(!seq.song_audition && egu_service())return;
 #endif
     const uint8_t *p;
     uint32_t n;

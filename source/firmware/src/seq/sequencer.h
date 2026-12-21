@@ -210,6 +210,8 @@ typedef struct {
     volatile uint8_t send_clock;      /* 1 = emit MIDI clock + transport when internal */
     volatile uint8_t send_notes;      /* 1 = echo the sequence on MIDI, on each part's channel */
     volatile uint8_t ch[NTRACKS];     /* each part's MIDI channel, 0-15 (in and out); SEQ_CH_OFF = none */
+    volatile uint8_t song_audition; /* USB audition owns a private RAM song */
+    uint16_t audition_loops;
     uint8_t song_rep;                 /* the song bar playing: its passes still to play (SONG_REP) */
     volatile uint32_t mute;           /* MUTE_* bits */
     volatile uint32_t vmute;          /* drum tracks muted on their own (bit k * NDRUM + v): kept apart from
@@ -270,7 +272,7 @@ typedef char seq_transport_epochs_aligned[((__builtin_offsetof(seq_t,transport_e
 /* Audio owner: a single effective flag proves pointer/nonempty-song prerequisites. */
 static inline int seq_arrangement_empty(const seq_t *s)
 {
-    return s->arrangement.intent && (s->arrangement.intent->flags&ARR_ENABLED) && s->song && !s->song->len;
+    return !s->song_audition && s->arrangement.intent && (s->arrangement.intent->flags&ARR_ENABLED) && s->song && !s->song->len;
 }
 static inline __attribute__((always_inline)) void seq_arrangement_apply_flags(seq_t *s)
 {

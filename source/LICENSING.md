@@ -19,11 +19,6 @@ recipients its complete corresponding source under the same licence.
 | The idea of a browser emulator for FM-1 firmware (`web/emu/`) | [Groove OS](https://www.groove-os.com/) by Peter Gombos, whose site runs its firmware in the browser; no code from it | credit only |
 | Everything else in `firmware/src/{app,dsp,seq}`, `host/`, `tests/` | X0X | GPL-3.0-only |
 
-No recorded breaks are in this tree or in the default firmware: the built-in break loops are
-generated at build time by X0X's own 909 code. `tools/import_breaks.py`,
-`tools/gen_break_bank.py` (`X0X_BREAK_BANK`) and `tools/upload_breaks.py` can put recordings
-of your choosing into a build or onto a device; those recordings keep their own copyright.
-
 ## Felucca Assets
 
 Felucca's non-GPL assets — the icon atlas, the panel photo and the Hügelton drum pack —

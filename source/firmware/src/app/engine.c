@@ -870,6 +870,50 @@ ARP_MAIN_COLD int engine_arrangement_refresh(const arrangement_settings_t *inten
     cq_put(C_ARR, 0, 0, 0); plat_control_leave(saved);
     return 1;
 }
+#include "song_template.h"
+ARP_MAIN_COLD int engine_intro_128_load(void)
+{
+    if (project_write_protected() || !engine_queue_space())
+        return 0;
+    uint32_t saved = plat_control_enter();
+    if (proj.arr.song.len || seq.playing || seq.req_stop || seq.req_start ||
+        seq.req_cont || seq.transport_hold || seq.transport_stage) {
+        plat_control_leave(saved);
+        return 0;
+    }
+    /* Publish length after the rows, so transport sees the complete template. */
+    proj.arr.song.len = (uint16_t)intro_128_write(&proj.arr.song, proj.variant.arrangement.degree);
+    seq.song_pos = 0;
+    seq.arrangement.editing = 0;
+    cq_put(C_ARR, 0, 0, 0);
+    plat_control_leave(saved);
+    return 1;
+}
+
+#if defined(X0X_WEB) && defined(X0X_SONG_TEMPLATE_TEST)
+__attribute__((export_name("web_intro_128_load")))
+int web_intro_128_load(void) { return engine_intro_128_load(); }
+
+__attribute__((export_name("web_intro_playback")))
+int web_intro_playback(unsigned field)
+{
+    if (!seq.playing || !seq.song_on) return -1;
+    return field == 0 ? (seq.song_pos << 8) | seq.song_rep : seq.ppat[PART_909] + 1;
+}
+
+__attribute__((export_name("web_intro_song_row")))
+int web_intro_song_row(unsigned row, unsigned field)
+{
+    const song_t *song = &proj.arr.song;
+    if (field == 0) return song->len;
+    if (row >= song->len) return -1;
+    if (field == 1) return SONG_REP(&song->bar[row]);
+    if (field == 2) return song->bar[row].mute & 31u;
+    if (field == 3) return proj.variant.arrangement.degree[row];
+    return field - 4 < NTRACKS ? song->bar[row].pat[field - 4] + 1 : -1;
+}
+#endif
+
 int engine_arrangement_queue(uint8_t block) { return cq_put(C_ARR_QUEUE, block, 0, 0); }
 POLY_COLD int engine_lane_set(int pattern,int lane,int index,int value)
 {
@@ -1560,7 +1604,7 @@ static void s_step(void *x, int t, int p)
 #endif
     (void)x;
     eng_step[t] = (uint8_t)p;
-    if (mot_on)
+    if (mot_on && !seq.song_audition)
         motion_step(&mot, t, seq.ppat[t], p, seq_next_step(&seq, t, p), seq_part_len(&seq, t));
 }
 
@@ -1748,6 +1792,7 @@ void engine_notes_clear(void)
 
 static void midi_in(uint32_t pkt)
 {
+    if (seq.song_audition) return; /* internal audition ignores external clocks, transport and notes */
     uint8_t st = (uint8_t)(pkt >> 8), d1 = (uint8_t)(pkt >> 16) & 0x7F, d2 = (uint8_t)(pkt >> 24) & 0x7F;
     uint8_t ch = st & 0x0F, ty = st & 0xF0;
     int k, v;
@@ -2291,7 +2336,7 @@ void engine_render(int32_t *out_lr, uint32_t n)
         /* Only the applied audio-owned flag chooses the mode; one indirect call
          * at each existing callsite, never a desired-project read in this loop. */
         if(seq.lane_sound){until_event=seq_until_event_poly;advance=seq_advance_poly;}
-        else if (seq.arrangement.flags & ARR_ENABLED) {
+        else if (seq.song_audition || (seq.arrangement.flags & ARR_ENABLED)) {
             until_event = seq_until_event_arrangement; advance = seq_advance_arrangement;
         } else {
             until_event = seq_until_event; advance = seq_advance;
