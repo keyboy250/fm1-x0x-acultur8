@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3loomin8 0.2.49-songauditionv01 · Standalone release</title>
+<link rel="icon" href="preview/favicon.ico">
+<style>
+  :root { color-scheme: dark; background: #111513; color: #e7ede8; font: 17px/1.55 system-ui, sans-serif; }
+  main { max-width: 58rem; margin: auto; padding: 2rem clamp(1rem, 5vw, 3rem) 4rem; }
+  header { border-bottom: 1px solid #43554b; padding-bottom: 1.4rem; }
+  h1 { font-size: clamp(2.25rem, 7vw, 4.5rem); letter-spacing: -.045em; line-height: 1.08; }
+  h2 { margin-top: 1.6rem; }
+  p, li { max-width: 66ch; }
+  a { color: #a5f2be; text-underline-offset: .2em; }
+  nav { display: flex; flex-wrap: wrap; gap: .6rem 1.4rem; }
+  .status { color: #ffd884; }
+</style>
+<main>
+  <header>
+    <p class="status">Standalone release · Windows bundle r01</p>
+    <h1>3loomin8 0.2.49-songauditionv01</h1>
+    <p>Standalone drum and synth firmware for the M-VAVE FM-1. Build a 128-bar song from your patterns or audition the arrangement in RAM.</p>
+    <nav aria-label="Release links">
+      <a href="https://github.com/keyboy250/fm1-x0x-acultur8/releases/download/v0.2.49-songauditionv01/3loomin8-0.2.49-songauditionv01-download-r01.zip">Download Windows ZIP</a>
+      <a href="https://github.com/keyboy250/fm1-x0x-acultur8/releases/download/v0.2.49-songauditionv01/3loomin8-0.2.49-songauditionv01-download-r01.zip.sha256">SHA-256</a>
+      <a href="preview/runtime/">Open the silent browser emulator</a>
+      <a href="INSTALL.md">Windows upgrade guide</a>
+      <a href="MIDI-AUDITION.md">MIDI map and cue sheet</a>
+      <a href="https://github.com/keyboy250/fm1-x0x-acultur8/releases/tag/v0.2.49-songauditionv01">GitHub release and source</a>
+      <a href="https://acultur8.com/3loomin8.html">Acultur8 promo</a>
+    </nav>
+  </header>
+  <h2>Song template and audition</h2>
+  <p>From HOME, open an empty SONG and press SEL for 128-BAR INTRO. The USB MIDI audition plays the same arrangement in RAM, including the loop back to P1, and leaves the saved song intact. The hardware test verified all 128 bars and all 62,492 saved settings bytes.</p>
+  <h2>Windows upgrade</h2>
+  <p>Back up first. The supported chain is <a href="https://github.com/keyboy250/fm1-x0x-acultur8/releases/tag/v0.2.45-clockinv01">0.1.94 → 0.2.45</a> → <a href="https://github.com/keyboy250/fm1-x0x-acultur8/releases/tag/v0.2.46-stripfrontv01">0.2.46 r03</a> → bundled 0.2.48 → 0.2.49. Start at your installed version.</p>
+  <p>External-clock <strong>Follow remains experimental</strong>. Use internal transport for the audition. The browser starts silent, uses simulated timing and operates without a physical FM-1.</p>
+</main>
+</html>
