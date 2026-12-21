@@ -1,0 +1,14 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+#euclidean-rhythm{background:var(--card);color:var(--ink);border-color:var(--rule)}
+#euclidean-rhythm p,#euclidean-rhythm label{color:var(--muted)}
+#euclidean-rhythm fieldset{border-color:var(--rule)}
+#euclidean-rhythm legend{color:var(--ink);font-weight:600}
+#eu-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+#euclidean-rhythm .eu-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+#euclidean-rhythm button{padding:8px 12px;border:1px solid var(--rule);border-radius:5px;background:var(--ground);color:var(--ink);font:inherit;cursor:pointer}
+#euclidean-rhythm button:disabled{opacity:.5;cursor:default}
+#euclidean-rhythm button:focus-visible,#euclidean-rhythm input:focus-visible,#euclidean-rhythm select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#euclidean-rhythm #eu-recovery>label{margin:12px 0}
+#euclidean-rhythm .eu-ack{display:flex;align-items:flex-start;gap:8px}
+#euclidean-rhythm .eu-ack input{flex:none;margin-top:4px}
+#eu-pending{overflow-wrap:anywhere}
