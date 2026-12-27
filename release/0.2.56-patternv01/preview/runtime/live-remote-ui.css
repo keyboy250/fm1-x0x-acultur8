@@ -1,0 +1,16 @@
+/* SPDX-License-Identifier: GPL-3.0-only */
+#live-rhythm{background:var(--card);color:var(--ink);border-color:var(--rule)}
+#live-rhythm p,#live-rhythm label{color:var(--muted)}
+#live-rhythm fieldset{border-color:var(--rule)}
+#live-rhythm legend{color:var(--ink);font-weight:600}
+#live-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+#live-rhythm .eu-actions{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px}
+#live-rhythm button{padding:8px 12px;border:1px solid var(--rule);border-radius:5px;background:var(--ground);color:var(--ink);font:inherit;cursor:pointer}
+#live-rhythm button:disabled{opacity:.5;cursor:default}
+#live-rhythm button:focus-visible,#live-rhythm input:focus-visible,#live-rhythm select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+#live-rhythm #live-recovery>label{margin:12px 0}
+#live-rhythm .eu-ack{display:flex;align-items:flex-start;gap:8px}
+#live-rhythm .eu-ack input{flex:none;margin-top:4px}
+#live-pending{overflow-wrap:anywhere}
+
+#live-rhythm fieldset{min-width:0}#live-form label{display:flex;flex-direction:column;gap:5px;min-width:0}#live-form input,#live-form select{max-width:100%;box-sizing:border-box}#live-rhythm .eu-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}#live-rhythm .eu-ack{display:flex;align-items:flex-start;gap:8px}#live-rhythm .eu-ack input{flex:none}
