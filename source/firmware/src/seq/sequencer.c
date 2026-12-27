@@ -110,7 +110,7 @@ void seq_init(seq_t *s, pattern_t *patterns)
 
 static int arrangement_active(const seq_t *s)
 {
-    return s->song_audition || (s->arrangement.flags & ARR_ENABLED) != 0;
+    return s->song_audition || (!s->pattern_preview && (s->arrangement.flags & ARR_ENABLED));
 }
 float seq_tempo(const seq_t *s) { return s->ext ? s->ext_bpm : s->bpm; }
 #ifdef X0X_CLOCK_EFFECTS_STABILITY
@@ -387,7 +387,7 @@ int seq_pad_desired(const seq_t *s,uint8_t notes[3])
     const arrangement_settings_t *a=s->arrangement.intent;harmony_triad_t chord;int i;
     harmony_spec_t spec={s->arrangement.key,s->arrangement.mode,s->arrangement.degree,s->arrangement.parent};
     for(i=0;i<3;i++)notes[i]=255;
-    if(!s->playing || !(s->arrangement.flags&ARR_ENABLED) || !a || a->pad_channel==255 || !spec.degree)return PAD_NO_CHORD;
+    if(!s->playing || s->pattern_preview || !(s->arrangement.flags&ARR_ENABLED) || !a || a->pad_channel==255 || !spec.degree)return PAD_NO_CHORD;
 #ifdef X0X_NOTE_CONSTRAINTS
     if(s->pad_constraints&&s->pad_constraints->enabled){
         note_constraint_result result;
@@ -574,7 +574,7 @@ int seq_bass_resolve(seq_t *s,int b,int source,int transpose,uint8_t *note)
         const arrangement_settings_t *a=s->arrangement.intent;
         return a && harmony_scale_note(a->key,a->mode,source,transpose,a->bass_low[b],a->bass_high[b],note);
     }
-    if(!(s->arrangement.flags&ARR_ENABLED) || !mode || !s->arrangement.degree) {
+    if(s->pattern_preview || !(s->arrangement.flags&ARR_ENABLED) || !mode || !s->arrangement.degree) {
         int n=source+transpose;*note=(uint8_t)(n<0?0:n>127?127:n);return 1;
     }
     {
@@ -640,7 +640,7 @@ static void bass_retune_held(seq_t *s,int b,const seq_sink_t *o)
     if(s->mute&(1u<<(MUTE_BASS0+b))) {bass_release(s,b,o);return;}
     if(!tr->sounding)return;
     if(arrangement_bass_mode(s->arrangement.flags,b)!=BASS_FOLLOW_SCALE &&
-       (!(s->arrangement.flags&ARR_ENABLED) || !arrangement_bass_mode(s->arrangement.flags,b) || !s->arrangement.degree))return;
+       (s->pattern_preview || !(s->arrangement.flags&ARR_ENABLED) || !arrangement_bass_mode(s->arrangement.flags,b) || !s->arrangement.degree))return;
     if(!bass_source_resolve(s,b,
 #ifdef X0X_ARP_PROTOTYPE
         (s->generated_mask&(1u<<b))?tr->source_note:
@@ -754,7 +754,7 @@ static __attribute__((noinline)) void fire_bass(seq_t *s,int b,int p,uint64_t st
     if(gate==G_NOTE)s->arrangement.reserved&=(uint8_t)~retunebit; /* NOTE handles final projection once */
     else bass_retune_held(s,b,o);
     if(gate==G_TIE && (tr->trigger_rejected || (s->arrangement.reserved&blocked) ||
-        (!tr->sounding && (s->arrangement.flags&ARR_ENABLED) && s->arrangement.degree && arrangement_bass_mode(s->arrangement.flags,b))))return;
+        (!tr->sounding && !s->pattern_preview && (s->arrangement.flags&ARR_ENABLED) && s->arrangement.degree && arrangement_bass_mode(s->arrangement.flags,b))))return;
     if(gate==G_TIE && tr->sounding)note=tr->held_note&127u; /* TIE's stored note is not played */
     else {
         if(!bass_source_resolve(s,b,st->note,(int)bp->transpose-24,&note,o)) {
@@ -1639,14 +1639,19 @@ uint32_t seq_until_event(seq_t *s,uint32_t n){
 #else
 uint32_t seq_until_event(seq_t *s, uint32_t n) { return until_event_common(s,n,0,0); }
 #endif
-uint32_t seq_until_event_arrangement(seq_t *s, uint32_t n) { return until_event_common(s,n,1,s->lane_sound!=0); }
+uint32_t seq_until_event_arrangement(seq_t *s, uint32_t n) {
+    if (s->pattern_preview && !s->song_audition && !s->lane_sound) return seq_until_event(s,n);
+    return until_event_common(s,n,1,s->lane_sound!=0);
+}
 void seq_advance(seq_t *s, uint32_t k, const seq_sink_t *o) { advance_common(s,k,o,0,0); }
-void seq_advance_arrangement(seq_t *s, uint32_t k, const seq_sink_t *o) { advance_common(s,k,o,1,s->lane_sound!=0); }
+void seq_advance_arrangement(seq_t *s, uint32_t k, const seq_sink_t *o) {
+    advance_common(s,k,o,!s->pattern_preview || s->song_audition,s->lane_sound!=0);
+}
 
 /* A main producer may be interrupted after capturing its intent. Retirement
  * and completed role changes advance generation even when pending is clear.
  * Validate that capture and publish all request flags under the same guard. */
-static __attribute__((noinline)) void run_request(seq_t *s,int from_top)
+static __attribute__((noinline)) void run_request(seq_t *s,int from_top,int pattern_preview)
 {
     uint32_t generation,saved=plat_control_enter();
     unsigned retired=s->clock.flags&CLOCK_RETIRED;
@@ -1655,17 +1660,24 @@ static __attribute__((noinline)) void run_request(seq_t *s,int from_top)
     RUN_REQUEST_BOUNDARY(s);
     saved=plat_control_enter();
     if(!s->clock.pending && retired==(s->clock.flags&CLOCK_RETIRED) &&
-       generation!=UINT32_MAX && generation==s->clock.generation && !seq_arrangement_empty(s)){
-        if(from_top){if(s->playing)s->req_stop=1;s->req_cont=0;s->req_start=1;}
+       generation!=UINT32_MAX && generation==s->clock.generation &&
+       (pattern_preview || !seq_arrangement_empty(s))){
+        if(from_top){
+            if(s->playing)s->req_stop=1;
+            s->pattern_preview=(uint8_t)pattern_preview;
+            if(pattern_preview)s->song_on=s->song_rec=0;
+            s->req_cont=0;s->req_start=1;
+        }
         else if(!s->playing || s->req_stop){s->req_start=0;s->req_cont=1;}
     }
     plat_control_leave(saved);
 }
-void seq_start(seq_t *s) {run_request(s,1);}
+void seq_start(seq_t *s) {run_request(s,1,0);}
+void seq_start_pattern(seq_t *s) {run_request(s,1,1);}
 void seq_transport_retire(seq_t *s){seq_transport_retire_cause(s,7); }
 void seq_transport_retire_cause(seq_t *s,unsigned reason) {seq_retirement_note(s,reason,s->ext_pending);s->clock.flags|=CLOCK_RETIRED;s->out_stop_pending=s->req_stop?2:0;s->req_start=s->req_cont=0;}
 void seq_stop(seq_t *s) {s->out_stop_pending&=1u;s->req_start=s->req_cont=0;s->req_stop = 1;}
-void seq_continue(seq_t *s) {run_request(s,0);}
+void seq_continue(seq_t *s) {run_request(s,0,s->pattern_preview);}
 void seq_ext_clock(seq_t *s) { s->ext_pending++; }
 void seq_cue(seq_t *s, int p)
 {

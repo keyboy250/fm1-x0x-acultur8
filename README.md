@@ -1,4 +1,4 @@
-# Corresponding source for 0.2.53-nextv04
+# Corresponding source for 0.2.56-patternv01
 
 See [GPL-3.0-only](source/LICENSE), [licensing and lineage](source/LICENSING.md), and [third-party notices](licenses/).
 

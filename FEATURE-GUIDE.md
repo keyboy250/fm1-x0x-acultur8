@@ -1,4 +1,4 @@
-# 3loomin8 0.2.53 feature guide
+# 3loomin8 0.2.56 feature guide
 
 ## Edit a 128-step pattern
 
@@ -22,6 +22,10 @@ Select **303 A** or **303 B** with **ALGORITHM**, press **EDIT**, then use **SEL
 
 To change the project key and scale, open **SONG** from HOME, press **SEL**, and find **KEY** and **SCALE**. For minor, choose **AEOLIAN**. External-clock Follow remains experimental and has its own controls under GLO.
 
+## Audition a pattern or play the arrangement
+
+Stop before switching between SEQ and SONG. Press PLAY in SEQ or EDIT to loop the selected pattern. From SONG, select a block and press PLAY to run the arrangement. On SONG, turn SELECT between the Block page and the four pattern assignments. Active Block follows playback.
+
 ## Browser emulator
 
 Open the versioned preview through a local HTTP server or a hosted release page. It starts silent with physical MIDI unavailable. Use the emulated FM-1 front panel for the new pattern and modulation controls. The separate browser lane editor continues to cover the original 64 steps. The emulator uses simulated timing.
@@ -30,4 +34,4 @@ Open the versioned preview through a local HTTP server or a hosted release page.
 python -m http.server 8765 --bind 127.0.0.1
 ```
 
-Run that command from `outputs/fm1-0.2.53-release-review-r01` and open `http://127.0.0.1:8765/pages/`.
+Run that command from `outputs/fm1-0.2.56-release-review-r02` and open `http://127.0.0.1:8765/pages/`.

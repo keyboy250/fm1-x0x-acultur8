@@ -463,6 +463,7 @@ enum { R_NONE, R_ENG, R_SWING, R_DLEN, R_DRATE, R_BLEN, R_BRATE, R_BDIR, R_BTRAN
 #ifdef X0X_HOME_FILTER_FINE
  ,R_FINECLICKS
 #endif
+ ,R_SACTIVE
 };   /* R_TAPE: FX's one-knob TAPE (DIGI .. worn tape) */          /* R_HDR: a list's section header (a = its group), never selected */
 /* Four logical bytes; scalar helper ABI avoids aggregate copy temporaries.
  * Explicit unsigned casts preserve the original uint8_t initializer behavior. */
@@ -1250,6 +1251,7 @@ static POLY_COLD int pref_get(pref_t r)
     case R_AFOLLOW: return arrangement_bass_mode(proj.variant.arrangement.flags,P_A(r));
     case R_BDEGREE: return ui.song_sel<NSONG?ARR_DEGREE(proj.variant.arrangement.degree[ui.song_sel]):0;
     case R_SBAR: return ui.song_sel;
+    case R_SACTIVE: return seq.song_on && seq.playing && seq.song_pos < song()->len ? seq.song_pos + 1 : 0;
     case R_SPAT: {
         const song_t *sg = song();
         int k = ui.song_sel < sg->len ? ui.song_sel : sg->len - 1;
@@ -1537,6 +1539,13 @@ static int in_pattern(pref_t r)
 static POLY_COLD const char *pref_name(pref_t r)
 {
     if (P_KIND(r)==R_ACT && P_A(r)==ACT_INTRO_128) return "128-BAR INTRO";
+    if (P_KIND(r)==R_SBAR) return "BLOCK";
+    if (P_KIND(r)==R_SREP) return "BARS";
+    if (P_KIND(r)==R_SACTIVE) return "ACTIVE BLOCK";
+    if (P_KIND(r)==R_SPAT && P_A(r)<PART_BRK) {
+        static const char *const names[] = {"909", "808", "SYNTH 1", "SYNTH 2"};
+        return names[P_A(r)];
+    }
 #ifdef X0X_HOME_FILTER_FINE
     if(P_KIND(r)==R_FINECLICKS)return "FINE CLICKS";
     if(P_C(r)==MST_DJF&&fine_active())return "FINE";
@@ -1627,6 +1636,11 @@ static POLY_COLD void pref_value_of(pref_t r, int v, char *num, char *unit)
 #endif
     const x0x_param_t *d = pref_desc(r);
     *num = *unit = 0;
+    if (P_KIND(r)==R_SACTIVE) {
+        if (v) put_i(num, v);
+        else put_s(num, "-");
+        return;
+    }
 #ifdef X0X_NAMED_GROUPS
     if(P_KIND(r)==R_MNAME){if(!P_A(r))put_i(num,v+1);else if(!v)put_s(num,"SPACE");else{num[0]=(char)(v+32);num[1]=0;}return;}
     if(P_KIND(r)==R_MCFG&&(P_A(r)==0||P_A(r)==6)){unsigned g=P_A(r)==0?(unsigned)v-1:(unsigned)v;if(g>=4)put_s(num,"NONE");else{group_names_readback rb;if(engine_performance_group_names_read(&rb))put_s(num,"WAIT");else{memcpy(num,rb.names.name[g],8);num[8]=0;}}return;}
@@ -2141,16 +2155,15 @@ static POLY_COLD void build_pages(void)
         add_page("PERF", PR(R_STALLS, 0, 0, 0), NONE, NONE, NONE);
         break;
     case V_SONG:
-        add_page(arrangement_panel_locked()?"BLOCK":"BAR", PR(R_SBAR, 0, 0, 0), PR(R_SPAT, PART_909, 0, 0), PR(R_SPAT, PART_808, 0, 0),
-                 PR(R_SPAT, PART_303A, 0, 0));
-        add_page(arrangement_panel_locked()?"BLOCK":"BAR", PR(R_SBAR, 0, 0, 0), PR(R_SPAT, PART_303B, 0, 0),
-#ifdef X0X_SYNTH_DRUM_FIRMWARE
-                 NONE,
-#else
-                 PR(R_SPAT, PART_BRK, 0, 0),
+        add_page("BLOCK", PR(R_SBAR, 0, 0, 0), PR(R_SREP, 0, 0, 0),
+                 PR(R_SACTIVE, 0, 0, 0), NONE);
+        add_page("PATTERNS", PR(R_SPAT, PART_808, 0, 0), PR(R_SPAT, PART_909, 0, 0),
+                 PR(R_SPAT, PART_303A, 0, 0), PR(R_SPAT, PART_303B, 0, 0));
+        more(PR(R_BMODE, 0, 0, 0));
+        more(PR(R_BDEGREE, 0, 0, 0));
+#ifndef X0X_SYNTH_DRUM_FIRMWARE
+        more(PR(R_SPAT, PART_BRK, 0, 0));
 #endif
-                 PR(R_SREP, 0, 0, 0));
-        add_page("BLOCK",PR(R_SBAR,0,0,0),PR(R_BMODE,0,0,0),PR(R_BDEGREE,0,0,0),PR(R_SLEN,0,0,0));
         break;
     default: break;
     }
@@ -2199,7 +2212,7 @@ static char list_title[16];
 static ARP_UI_COLD void list_add(pref_t r)
 {
     int i;
-    if (P_KIND(r) == R_NONE || ui.list_n >= list_limit())
+    if (P_KIND(r) == R_NONE || P_KIND(r) == R_SACTIVE || ui.list_n >= list_limit())
         return;
     for (i = 0; i < ui.list_n; i++)                   /* a ref on two pages (LEVEL) lists once */
         if (list_rows[i] == r)
@@ -2469,6 +2482,8 @@ static POLY_COLD int part_used(const pattern_t *pt, int part)
 
 static POLY_COLD int pattern_used(const pattern_t *pt)
 {
+    if (long_tail((unsigned)(pt - proj.pat)))
+        return 1;
     int v, s, used = pt->brk.steps != 0;
     for (v = 0; v < NDRUM; v++)
         used |= sm_any(pt->drum[0].hit[v]) | sm_any(pt->drum[1].hit[v]);
@@ -2626,22 +2641,20 @@ static POLY_COLD int help_lines(int b,char l[HELP_LINES][40]){
 #endif
 #endif
 
-/* SAVE held on its own a moment: the pattern is on the clipboard ("P1 COPIED"); a white key pastes it */
+/* The copy gesture requires SAVE to stay held until the destination key. */
 #define COPY_HOLD 250u
+static uint8_t copy_prompt_shown;
 static POLY_COLD void copy_tick(uint32_t btn, uint32_t keys)
 {
-    static uint8_t said;
     uint32_t m = 1u << B_SAVE;
     if (!(btn & m)) {
-        said = 0;
+        copy_prompt_shown = 0;
         return;
     }
-    if (!said && btn == m && !keys && !(ui.btn_used & m) && ui.overlay != O_ASK &&
+    if (!copy_prompt_shown && btn == m && !keys && !(ui.btn_used & m) && ui.overlay != O_ASK &&
         plat_ms() - ui.down_t[B_SAVE] >= COPY_HOLD && (int32_t)(ui.turn_t - ui.down_t[B_SAVE]) <= 0) {
-        char t[16];
-        put_s(put_i(put_s(t, "P"), seq.ppat[PART_909] + 1), " COPIED");
-        say(t, 0);
-        said = 1;
+        say("HOLD SAVE + WHITE KEY", 0);
+        copy_prompt_shown = 1;
     }
 }
 
@@ -4694,6 +4707,8 @@ static POLY_COLD void button_tap(int b)
         }
         if (seq.playing)
             seq_stop(&seq);
+        else if (ui.view != V_SONG)
+            seq_start_pattern(&seq);
         else {
             if(arrangement_panel_locked() && !song()->len){say("ARRANGEMENT IS EMPTY",0);break;}
             seq.song_start = ui.song_sel < song()->len ? ui.song_sel : 0;
@@ -4733,8 +4748,11 @@ static POLY_COLD void button_tap(int b)
     case B_HOME:                                      /* the pattern; again: the song (a list: back) */
         if (ui.overlay != O_NONE || ui.view == V_GLO)
             close_overlay();
-        else
-            set_view(ui.view == V_HOME ? V_SONG : V_HOME);
+        else if (ui.view == V_HOME) {
+            *page_of(V_SONG) = 0;
+            set_view(V_SONG);
+        } else
+            set_view(V_HOME);
         break;
     case B_SEL:
         if (ui.overlay == O_LIST)
@@ -4897,7 +4915,8 @@ static POLY_COLD void input(void)
             ui.down_t[i] = plat_ms();
             if (i == B_REC || i == B_PLAY)             /* transport acts on the press: timing */
                 button_tap((int)i);
-        } else if (!(ui.btn_used & m) && i != B_REC && i != B_PLAY) {
+        } else if (!(ui.btn_used & m) && i != B_REC && i != B_PLAY &&
+                   (i != B_SAVE || !copy_prompt_shown)) {
             button_tap((int)i);
         }
     }
@@ -4931,7 +4950,9 @@ static POLY_COLD void input(void)
 #endif
         }
     build_pages();
-    if (arrangement_panel_locked() || !seq.playing) /* Arrangement owns playback in every view; legacy follows the start view. */
+    if (!seq.playing && !seq.req_start && !seq.req_cont)
+        seq.pattern_preview = 0;
+    if (!seq.pattern_preview && (arrangement_panel_locked() || !seq.playing))
         seq.song_on = (uint8_t)(arrangement_panel_locked() || ui.view == V_SONG);
     seq.song_rec = (uint8_t)(seq.song_on && ui.rec && !arrangement_panel_locked()); /* arrangement uses acknowledged lab edits */
     if (ui.overlay == O_ASK) {                         /* a question: the knobs wait */
@@ -5917,7 +5938,7 @@ static POLY_COLD void draw_song(int band)
         int row = band * 6 + r, y = r * 11, k = top + row - 1;
         char t[8];
         if (row == 0) {                                /* the heading */
-            cv_text(4, vc(&FONT_XS, y, 11), &FONT_XS, arrangement_panel_locked()?"BLOCK":"BAR", C_GRAY);
+            cv_text(4, vc(&FONT_XS, y, 11), &FONT_XS, "BLOCK", C_GRAY);
             for (p = 0; p < UI_PARTS; p++)
                 text_c(58 + p * 36, vc(&FONT_XS, y, 11), &FONT_XS, PART_S[p], PART_COL[p]);
             continue;
@@ -5933,7 +5954,8 @@ static POLY_COLD void draw_song(int band)
         if(arrangement_panel_locked() && seq.playing && k==seq.arrangement.queued)
             cv_text(36,vc(&FONT_XS,y,11),&FONT_XS,"Q",C_WHITE);
         if (k == sg->len) {                            /* one past the end: where the song grows */
-            cv_text(50, vc(&FONT_XS, y, 11), &FONT_XS, k ? "END" : "EMPTY: WHITE KEYS ADD BARS", C_DIM);
+            cv_text(50, vc(&FONT_XS, y, 11), &FONT_XS, k ? "END" :
+                    arrangement_panel_locked() ? "EMPTY: USE PATTERN KNOBS" : "EMPTY: WHITE KEYS ADD BARS", C_DIM);
             continue;
         }
         for (p = 0; p < UI_PARTS; p++) {
@@ -6831,6 +6853,12 @@ static POLY_COLD void draw_knobs(void)
         uint16_t col = drum_mix_page() >= 0 ? PART_COL[drum_mix_page()] : part_col();   /* MIX: 909 in the 909's */
         if (i)
             cv_rect(i * 60, 14, 1, 50, C_LINE);
+        if (P_KIND(r) == R_SACTIVE) {
+            pref_value(r, num, unit);
+            text_c(cx, vc(&FONT_XS, 13, 10), &FONT_XS, pref_name(r), C_GRAY);
+            cell_value(cx, vc(&FONT_B, 30, 26), num, unit, C_HI);
+            continue;
+        }
         if (!d)
             continue;
         if (touched)

@@ -213,6 +213,7 @@ typedef struct {
     volatile uint8_t song_audition; /* USB audition owns a private RAM song */
     uint16_t audition_loops;
     uint8_t song_rep;                 /* the song bar playing: its passes still to play (SONG_REP) */
+    volatile uint8_t pattern_preview; /* panel PLAY outside SONG bypasses arrangement playback */
     volatile uint32_t mute;           /* MUTE_* bits */
     volatile uint32_t vmute;          /* drum tracks muted on their own (bit k * NDRUM + v): kept apart from
                                        * the part mutes, which the song and HOME set as a whole */
@@ -281,7 +282,7 @@ static inline __attribute__((always_inline)) void seq_arrangement_apply_flags(se
     if (!s->playing && intent) {
         if (s->song && s->song_start >= s->song->len) s->song_start = 0;
         s->arrangement.queued = 255;
-        if(seq_arrangement_empty(s))s->req_start=s->req_cont=0;
+        if(!s->pattern_preview && seq_arrangement_empty(s))s->req_start=s->req_cont=0;
     }
 }
 static inline __attribute__((always_inline)) void seq_arrangement_apply(seq_t *s, const arrangement_settings_t *intent)
@@ -315,6 +316,7 @@ int seq_lane_latched_rate(const seq_t *s,int lane);
 
 /* main loop / MIDI side (all are flag writes picked up at the next block) */
 void seq_start(seq_t *s);             /* from step 1 of the current (or cued) pattern */
+void seq_start_pattern(seq_t *s);     /* panel audition of the current (or cued) patterns */
 void seq_transport_retire(seq_t *s); /* explicit route/load invalidation, not note reconciliation */
 void seq_stop(seq_t *s);
 void seq_notes_clear(seq_t *s,const seq_sink_t *sink);
