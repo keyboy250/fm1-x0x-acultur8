@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3loomin8 Studio v47 Faq</title>
+<style>
+body { margin: 0 auto; max-width: 74ch; padding: 2rem 1rem 4rem; font: 1rem/1.6 system-ui; color: #222; }
+h1, h2 { line-height: 1.2; }
+h2 { margin-top: 2rem; }
+li { margin-bottom: .55rem; }
+a { color: #125479; }
+</style>
+<main>
+<nav aria-label="Studio"><a href="./">vst47 release guide</a> · <a href="faq.html">FAQ</a> · <a href="tutorial.html">Tutorial</a></nav>
+<h1 id="3loomin8-studio-v47-faq">3loomin8 Studio v47 FAQ</h1>
+<h2 id="which-wav-files-can-i-load-on-a-drum-voice">Which WAV files can I load on a drum voice?</h2>
+<p>Each PS-909 and PS-808 voice can store one mono or stereo WAV up to three seconds long. Supported rates are 8–192 kHz. Use 8-, 16-, 24- or 32-bit PCM, or 32-bit float. Studio stores the result as 44.1 kHz stereo. A short, trimmed one-shot works well for a drum hit.</p>
+<h2 id="where-do-i-load-and-audition-a-wav">Where do I load and audition a WAV?</h2>
+<p>In <strong>PLUGIN</strong> mode, open <strong>Samples</strong> from Full or Compact View. Drag a single WAV from Windows Explorer onto the desired voice row. The highlighted row is the destination. You can also select the row and choose <strong>Load WAV…</strong>. <strong>Audition</strong> plays the selected voice using its current source. <strong>Source</strong> switches between <strong>Synth</strong> and <strong>Sample</strong> and keeps the WAV available when you switch back to Synth.</p>
+<h2 id="how-do-i-copy-a-wav-between-kits">How do I copy a WAV between kits?</h2>
+<p>Drag an already loaded row onto another drum voice row in either kit. The source keeps both its WAV and its Synth/Sample setting. The destination switches to <strong>Sample</strong> after the copy. If it already has a WAV, including a WAV held in Synth mode, choose <strong>Replace WAV</strong> to confirm or <strong>Cancel</strong> to keep it. Escape also cancels the replacement prompt.</p>
+<h2 id="can-i-drag-a-slice-straight-from-the-reason-audio-editor">Can I drag a slice straight from the Reason audio editor?</h2>
+<p>Export the slice as a WAV first, then drag the file from Explorer or use <strong>Load WAV…</strong>. The direct Slice Edit drag did not load a sample in the Reason 14 test.</p>
+<h2 id="will-the-samples-come-back-if-i-move-the-original-wav-files">Will the samples come back if I move the original WAV files?</h2>
+<p>Yes. Save the Reason song to embed the audio, its filename and the source setting for each slot. The source and each copy recall independently. These custom WAV slots are part of the Studio plug-in. They do not transfer to the FM-1 through this workflow.</p>
+<p>See the <a href="tutorial.html#load-and-copy-drum-wavs">WAV loading and copying walkthrough</a>.</p>
+<h2 id="what-does-a-scene-capture">What does a Scene capture?</h2>
+<p>A Scene remembers the selected pattern and mute for each of the four parts. It references the patterns in this song, so later edits to those patterns also affect the Scene. The eight slots are shared by Full and Compact View. A Scene can also carry an optional PS-909 snare device preset.</p>
+<h2 id="how-do-i-switch-scenes-by-hand-or-from-the-reason-timeline">How do I switch Scenes by hand or from the Reason timeline?</h2>
+<p>For manual switching, open <strong>Scenes</strong>, select a captured slot, and click <strong>Launch</strong>. The parts start together at step 1. For timeline switching, give each Scene a unique <strong>Cue bar</strong>, click <strong>Save settings</strong>, and turn <strong>Bar cues on</strong> with <strong>Host Sync</strong> enabled in a 4/4 song. Leave the cue blank for a manual-only Scene.</p>
+<h2 id="what-happens-if-i-move-the-playhead-or-launch-a-scene-during-playback">What happens if I move the playhead or launch a Scene during playback?</h2>
+<p>On start or seek, the plug-in uses the most recent cue at or before Reason's playhead. A manual launch during playback holds until the next cue or seek. To leave Scene playback, stop Reason and click <strong>Exit Scene</strong>. The captured slots remain available.</p>
+<h2 id="what-comes-back-when-i-reopen-the-song">What comes back when I reopen the song?</h2>
+<p>Reason recalls the Scene bank, cue settings, active Scene and any embedded preset. MIDI Output stays off on launch and recall. Use Reason's <strong>Save Song</strong> to keep the Scene bank. <strong>Save settings</strong> in the Scenes panel commits the selected slot's settings to the plug-in.</p>
+<p>See the <a href="tutorial.html#create-and-switch-two-scenes">two-Scene walkthrough</a>.</p>
+<h2 id="why-is-step-128-missing-or-unresponsive">Why is step 128 missing or unresponsive?</h2>
+<p>Stop playback, select the part and pattern you want, then open the regular <strong>SEQ</strong> grid. Set <strong>Length</strong> to <strong>128 st</strong>. Scroll down over the grid until its header shows <strong>113–128</strong>. Step 128 is the far-right cell. You can edit steps 65–128 while the transport is stopped.</p>
+<p>The <strong>Live Euclidean</strong> page shows generated hits. To edit stored steps, use the regular SEQ grid. To change the generated rhythm, use <strong>Hits</strong>, <strong>Length</strong>, and <strong>Rotate</strong> on Live Euclidean.</p>
+<h2 id="can-i-edit-any-drum-voice-or-either-synth-directly">Can I edit any drum voice or either synth directly?</h2>
+<p>Yes. On PS-909 or PS-808, click a row label to select that voice or click a cell to toggle that voice's step. <strong>AC</strong> edits the kit's accent row. For a synth, click in the piano roll to place a note or change its pitch. Click an existing note to clear it. The synth's <strong>AC</strong> and <strong>SL</strong> rows toggle accent and slide on existing notes.</p>
+<h2 id="how-do-i-mute-just-one-part-in-one-song-block">How do I mute just one part in one SONG block?</h2>
+<p>With playback stopped, <strong>Shift-click</strong> the part's pattern cell in that block. A dash means the part is muted for that block. Shift-click the dash to restore the assigned pattern. The other parts and blocks keep their own assignments and mute states.</p>
+<h2 id="how-do-i-change-the-assigned-pattern-or-repeat-count">How do I change the assigned pattern or repeat count?</h2>
+<p>Click the pattern cell to advance the part to the next pattern, or scroll over the cell to step up or down. Click or scroll the far-right column to edit the number of repeats. Click a block number to select it. In a standard song, click a part cell on the <strong>END</strong> row to add a block.</p>
+<h2 id="will-compact-view-show-my-changes">Will Compact View show my changes?</h2>
+<p>Yes. The two views share the same plug-in instance. Switch to <strong>Compact View</strong> and check the highlighted step, assigned pattern, repeat count or muted dash on its display. Use Reason's song save command to keep your edits in the project.</p>
+<h2 id="do-i-need-an-fm1-or-external-clock">Do I need an FM‑1 or external clock?</h2>
+<p>The tutorial uses <strong>PLUGIN</strong> mode and Reason's sequencer. Keep the FM‑1 controls closed. <strong>Host Sync</strong> follows Reason's tempo and transport. External MIDI-clock <strong>Follow</strong> remains experimental.</p>
+<p><a href="tutorial.html">Tutorial</a> · <a href="./">Setup and controls</a></p>
+</main>
+</html>
