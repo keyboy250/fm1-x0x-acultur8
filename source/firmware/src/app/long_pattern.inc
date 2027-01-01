@@ -17,7 +17,7 @@ const long_tail_t *long_tail(unsigned pattern)
     return i<LONG_TAIL_SLOTS?&long_bank.tail[i]:0;
 }
 
-static long_tail_t *long_acquire(unsigned pattern)
+long_tail_t *long_acquire(unsigned pattern)
 {
     unsigned i=long_slot_in(&long_bank,pattern);
     if(i<LONG_TAIL_SLOTS)return &long_bank.tail[i];
@@ -29,7 +29,7 @@ static long_tail_t *long_acquire(unsigned pattern)
 }
 
 /* Reclaim an empty page so a cleared pattern cannot exhaust the tail bank. */
-static void long_reclaim(unsigned pattern)
+void long_reclaim(unsigned pattern)
 {
     unsigned i=long_slot_in(&long_bank,pattern);
     if(i==LONG_TAIL_SLOTS)return;

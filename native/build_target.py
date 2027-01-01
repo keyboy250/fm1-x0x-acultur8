@@ -113,7 +113,7 @@ def le_resource_tc(tool,*args):
  if str(tool).endswith('/ld'):args=('-u','le_runtime_boundary')+args
  return le_previous_tc(tool,*args)
 m.tc=le_resource_tc
-sys.argv=['tools/build.py','--release','0.2.56-patternv01' if mode=='synth' else '0.1.60-stoppedtrace','--sdk','/sdk']
+sys.argv=['tools/build.py','--release','0.2.62-drumlevelv01' if mode=='synth' else '0.1.60-stoppedtrace','--sdk','/sdk']
 original_generate=m.generate
 def generate_metadata():
  original_generate()
@@ -144,4 +144,6 @@ m.CFLAGS+=['-DX0X_USB_RX_TRACE_V1=1']
 m.O2_UNITS.remove('dsp/breaks.c')
 m.CFLAGS.append('-DX0X_LEGACY_PROJECT_WRAPPER=1')
 m.main()
+
+
 

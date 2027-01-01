@@ -211,9 +211,9 @@ static UD_SCAN_COLD uint32_t ud_pending_bytes(undo_t *u){
 
 /* the changes since the last commit, as one entry. 1 = an entry was made, 0 = nothing changed,
  * -1 = too big to keep (the history is emptied; the region is the new starting point) */
-static int undo_commit(undo_t *u)
+static int undo_commit_extra(undo_t *u,unsigned flag,const uint8_t *extra,unsigned bytes)
 {
-    uint32_t i = 0, sz = 8, runs = 0, lo = 0, hi = 0;
+    uint32_t i = 0, sz = 8+bytes, runs = 0, lo = 0, hi = 0;
     uint8_t *e;
     /* first pass: the runs and the entry's size */
     while (i < u->len) {
@@ -223,7 +223,7 @@ static int undo_commit(undo_t *u)
         hi=i+n-1;runs++;
         sz+=4u+((n+1u)&~1u);i+=n;
     }
-    if (!runs)
+    if (!runs && !bytes)
         return 0;
     u->n = u->cur;                                        /* what was undone is gone */
     u->used = u->at[u->n];
@@ -241,11 +241,11 @@ static int undo_commit(undo_t *u)
     ud_put16(e, runs);
     ud_put16(e + 2, lo);
     ud_put16(e + 4, hi);
-    ud_put16(e + 6, 0);
+    ud_put16(e + 6, flag);
     e += 8;
     /* second pass, the same runs: the previous bytes into the entry, the shadow brought up to date */
     i = lo;
-    while (i <= hi) {
+    while (runs && i <= hi) {
         uint32_t s,end,k,n=UD_RUN(u,hi+1u,&i);
         if(!n)break;
         s=i;end=i+n-1;
@@ -260,12 +260,15 @@ static int undo_commit(undo_t *u)
             *e++ = 0;
         i = end + 1u;
     }
+    if(bytes) memcpy(e,extra,bytes);
     u->used += sz;
     u->n++;
     u->cur = u->n;
     u->at[u->n] = u->used;
     return 1;
 }
+
+static int undo_commit(undo_t *u) { return undo_commit_extra(u,0,0,0); }
 
 /* swap entry k with the region; changed(off, len) for every run, after the swap */
 static void ud_swap(undo_t *u, int k, void (*changed)(uint32_t off, uint32_t len))
@@ -316,3 +319,5 @@ static int undo_redo(undo_t *u, void (*changed)(uint32_t, uint32_t), uint32_t *l
     u->cur++;
     return 1;
 }
+
+

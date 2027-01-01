@@ -41,12 +41,12 @@ static int value(const le_lfo *l,uint64_t ticks,uint32_t bar_ticks,unsigned base
  int delta=(int)l->high-l->low;*out=(unsigned)((int)l->low+(delta>=0?(delta*(int)q+32768)/65536:-((-delta*(int)q+32768)/65536)));return 1;
 }
 int le_voice_prepare(le_voice_result *out,const le_voice *c,uint64_t ticks,uint32_t bar_ticks,const uint8_t *rates,unsigned count){
- le_voice_result next={{0,0},0,0,0,0,0,0,{0,0}};unsigned v[4];
- if(!out||!c||!bar_ticks||c->enabled>1||c->base[0]>64||!c->base[1]||c->base[1]>64||c->base[2]>63||c->base[3]>28)return 0;
+ le_voice_result next={0};unsigned v[4];
+ if(!out||!c||!bar_ticks||c->enabled>1||c->base[0]>LE_MAX_STEPS||!c->base[1]||c->base[1]>LE_MAX_STEPS||c->base[2]>=LE_MAX_STEPS||c->base[3]>28)return 0;
  if(c->lfo[LE_RATE].enabled){uint32_t seen=0;if(!rates||!count||count>29)return 0;for(unsigned i=0;i<count;i++){if(rates[i]>28||(seen&(1u<<rates[i])))return 0;seen|=1u<<rates[i];}}
- for(unsigned i=0;i<4;i++)if(!value(&c->lfo[i],ticks,bar_ticks,c->base[i],i==LE_LENGTH?1:0,i==LE_HITS||i==LE_LENGTH?64:i==LE_ROTATION?63:count?count-1:0,&v[i]))return 0;
+ for(unsigned i=0;i<4;i++)if(!value(&c->lfo[i],ticks,bar_ticks,c->base[i],i==LE_LENGTH?1:0,i==LE_HITS||i==LE_LENGTH?LE_MAX_STEPS:i==LE_ROTATION?LE_MAX_STEPS-1:count?count-1:0,&v[i]))return 0;
  if(c->lfo[LE_RATE].enabled)v[LE_RATE]=rates[v[LE_RATE]];
  next.hits=(uint8_t)(v[0]>v[1]?v[1]:v[0]);next.length=(uint8_t)v[1];next.rotation=(uint8_t)(v[2]%v[1]);next.rate=(uint8_t)v[3];next.enabled=c->enabled;next.clamped=(next.hits!=v[0]?1:0)|(next.rotation!=v[2]?2:0);
- if(next.enabled&&!ac8_euclidean_mask(next.words,next.length,next.hits,next.rotation))return 0;
+ if(next.enabled&&!ac8_euclidean_mask_long(next.words,next.length,next.hits,next.rotation))return 0;
  *out=next;return 1;
 }

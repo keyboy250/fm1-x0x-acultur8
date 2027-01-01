@@ -10,8 +10,10 @@ int le_runtime_import(const uint8_t *,size_t);
 int le_runtime_export(uint8_t *,size_t);
 uint32_t le_runtime_hash(uint32_t);
 void le_runtime_transport(int playing,int from_top);
+void le_runtime_invalidate(unsigned pattern,unsigned voice);
 void le_runtime_pulse(int playing);
 int le_runtime_boundary(unsigned pattern,unsigned voice,unsigned family);
+int le_runtime_preview(unsigned pattern,unsigned voice,unsigned family,le_voice_result *);
 const le_voice_result *le_runtime_effective(unsigned pattern,unsigned voice);
 int le_runtime_gate(unsigned pattern,unsigned voice,unsigned step,int original);
 

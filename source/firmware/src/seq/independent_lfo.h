@@ -5,7 +5,8 @@ enum {LE_HITS,LE_LENGTH,LE_ROTATION,LE_RATE,LE_PARAMETERS};
 enum {LE_SQUARE,LE_SAW,LE_STEPPED,LE_SINE,LE_TRIANGLE,LE_ROUNDED};
 typedef struct {uint8_t enabled,shape,period,phase,low,high,levels;} le_lfo;
 typedef struct {uint8_t enabled,base[4];le_lfo lfo[4];} le_voice;
-typedef struct {uint32_t words[2];uint8_t hits,length,rotation,rate,enabled,clamped,reserved[2];} le_voice_result;
+#define LE_MAX_STEPS 128u
+typedef struct {uint32_t words[4];uint8_t hits,length,rotation,rate,enabled,clamped,reserved[2];} le_voice_result;
 /* Four independent oscillators; caller supplies transport-owned musical ticks.
  * Period1..64 means bars;65..68 means half/quarter/eighth/sixteenth bar.
  * RATE low/high are positions in an explicitly supplied allowed-division list.

@@ -115,7 +115,7 @@ enum { ACT_NONE, ACT_SAVE, ACT_CLEAR_PART, ACT_CLEAR_PAT, ACT_COPY, ACT_RESET, A
 #endif
 };
 
-enum { ACT_INTRO_128 = 120 };
+enum { ACT_INTRO_128 = 120, ACT_FREEZE_VOICE, ACT_FREEZE_ALL };
 extern int engine_intro_128_load(void);
 
 #ifdef X0X_COMPOSITION_REVIEW_UI
@@ -1075,7 +1075,7 @@ x0x_param_t d = {"LOOP", 0, 0, 0};
         return xp_dynamic_base(&d);
     }
     case R_COPYCFG: return P_A(r)<3?&COPY_P[P_A(r)]:P_A(r)==3?&COPY_DST_P[pc_group(copy_config[2])]:0;
-    case R_ACT: return &ACT_P[P_A(r)==ACT_INTRO_128?ACT_SONG_INS:P_A(r)];
+    case R_ACT: return &ACT_P[P_A(r)>=ACT_FREEZE_VOICE?ACT_NONE:P_A(r)==ACT_INTRO_128?ACT_SONG_INS:P_A(r)];
     case R_SBAR: {
         static 
 #ifdef X0X_PARAM_DICTIONARY
@@ -1275,7 +1275,15 @@ static POLY_COLD int pref_get(pref_t r)
 static POLY_COLD void pref_set(pref_t r, int v)
 {
 #ifdef X0X_LIVE_EUCLIDEAN_RUNTIME
-    if(P_KIND(r)==R_LEVOICE){unsigned lo,hi;if(le_ui_field_bounds(P_A(r),&lo,&hi)&&!le_control_set(seq.ppat[ui.part],le_ui_voice(),P_A(r),(unsigned)v<lo?lo:(unsigned)v))say("CHECK CLOCKS / EDIT HOLD",0);return;}
+    if(P_KIND(r)==R_LEVOICE){
+        unsigned lo,hi;
+        if(le_ui_field_bounds(P_A(r),&lo,&hi)){
+            if(v<(int)lo)v=(int)lo;
+            if(v>(int)hi)v=(int)hi;
+            if(!le_control_set(seq.ppat[ui.part],le_ui_voice(),P_A(r),(unsigned)v))say("CHECK CLOCKS / EDIT HOLD",0);
+        }
+        return;
+    }
 #endif
 #ifdef X0X_COMPOSITION_REVIEW_UI
     if(P_KIND(r)==R_REVIEW){review_set(P_A(r),v);return;}
@@ -1538,6 +1546,8 @@ static int in_pattern(pref_t r)
 /* a knob's label: mixer refs name their part */
 static POLY_COLD const char *pref_name(pref_t r)
 {
+    if (P_KIND(r)==R_ACT && P_A(r)==ACT_FREEZE_VOICE) return "FREEZE VOICE";
+    if (P_KIND(r)==R_ACT && P_A(r)==ACT_FREEZE_ALL) return "FREEZE DYNAMIC CH";
     if (P_KIND(r)==R_ACT && P_A(r)==ACT_INTRO_128) return "128-BAR INTRO";
     if (P_KIND(r)==R_SBAR) return "BLOCK";
     if (P_KIND(r)==R_SREP) return "BARS";
@@ -2183,10 +2193,19 @@ static int euclidean_page(void){return ui.view==V_GEN&&cur_page()<pg.n&&P_KIND(p
 #endif
 
 /* MIX's page of a drum machine's tracks: which machine (0 / 1), -1 = not one */
+static int drum_mix_kit(unsigned page)
+{
+    /* Each kit mixer starts with a Level reference owned by one drum voice. */
+    pref_t level = pg.r[page][0];
+    if (P_KIND(level) != R_ENG || P_B(level) >= NDRUM) return -1;
+    if (P_A(level) == T_909) return PART_909;
+    if (P_A(level) == T_808) return PART_808;
+    return -1;
+}
+
 static int drum_mix_page(void)
 {
-    const char *t = pg.title[cur_page()];
-    return ui.view == V_MIX && t[4] == 'M' && t[5] == 'I' && t[6] == 'X' ? (t[0] == '8') : -1;
+    return ui.view == V_MIX ? drum_mix_kit(cur_page()) : -1;
 }
 
 /* a drum machine's page of the selected track's own sound (not the whole kit's: SENDS, PART, KIT) */
@@ -2416,6 +2435,9 @@ static POLY_COLD void open_global(void)
 #endif
     list_add(PR(R_PALETTE, 0, 0, 0));
     list_rows[ui.list_n++] = PR(R_HDR, GR_PROJECT, 0, 0);
+    list_add(PR(R_ACT, ACT_FREEZE_VOICE, 0, 0));
+    list_add(PR(R_ACT, ACT_FREEZE_ALL, 0, 0));
+    list_add(PR(R_ACT, ACT_UNDO, 0, 0));
     list_add(PR(R_ACT, ACT_SAVE, 0, 0));
     list_add(PR(R_AUTOSAVE, 0, 0, 0));
     list_add(PR(R_ACT, ACT_CLEAR_PAT, 0, 0));
@@ -3149,10 +3171,14 @@ static int undo_constraint_sensitive(int redo){
  }return 0;
 }
 #endif
+#include "freeze_history.inc"
+
 int ui_undo_preflight(int redo)
 {
     if (project_write_protected()) return VR_PROTECTED;
     if (engine_queue_space() < 768u) return VR_BUSY;
+    int freeze_ready=freeze_history_preflight(redo,freeze_history_target(redo));
+    if(freeze_ready!=VR_OK)return freeze_ready;
 
 #ifdef X0X_TEMPO_PROFILES
     {int tempo_ready=tempo_history_preflight(redo);if(tempo_ready!=VR_OK)return tempo_ready;}
@@ -3228,7 +3254,8 @@ static POLY_COLD int do_undo(int redo)
 #ifdef X0X_ARP_PROTOTYPE
     unsigned edit_mask=0;
 #endif
-    if (ready == VR_OK && (undo_arrangement_intent(redo)||undo_phase_sensitive(redo)
+    int freeze_entry=freeze_history_target(redo);
+    if (ready == VR_OK && (freeze_entry>=0||undo_arrangement_intent(redo)||undo_phase_sensitive(redo)
 #ifdef X0X_TEMPO_PROFILES
        ||tempo_history_target(redo,0)>0
 #endif
@@ -3248,6 +3275,7 @@ static POLY_COLD int do_undo(int redo)
 #endif
         if (ready == VR_PROTECTED) say("PROJECT PROTECTED", 0);
         else if (engine_queue_space() < 768u) say("AUDIO BUSY", "TRY UNDO AGAIN");
+        else if(freeze_entry>=0)say(ready==VR_BUSY?"STOP FOR FREEZE UNDO":ready==VR_FULL?"LONG PATTERN BANK FULL":"FREEZE HISTORY CHANGED",0);
 #ifdef X0X_TEMPO_PROFILES
         else if(ready==VR_INVALID&&tempo_history_target(redo,0)<0)say("TEMPO HISTORY INVALID","HISTORY LEFT INTACT");
         else if(tempo_history_target(redo,0)>0)say("STOP FOR TEMPO UNDO",0);
@@ -3273,6 +3301,7 @@ static POLY_COLD int do_undo(int redo)
         return VR_OK;
     }
 #ifdef X0X_LIVE_EUCLIDEAN_RUNTIME
+    if(structural&FREEZE_HISTORY_FLAG)freeze_history_swap(redo);
     if(structural&LEH_FLAG)le_history_swap(redo);
 #endif
 #ifdef X0X_TEMPO_PROFILES
@@ -3324,6 +3353,7 @@ static POLY_COLD int do_undo(int redo)
     build_pages();
     mark_dirty();
 #ifdef X0X_LIVE_EUCLIDEAN_RUNTIME
+    if(structural&FREEZE_HISTORY_FLAG)put_s(t,"FREEZE");else
     if(structural&LEH_FLAG)put_s(t,"EUCLIDEAN");else
 #endif
 #ifdef X0X_TEMPO_PROFILES
@@ -3623,8 +3653,12 @@ static POLY_COLD void perf_test_tick(void)
 
 static void set_view(int v);
 
+
+#include "freeze_dynamic.inc"
+
 static POLY_COLD void run_action(int act, int arg)
 {
+    if(act==ACT_FREEZE_VOICE || act==ACT_FREEZE_ALL){freeze_dynamic(act==ACT_FREEZE_ALL);return;}
     if (act==ACT_INTRO_128) {
         if (ui.view!=V_SONG || ui.rec || external_edit || !engine_intro_128_load()) {
             say("STOP / EMPTY SONG ONLY",0);
@@ -4631,6 +4665,9 @@ static POLY_COLD void list_enter(void)
         ask(ACT_CLEAR_PAT, 0, "CLEAR THIS PATTERN?", "ALL PARTS");
     else if (P_A(r) == ACT_RESET)
         ask(ACT_RESET, 0, "FACTORY RESET?", "SOUND, PATTERNS, SONG");
+    else if (P_A(r) == ACT_FREEZE_VOICE || P_A(r) == ACT_FREEZE_ALL)
+        ask(P_A(r),0,P_A(r)==ACT_FREEZE_VOICE?"FREEZE THIS VOICE?":"FREEZE ALL EUCLIDEAN?",
+            "REPLACES STORED STEPS");
     else if (P_A(r) == ACT_INTRO_128)
         ask(ACT_INTRO_128, 0, "LOAD 128-BAR INTRO?", "USES PATTERNS P1-P18");
     else if (P_A(r) == ACT_SONG_CLR)
@@ -4880,6 +4917,38 @@ static POLY_COLD void button_tap(int b)
 #include "song_audition_protocol.h"
 #include "song_audition.inc"
 
+#include "../seq/step_timing.h"
+
+static int ui_timing_target(int *step,int *lane)
+{
+    if(ui.view!=V_SEQ || ui.overlay!=O_NONE || ui.rec || seq.playing ||
+       seq.req_start || seq.req_cont || le_ui_page())return 0;
+    if(is_drum()){
+        *step=ui.hold_step;
+        *lane=ui.part*NDRUM+ui.sel[ui.part];
+        return *step>=0 && ui.sel[ui.part]<NDRUM && seq.lane_enabled;
+    }
+    if(is_303()){
+        *step=ui.held_step;
+        *lane=22+bidx();
+        return *step>=0 && cur_pat()->bass[bidx()].dir!=DIR_RANDOM;
+    }
+    return 0;
+}
+
+static int ui_timing_set(unsigned pattern,unsigned lane,unsigned step,int value)
+{
+    if(value<-STEP_TIMING_LIMIT)value=-STEP_TIMING_LIMIT;
+    if(value>STEP_TIMING_LIMIT)value=STEP_TIMING_LIMIT;
+    if(step_timing_get(pattern,lane,step)==value)return 1;
+    uint32_t irq=plat_control_enter();
+    int ok=step_timing_set(pattern,lane,step,value);
+    plat_control_leave(irq);
+    if(ok)mark_dirty();
+    else say("STEP TIMING FULL",0);
+    return ok;
+}
+
 static POLY_COLD void input(void)
 {
     if (seq.song_audition) {
@@ -4966,7 +5035,13 @@ static POLY_COLD void input(void)
         return;
     }
     if ((e = enc(EN_SELECT)) != 0) {             /* SELECT: move; with HOME held: tempo */
-        if (held_any_step() >= 0 && !(ui.btn & (1u << B_HOME))) {
+        int step,lane;
+        if(!ui.btn && ui_timing_target(&step,&lane)){
+            unsigned pattern=seq.ppat[ui.part];
+            ui_timing_set(pattern,(unsigned)lane,(unsigned)step,step_timing_get(pattern,lane,step)+e);
+            if(is_drum())ui.hold_used=1;
+            else ui.step_edited=1;
+        } else if (held_any_step() >= 0 && !(ui.btn & (1u << B_HOME))) {
             prob_turn(e);                             /* a step held: its chance */
         } else if (ui.btn & (1u << B_HOME)) {
             float bpm = seq.bpm + (float)accel(EN_SELECT, e, 200);
@@ -5006,9 +5081,12 @@ static POLY_COLD void input(void)
                 int k;
                 ui.mixsel = ui.part;
                 build_pages();
-                for (k = 0; k < pg.n; k++)
-                    if (is_drum() ? pg.title[k][0] == PART_N[ui.part][0] && pg.title[k][4] == 'M' : !k)
+                *page_of(V_MIX) = 0;
+                for (k = 1; is_drum() && k < pg.n; k++)
+                    if (drum_mix_kit((unsigned)k) == ui.part) {
                         *page_of(V_MIX) = (uint8_t)k;
+                        break;
+                    }
             }
         }
     }
@@ -6579,18 +6657,21 @@ static POLY_COLD void draw_le_ring(int band){
  if(!le_runtime_get(pattern,voice,&c))return;
  uint32_t irq=plat_control_enter();const le_voice_result *r=le_runtime_effective(pattern,voice);
  unsigned length=c.base[1],hits=c.base[0],rot=c.base[2],pos=seq_lane_position(&seq,voice);
- uint32_t mask[2]={0,0};int live=c.enabled&&r;
- if(live){length=r->length;hits=r->hits;rot=r->rotation;mask[0]=r->words[0];mask[1]=r->words[1];}
+ uint32_t mask[4]={0};int live=c.enabled&&r;
+ if(live){length=r->length;hits=r->hits;rot=r->rotation;memcpy(mask,r->words,sizeof mask);}
  plat_control_leave(irq);
- if(!length||length>64)return;
+ if(!length||length>LE_MAX_STEPS)return;
  if(hits>length)hits=length;rot%=length;
  int dy=band*BAND_H;uint16_t color=c.enabled?part_col():C_DIM;
  if(!band)cv_text(8,3,&FONT_XS,!c.enabled?"OFF":seq.playing?"RUN":"HELD",color);
  for(unsigned i=0;i<length;i++){
-  unsigned a=i*64/length,q=a>>4,t=a&15;int x=q&1?arc[16-t]:arc[t],y=q&1?arc[t]:arc[16-t];
+  unsigned a=i*128/length,q=a>>5,t=(a&31)/2,odd=a&1;
+  int sin=(arc[t]+(odd?arc[t+1]:arc[t]))/2;
+  int cos=(arc[16-t]+(odd?arc[15-t]:arc[16-t]))/2;
+  int x=q&1?cos:sin,y=q&1?sin:cos;
   if(q>=2)x=-x;if(q==0||q==3)y=-y;
   unsigned hit=live?((mask[i>>5]>>(i&31))&1):((((i+length-rot)%length)*hits)%length<hits);
-  dot(120+x,66+y-dy,(length>32?1:2)+hit,hit?RGB(255,184,70):C_LINE);
+  dot(120+x,66+y-dy,(length>64?0:length>32?1:2)+hit,hit?RGB(255,184,70):C_LINE);
   if(live&&pos==i&&(voice>=22||seq.lane_enabled))dot(120+x,66+y-dy,3,C_WHITE);
  }
 }
@@ -6709,6 +6790,10 @@ static POLY_COLD uint32_t knobs_sig(void)
     MIXIN(pgi);
     MIXIN(ui.touched);
     MIXIN(ui.held_step);
+    {
+        int step,lane;
+        if(ui_timing_target(&step,&lane)) MIXIN((step+1)*32+step_timing_get(seq.ppat[ui.part],lane,step)+16);
+    }
     MIXIN(lock_step() + 1);
     MIXIN(proj.set.palette);
     MIXIN(ui.sel[0] | ui.sel[1] << 8);
@@ -6808,6 +6893,24 @@ static POLY_COLD void draw_knobs(void)
         return;
     last_sig = sig;
     cv_begin(240, KNOB_H, C_BLACK);
+    {
+        int step,lane;
+        if(ui_timing_target(&step,&lane)){
+            const int value=step_timing_get(seq.ppat[ui.part],lane,step);
+            char label[24],*end=put_i(put_s(label,"STEP "),step+1);
+            put_s(end," TIMING");
+            text_c(120,20,&FONT_XS,label,C_HI);
+            cv_rect(30,37,181,2,C_LINE);
+            cv_rect(120,33,1,10,C_WHITE);
+            dot(120+value*9,38,4,C_AMB);
+            put_s(put_i(label,value),"%");
+            text_c(120,63,&FONT_XS,label,C_WHITE);
+            cv_text(20,61,&FONT_XS,"EARLY",C_GRAY);
+            cv_text(190,61,&FONT_XS,"LATE",C_GRAY);
+            cv_commit(3,0,KNOB_Y);
+            return;
+        }
+    }
     {   /* the rule; at its right end, where you are: the tag, then the page dots */
         char t[28];
         int dots = pg.n > 1 && ui.view != V_GLO;
@@ -7601,6 +7704,7 @@ int ui_pattern_query_busy(void)
         external_edit || perf_testing() || save_wait || ui_saves_held() ||
         engine_queue_read()!=engine_queue_written();
 }
+#include "autosave_off.inc"
 void ui_say(const char *a, const char *b) { say(a, b); }
 
 POLY_COLD int ui_strip_default_action(unsigned strip,int apply)

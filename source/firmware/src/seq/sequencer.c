@@ -8,6 +8,7 @@
 /* X0X sequencer; see sequencer.h for the model. */
 #include "sequencer.h"
 #include "long_pattern.h"
+#include "step_timing.h"
 #ifdef X0X_USB_RX_TRACE_V1
 #include "../usb_rx_trace.h"
 #endif
@@ -296,6 +297,21 @@ static __attribute__((noinline)) uint64_t swing_q8(const seq_t *s, int rate, uin
     if (sw > 100u)
         sw = 100u;
     return step_q8 / 200u * sw;                     /* 100 -> half a step late = 75 % (32-bit: no __udivdi3) */
+}
+
+/* Adjacent offsets change the interval, not the underlying grid. The first
+ * step after Start or a pattern cue fires on the cue boundary. External clock
+ * keeps the existing admitted-pulse scheduler unchanged. */
+static uint64_t step_window(const seq_t *s,int lane,int p,int next,int first,uint64_t length,uint64_t swing)
+{
+    uint64_t interval = (next&1) ? length+swing : (p&1) ? length-swing : length;
+    if(s->ext || lane>=24 || (lane<22 && !s->lane_enabled) ||
+       (lane>=22 && bpart(s,lane-22)->dir==DIR_RANDOM))return interval;
+    unsigned pattern=s->ppat[poly_part(lane)];
+    int delta=step_timing_get(pattern,lane,next)-(first?0:step_timing_get(pattern,lane,p));
+    if(!delta)return interval;
+    uint64_t shift=length/100u*(unsigned)(delta<0?-delta:delta);
+    return delta<0?interval-shift:interval+shift;
 }
 
 #ifdef X0X_CLOCK_CUE_PHASE
@@ -686,7 +702,7 @@ static void fire_drum_range(seq_t *s, int k, int p, const seq_sink_t *o,int firs
         freeze_begin(s,k*NDRUM+v,p);
         int hit=seq_freeze_held(s,k*NDRUM+v)?bstep_gate(&s->freeze->bass.step[p])==G_NOTE:long_drum_at(d,s->ppat[k],k,v,p);
 #ifdef X0X_LIVE_EUCLIDEAN_RUNTIME
-        if(p<NSTEPS&&expanded(s)&&s->lane_enabled&&!seq_freeze_held(s,k*NDRUM+v))hit=le_runtime_gate(s->ppat[k],(unsigned)(k*NDRUM+v),(unsigned)p,hit);
+        if(expanded(s)&&s->lane_enabled&&!seq_freeze_held(s,k*NDRUM+v))hit=le_runtime_gate(s->ppat[k],(unsigned)(k*NDRUM+v),(unsigned)p,hit);
 #endif
         if(!seq_freeze_held(s,k*NDRUM+v) && s->variation.lane==k*NDRUM+v && s->variation.pattern==s->ppat[k]
 #ifdef X0X_HIERARCHY_VARIATION
@@ -744,7 +760,7 @@ static __attribute__((noinline)) void fire_bass(seq_t *s,int b,int p,uint64_t st
 #endif
 #ifdef X0X_LIVE_EUCLIDEAN_RUNTIME
     bstep_t overlay;
-    if(p<NSTEPS&&expanded(s)&&!seq_freeze_held(s,22+b)&&le_runtime_effective(s->ppat[TRK_BASS0+b],(unsigned)(22+b))){overlay=*st;overlay.flags=(uint8_t)((overlay.flags&~BS_GATE_MASK)|(le_runtime_gate(s->ppat[TRK_BASS0+b],(unsigned)(22+b),(unsigned)p,0)?G_NOTE:G_REST));st=&overlay;}
+    if(expanded(s)&&!seq_freeze_held(s,22+b)&&le_runtime_effective(s->ppat[TRK_BASS0+b],(unsigned)(22+b))){overlay=*st;overlay.flags=(uint8_t)((overlay.flags&~BS_GATE_MASK)|(le_runtime_gate(s->ppat[TRK_BASS0+b],(unsigned)(22+b),(unsigned)p,0)?G_NOTE:G_REST));st=&overlay;}
 #endif
     int gate=bstep_gate(st),hold,nx;uint8_t note;
     uint8_t prev_slide=tr->held_note&128u;
@@ -824,10 +840,10 @@ static seq_lane_clock_t *row_clock(seq_t *s,int lane)
 {return &s->lane[(lane/11)*10+lane%11-1];}
 int seq_lane_length(const seq_t *s,int lane)
 {int part=poly_part(lane);
- if(part<TRK_BRK && long_bank.length[s->ppat[part]][part])return long_bank.length[s->ppat[part]][part];
 #ifdef X0X_LIVE_EUCLIDEAN_RUNTIME
  const le_voice_result *r=le_runtime_effective(s->ppat[part],(unsigned)lane);if(expanded(s)&&(lane>=22||s->lane_enabled)&&r)return r->length;
 #endif
+ if(part<TRK_BRK && long_bank.length[s->ppat[part]][part])return long_bank.length[s->ppat[part]][part];
  int base=poly_length(s->pat,s->lane_sound,s->ppat[part],lane);
  return part<TRK_BRK?(int)long_length(s->ppat[part],part,base):base;}
 int seq_lane_rate(const seq_t *s,int lane)
@@ -876,11 +892,12 @@ static __attribute__((noinline)) void row_fire(seq_t *s,int lane,const seq_sink_
  uint32_t unit=expanded(s)?rate_unit(s,lane):256u,carry=c->to_next<unit?c->to_next:0;
  if(expanded(s))carry=adopt_rate_unit(s,lane,carry);
  uint64_t L=rate_interval(s,rate),sw=swing_q8(s,rate,L);
- if(c->pos!=255 && !p)c->bars++;
+ int first=c->pos==255;
+ if(!first && !p)c->bars++;
  c->pos=(uint8_t)p;latch_rate(s,lane,rate);
  fire_drum_range(s,lane/11,p,o,lane%11,lane%11+1);
- c->to_next=s->ext && !expanded(s)?NEVER:expanded(s)?rate_store(s,lane,carry+((np&1)?L+sw:L-sw)):carry+((np&1)?L+sw:L-sw);
- if((!s->ext || expanded(s)) && !(np&1) && !(p&1))c->to_next=expanded(s)?rate_store(s,lane,carry+L):carry+L;
+ uint64_t due=carry+step_window(s,lane,p,np,first,L,sw);
+ c->to_next=s->ext && !expanded(s)?NEVER:expanded(s)?rate_store(s,lane,due):due;
  CUE_SET(s,lane,rate,p,np);
 }
 
@@ -1061,6 +1078,7 @@ static __attribute__((noinline)) uint32_t fire_step(seq_t *s, int t, const seq_s
     uint32_t carry = tr->to_next < unit ? tr->to_next : 0;
     if(expanded(s))carry=adopt_rate_unit(s,lane,carry);   /* the step was due this far into the sample: keep it */
     int bass = is_bass(t);
+    const int first = !tr->started;
     if (!tr->started) {
         p = (bass && bpart(s, t - TRK_BASS0)->dir == DIR_REV) ? seq_part_len(s, t) - 1 : 0;
         tr->started = 1;
@@ -1106,9 +1124,8 @@ static __attribute__((noinline)) uint32_t fire_step(seq_t *s, int t, const seq_s
         int np = next_pos(s, t, p, 0);
         if(expanded(s))L=rate_interval(s,rate);
         uint64_t sw = swing_q8(s, rate, L);
-        tr->to_next = expanded(s)?rate_store(s,lane,carry+((np&1)?L+sw:L-sw)):carry+((np&1)?L+sw:L-sw);
-        if (!(np & 1) && (p & 1) == 0)               /* even -> even (odd lengths, wraps): no swing */
-            tr->to_next = expanded(s)?rate_store(s,lane,carry+L):carry+L;
+        uint64_t due=carry+step_window(s,lane,p,np,first||changed,L,sw);
+        tr->to_next = expanded(s)?rate_store(s,lane,due):due;
         CUE_SET(s,lane,rate,p,np);
     }
     return changed;

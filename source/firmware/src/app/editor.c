@@ -208,6 +208,7 @@ static POLY_COLD int ed_debug(uint32_t cmd, const uint8_t *a, uint32_t na)
 #include "pattern_query.inc"
 #include "runtime_query.inc"
 #include "generation_query.inc"
+#include "autosave_off_protocol.h"
 #define ED_TIMING_TX_IDLE() plat_midi_tx_idle()
 #include "timing_query.inc"
 #ifdef X0X_FOLLOW_CONTROL
@@ -274,6 +275,13 @@ static POLY_COLD void ed_handle(const uint8_t *f, uint32_t n)
             ui_audition_snapshot(words);
             for (i=0; i<AUDITION_WORDS; ++i) ed_pq_u32(words[i]);
         }
+        ed_pq_u32(st_crc32(ed_out+1,ed_n-1));
+        break;
+    }
+    case NO_SAVE_AUTOSAVE_OFF: {
+        unsigned status = na != 3 || a[2] != 1 ? AUTOSAVE_OFF_BAD_REQUEST :
+            a[0] != 1 ? AUTOSAVE_OFF_BAD_VERSION : ui_autosave_off_no_save();
+        ed_b(1); ed_b(na > 1 ? a[1] : 0); ed_b(status);
         ed_pq_u32(st_crc32(ed_out+1,ed_n-1));
         break;
     }

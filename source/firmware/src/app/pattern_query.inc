@@ -23,6 +23,30 @@ static POLY_COLD uint8_t ed_pq_raw(int pat,int section,int index,int pos)
 {
     const pattern_t *p=&proj.pat[pat];
     int poly=(proj.variant.arrangement.flags&POLY_FLAG)!=0;
+    if(section==3){
+        if(!index){
+            if(pos==0)return 1; /* long-pattern read schema */
+            if(pos==1)return (uint8_t)proj.set.bpm_x10;
+            return (uint8_t)(proj.set.bpm_x10>>8);
+        }
+        const int lane=index-1;
+        const unsigned part=lane<22?lane/NDRUM:NKIT+lane-22;
+        if(!pos){
+            unsigned head=poly?poly_length(proj.pat,(const uint8_t *)&proj.sound,pat,lane):
+                lane<22?p->drum[part].len:p->bass[part-NKIT].len;
+            return (uint8_t)long_length(pat,part,head);
+        }
+        const long_tail_t *tail=long_tail(pat);
+        if(!tail)return 0;
+        --pos;
+        if(lane<22){
+            unsigned voice=pos<8?lane%NDRUM:NDRUM;
+            unsigned byte=pos%8;
+            return (uint8_t)(tail->drum[part][voice][byte/4]>>(8*(byte%4)));
+        }
+        const bstep_t *step=&tail->bass[part-NKIT][pos/2];
+        return (pos&1)?step->flags:step->note;
+    }
     if(section==0){
         if(pos==0)return (uint8_t)(poly?(poly_expanded((const uint8_t *)&proj.sound)?2:1):0);
         if(pos==1)return p->swing;
@@ -81,7 +105,8 @@ static POLY_COLD void ed_pattern_query(const uint8_t *a,uint32_t na)
     else {
         for(k=0;k<6;k++)if(a[k]>127u)status=1;
         if(!status && a[0]!=1u)status=3;
-        if(!status && (pat>=NPAT || section>2 || (section==0 && index) || (section==1 && index>=25) || (section==2 && index>=NLANE)))status=1;
+        if(!status && (pat>=NPAT || section>3 || (section==0 && index) || (section==1 && index>=25) ||
+                       (section==2 && index>=NLANE) || (section==3 && index>24)))status=1;
         if(!status && section==2 && (slot=ed_pq_motion(pat,index))<0)status=1;
         if(!status && ui_pattern_query_busy())status=2;
     }
@@ -89,7 +114,8 @@ static POLY_COLD void ed_pattern_query(const uint8_t *a,uint32_t na)
     if(!status){
         rev=variant_current_revision();ticket=engine_queue_written();epoch=seq.transport_epoch;fp=project_fingerprint();
         ed_pq_u32(rev);ed_pq_u32(ticket);ed_pq_u32(epoch);ed_pq_u32(fp);
-        len=section==0?4:section==2?68:index<22?18:index<24?144:4+BRK_NSET+128;
+        len=section==0?4:section==2?68:section==3?(!index?3:index<=22?17:129):
+            index<22?18:index<24?144:4+BRK_NSET+128;
         ed_b((uint32_t)len);ed_b((uint32_t)len>>7);
         for(k=0;k<len;k+=7){
             uint32_t mask=0;

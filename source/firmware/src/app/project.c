@@ -24,12 +24,15 @@ static int le_last_save_code;
 #include "../dsp/drum909.h"            /* DR_SD (the sound's revisions) */
 #include "../dsp/master.h"             /* MST_* (the sound's revisions) */
 #include "../seq/long_pattern.h"
+#include "../seq/step_timing.h"
 /* Save/measure finish compression before readback. Load only decodes. Both
  * operations already own the synchronous project I/O reservation. */
-#define LZ_STAGING_TYPE long_bank_t
+typedef struct { long_bank_t patterns; step_timing_bank_t timing; } pattern_stage_t;
+#define LZ_STAGING_TYPE pattern_stage_t
 #include "lz.c"
 #undef LZ_STAGING_TYPE
-#define long_staged (lz_workspace.stage)
+#define long_staged (lz_workspace.stage.patterns)
+#define timing_staged (lz_workspace.stage.timing)
 #ifdef X0X_SYNTH_FADE_PROTOTYPE
 #include "performance_readback.h"
 #endif
@@ -108,6 +111,7 @@ static POLY_COLD int wider_project_present(const uint8_t *wire){
 #endif
 project_t proj;
 #include "long_pattern.inc"
+#include "step_timing.inc"
 #define LONG_STREAM_FLAG UINT32_C(0x80000000)
 
 #define PROJ_STREAM 2u                  /* the format word of the packed objects */
@@ -187,8 +191,8 @@ project_t proj;
 #ifdef X0X_NAMED_GROUPS
 #define PROJ_NAMED_STREAM 20u
 #ifdef X0X_LE_NATIVE_STORAGE
-#define PROJ_LE_STREAM 22u
-#define LE_FORMAT(f) ((f)==21u||(f)==PROJ_LE_STREAM)
+#define PROJ_LE_STREAM 23u
+#define LE_FORMAT(f) ((f)>=21u&&(f)<=PROJ_LE_STREAM)
 #define PROJ_NAMED_CONTAINER(f) ((f)==PROJ_NAMED_STREAM||LE_FORMAT(f))
 #else
 #define PROJ_NAMED_CONTAINER(f) ((f)==PROJ_NAMED_STREAM)
@@ -255,7 +259,7 @@ static uint8_t rejected_save;
 static uint8_t performance_saved_format,performance_upgrade_ack;
 #ifdef X0X_LE_NATIVE_STORAGE
 static uint8_t le_loaded;
-static unsigned le_stage_bytes(unsigned f){return LE_FORMAT(f)?LE_BANK_BYTES:0;}
+static unsigned le_stage_bytes(unsigned f){return f==PROJ_LE_STREAM?LE_BANK_BYTES:LE_FORMAT(f)?LE_LEGACY_BANK_BYTES:0;}
 #else
 #define le_stage_bytes(f) 0u
 #endif
@@ -354,7 +358,7 @@ static POLY_COLD uint32_t performance_pm_offset(uint32_t f){return PERFORMANCE_L
  sizeof(synth_project));}
 static POLY_COLD void performance_pack(uint8_t *raw,uint32_t f){
 #ifdef X0X_LE_NATIVE_STORAGE
- if(LE_FORMAT(f))(void)le_runtime_export(raw+sizeof proj,LE_BANK_BYTES);
+ if(f==PROJ_LE_STREAM)(void)le_runtime_export(raw+sizeof proj,LE_BANK_BYTES);
 #endif
 #ifdef X0X_NAMED_GROUPS
  if(PROJ_NAMED_CONTAINER(f))memcpy(raw+__builtin_offsetof(project_t,group_names),&proj.group_names,sizeof proj.group_names);
@@ -383,7 +387,7 @@ static POLY_COLD void performance_pack(uint8_t *raw,uint32_t f){
 }
 static POLY_COLD int performance_matches(const uint8_t *raw,uint32_t f){
 #ifdef X0X_LE_NATIVE_STORAGE
- if(LE_FORMAT(f)&&!le_runtime_matches(raw+sizeof proj,LE_BANK_BYTES))return 0;
+ if(LE_FORMAT(f)&&!le_runtime_matches(raw+sizeof proj,le_stage_bytes(f)))return 0;
 #endif
 #ifdef X0X_NAMED_GROUPS
  if(PROJ_NAMED_CONTAINER(f) && memcmp(raw+__builtin_offsetof(project_t,group_names),&proj.group_names,sizeof proj.group_names))return 0;
@@ -412,7 +416,7 @@ static POLY_COLD int performance_matches(const uint8_t *raw,uint32_t f){
 #endif
 static PERSIST_COLD uint32_t performance_raw_len(uint32_t f){return
 #ifdef X0X_LE_NATIVE_STORAGE
- LE_FORMAT(f)?sizeof proj+LE_BANK_BYTES:
+ LE_FORMAT(f)?sizeof proj+le_stage_bytes(f):
 #endif
 #ifdef X0X_LEGACY_PROJECT_WRAPPER
  #ifdef X0X_NAMED_GROUPS
@@ -517,6 +521,8 @@ void project_defaults_into(project_t *destination)
 void project_defaults(void)
 {
     memset(&long_bank,0,sizeof long_bank);
+    memset(&step_timing_bank,0,sizeof step_timing_bank);
+    step_timing_count=0;
 #ifdef X0X_SYNTH_FADE_PROTOTYPE
     performance_saved_format=0;performance_upgrade_ack=0;
 #endif
@@ -548,6 +554,8 @@ uint32_t project_fingerprint(void)
     for(i=0;i<sizeof proj;i++)h=(h^p[i])*16777619u;
     p=(const uint8_t *)&long_bank;
     for(i=0;i<sizeof long_bank;i++)if(p[i])h=(h^p[i]^i)*16777619u;
+    p=(const uint8_t *)&step_timing_bank;
+    for(i=0;i<sizeof step_timing_bank;i++)if(p[i])h=(h^p[i]^(i+sizeof long_bank))*16777619u;
 #ifdef X0X_WIDER_LOCK_UNDO
     h=wider_lock_hash(h);
 #endif
@@ -739,6 +747,7 @@ static POLY_COLD int st_put(void *ctx, const uint8_t *p, uint32_t n)
 #ifdef X0X_DUAL_SYNTH_PROTOTYPE
 static int long_present(void)
 {
+    if(step_timing_count)return 1;
     const uint8_t *bytes=(const uint8_t *)&long_bank;
     for(unsigned i=0;i<sizeof long_bank;i++)if(bytes[i])return 1;
     return 0;
@@ -749,7 +758,11 @@ static int long_pack(lz_sink_t *sink)
     const uint8_t *raw=(const uint8_t *)&long_bank;
     uint8_t stamp[4];
     put32(stamp,crc32_of(raw,sizeof long_bank));
-    return sink->put(sink->ctx,stamp,sizeof stamp)||lz_compress(raw,sizeof long_bank,sink);
+    if(sink->put(sink->ctx,stamp,sizeof stamp)||lz_compress(raw,sizeof long_bank,sink))return -1;
+    if(!step_timing_count)return 0;
+    raw=(const uint8_t *)&step_timing_bank;
+    put32(stamp,crc32_of(raw,sizeof step_timing_bank));
+    return sink->put(sink->ctx,stamp,sizeof stamp)||lz_compress(raw,sizeof step_timing_bank,sink);
 }
 
 static POLY_COLD int stream_measure_at(const uint8_t *raw,uint32_t raw_len,uint32_t *packed)
@@ -842,12 +855,19 @@ static POLY_COLD int load_stream(int n, uint32_t format, uint8_t *raw, uint32_t 
     stored_known[STREAM_OBJ[0]] = !(prev & 1u);
     stored_hash[STREAM_OBJ[0]] = hash_of(io_buf, (uint32_t)n);
     if (lz_decompress(&src, raw, raw_len) || crc32_of(raw, raw_len) != crc)return -1;
+    memset(&timing_staged,0,sizeof timing_staged);
     if(wire_format&LONG_STREAM_FLAG){
         uint8_t check[4];
         for(unsigned j=0;j<sizeof check;j++){int b=st_get(&s);if(b<0)return -1;check[j]=(uint8_t)b;}
         if(lz_decompress(&src,(uint8_t *)&long_staged,sizeof long_staged) ||
            get32(check)!=crc32_of((const uint8_t *)&long_staged,sizeof long_staged) ||
            !long_bank_valid(&long_staged))return -1;
+        if(s.left){
+            for(unsigned j=0;j<sizeof check;j++){int b=st_get(&s);if(b<0)return -1;check[j]=(uint8_t)b;}
+            if(lz_decompress(&src,(uint8_t *)&timing_staged,sizeof timing_staged) ||
+               get32(check)!=crc32_of((const uint8_t *)&timing_staged,sizeof timing_staged) ||
+               !step_timing_valid(&timing_staged))return -1;
+        }
     }else memset(&long_staged,0,sizeof long_staged);
     if(s.left)return -1;
     packed_len = plen;
@@ -1334,7 +1354,7 @@ static POLY_COLD int project_load_impl(void)
             }
 #endif
 #ifdef X0X_LE_NATIVE_STORAGE
-            if(LE_FORMAT(format)){le_bank_view v;if(!le_bank_open(&v,stage+sizeof proj,LE_BANK_BYTES)){ui_project_stage_finish(0);rejected_save=1;return -8;}}
+            if(LE_FORMAT(format)){le_bank_view v;if(!le_bank_open(&v,stage+sizeof proj,le_stage_bytes(format))){ui_project_stage_finish(0);rejected_save=1;return -8;}}
 #endif
 #ifdef X0X_STAGED_LEGACY_LOAD
             project_load_publish_begin();
@@ -1386,7 +1406,7 @@ static POLY_COLD int project_load_impl(void)
             if(PROJ_NAMED_CONTAINER(format))proj.group_names=candidate->group_names;
 #endif
 #ifdef X0X_LE_NATIVE_STORAGE
-            if(LE_FORMAT(format))le_loaded=(uint8_t)le_runtime_import(stage+sizeof proj,LE_BANK_BYTES);
+            if(LE_FORMAT(format))le_loaded=(uint8_t)le_runtime_import(stage+sizeof proj,le_stage_bytes(format));
 #endif
             performance_saved_format=(uint8_t)format;rejected_save=0;
             engine_arrangement_refresh(&proj.variant.arrangement);ui_project_stage_finish(1);return 0;
@@ -1550,8 +1570,9 @@ int project_load(void)
     le_loaded=0;
 #endif
     memset(&long_staged,0,sizeof long_staged);
+    memset(&timing_staged,0,sizeof timing_staged);
     rc = project_load_impl();
-    if(!rc)long_bank=long_staged;
+    if(!rc){long_bank=long_staged;step_timing_install(&timing_staged);}
 #ifdef X0X_LIVE_EUCLIDEAN_RUNTIME
     if(!rc){
 #ifdef X0X_LE_NATIVE_STORAGE
@@ -1615,7 +1636,7 @@ static POLY_COLD int project_save_impl(void)
 #if defined(X0X_HIERARCHY_UNDO) && !defined(X0X_HIERARCHY_PROJECT)
     if(hierarchy_nonzero())return -8; /* No hierarchy-capable saved format is bound yet. */
 #endif
-    if (!long_bank_valid(&long_bank))return -8;
+    if (!long_bank_valid(&long_bank) || !step_timing_valid(&step_timing_bank))return -8;
     if (rejected_save || !variant_valid(&proj.variant) || !phase_saved_valid(&proj.variant,&proj.arr.song)) return -8;
     format = variant_is_default(&proj.variant) ? PROJ_STREAM : PROJ_ARRANGEMENT_STREAM;
     raw_len = format == PROJ_STREAM ? LEGACY_RAW_LEN : RAW_LEN;
@@ -1713,7 +1734,8 @@ static POLY_COLD int project_save_impl(void)
 #endif
         performance_upgrade_ack=0;int result=save_stream_at(verify,raw_len,format,measured);
         if(!result && (load_stream_recover(format,verify,raw_len) ||
-           memcmp(&long_bank,&long_staged,sizeof long_bank)))result=-3;
+           memcmp(&long_bank,&long_staged,sizeof long_bank) ||
+           memcmp(&step_timing_bank,&timing_staged,sizeof step_timing_bank)))result=-3;
 #ifdef X0X_OCTAVE_FOLD_PROTOTYPE
         if(!result && !performance_matches(verify,format))result=-3;
 #else

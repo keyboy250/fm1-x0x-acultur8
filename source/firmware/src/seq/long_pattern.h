@@ -16,6 +16,8 @@ typedef struct {
 typedef char long_bank_layout_check[sizeof(long_bank_t)==3720?1:-1];
 extern long_bank_t long_bank;
 const long_tail_t *long_tail(unsigned pattern);
+long_tail_t *long_acquire(unsigned pattern);
+void long_reclaim(unsigned pattern);
 int long_drum_toggle(unsigned pattern,unsigned kit,unsigned voice,unsigned step);
 int long_bass_put(unsigned pattern,unsigned part,unsigned step,bstep_t value);
 
